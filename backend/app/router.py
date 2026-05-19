@@ -13,7 +13,7 @@ api_router.include_router(
 )
 
 api_router.include_router(
-    db_check.router,
+    auth.router,
     prefix="/auth",
     tags=["Auth"]
 )
