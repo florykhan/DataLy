@@ -1,10 +1,9 @@
-from app.db.session import engine, Base
+"""
+Dev script: python -m app.db.create_tables
+"""
 
-from app.db.models.user import User
-
-def create_tables():
-    Base.metadata.create_all(bind=engine)
-    print("Tables created")
+from app.db.session import init_db
 
 if __name__ == "__main__":
-    create_tables()
+    init_db()
+    print("Tables created (if models are defined).")

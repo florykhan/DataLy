@@ -1,22 +1,24 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
 
 from app.core.config import settings
+from app.db.base import Base
 
 engine = create_engine(settings.DATABASE_URL)
 
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine
-)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-Base = declarative_base()
 
 def get_db():
     db = SessionLocal()
-
     try:
         yield db
     finally:
         db.close()
+
+
+def init_db():
+    """Create tables in development. Replace with Alembic migrations in production."""
+    import app.models  # noqa: F401 — register models
+
+    Base.metadata.create_all(bind=engine)

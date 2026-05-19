@@ -1,17 +1,36 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .venv/
+venv/
 .env
+.pytest_cache/
+backend/.pytest_cache/
+.coverage
+htmlcov/
 
 # Node
 node_modules/
 dist/
 build/
+*.local
 
-# OS
+# Data (keep structure, ignore user uploads)
+data/uploads/*
+!data/uploads/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# OS / IDE
 .DS_Store
-
-# IDE
 .vscode/
 .idea/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
