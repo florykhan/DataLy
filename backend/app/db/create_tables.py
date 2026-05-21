@@ -1,6 +1,6 @@
 from app.db.session import engine, Base
 
-from app.db.models.user import User
+from app.models.user import User
 
 def create_tables():
     Base.metadata.create_all(bind=engine)

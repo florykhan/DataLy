@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.schemas.user import UserRegister, UserLogin, UserResponse
 from app.core.security import hash_password, verify_password, create_access_token
 from app.dependencies.auth import get_current_user
-from app.db.models.user import User
+from app.models.user import User
 from app.db.session import get_db
 
 router = APIRouter()
