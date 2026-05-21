@@ -6,7 +6,7 @@ Mounts API routers; does not contain business logic.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.router import api_router
+from app.router import api_router
 from app.config import settings
 
 app = FastAPI(
