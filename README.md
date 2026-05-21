@@ -16,7 +16,7 @@ DataLy is a Databricks-style data analytics platform. Users upload CSV files via
 ```
 DataLy/
 ├── backend/          # FastAPI API, DB, storage, pipeline, jobs, AI hooks
-├── frontend/         # React + TypeScript + Vite (API consumer only)
+├── frontend/         # Next.js App Router + TypeScript + Tailwind (API consumer only)
 ├── data/             # Local dev storage (uploads, processed, samples)
 ├── docs/             # Architecture, API, planning notes
 ├── infra/            # Docker and Azure deployment assets
@@ -93,8 +93,9 @@ uvicorn app.main:app --reload --port 8000
 # Frontend
 cd frontend
 npm install
-cp .env.example .env
+cp .env.example .env.local
 npm run dev
+# http://localhost:3000
 
 # Full stack (when Docker is configured)
 docker compose up --build
