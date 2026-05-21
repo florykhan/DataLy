@@ -5,31 +5,92 @@
 
 import type { User } from "@/types/auth";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+type LoginResponse = {
+  access_token: string;
+  token_type: string;
+};
+
+function getToken()
+{
+  if (typeof window === "undefined") return null;
+
+  return localStorage.getItem("access_token");
+}
+
+export async function getSession(): Promise<User | null> {
+  const token = getToken();
+
+  if (!token) return null;
+
+  const res = await fetch(`${API_URL}/auth/me`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!res.ok) {
+    localStorage.removeItem("access_token");
+    return null;
+  }
+
+  return res.json();
+}
+
 const MOCK_USER: User = {
   id: "user-1",
   email: "analyst@dataly.dev",
   name: "Alex Analyst",
 };
 
-export async function getSession(): Promise<User | null> {
-  // FastAPI: validate session / JWT
-  return MOCK_USER;
-}
 
-export async function signIn(_email: string, _password: string): Promise<User> {
-  // FastAPI: POST /api/v1/auth/login
-  return MOCK_USER;
+export async function signIn(_username: string, _password: string): Promise<User> {
+  const formData = new URLSearchParams();
+
+  formData.append("username", _username);
+  formData.append("password", _password);
+
+  const res = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: formData,
+  });
+
+  if (!res.ok) {
+    throw new Error("Invalid credentials");
+  }
+
+  const data: LoginResponse = await res.json();
+
+  localStorage.setItem("access_token", data.access_token);
+
+  const user = await getSession();
+
+  if (!user) {
+    throw new Error("Failed to fetch user info");
+  }
+
+  return user;
 }
 
 export async function signUp(
-  _email: string,
-  _password: string,
-  _name: string
+  // _email: string,
+  _username: string,
+  _password: string
 ): Promise<User> {
-  // FastAPI: POST /api/v1/auth/signup
-  return MOCK_USER;
+  const res = await fetch(`${API_URL}/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ /*email: _email,*/ username: _username, password: _password }),
+  });
+
+  if (!res.ok) {
+    throw new Error("Registration failed");
+  }
+
+  return signIn(_username, _password);
 }
 
 export async function signOut(): Promise<void> {
-  // FastAPI: POST /api/v1/auth/logout
+  localStorage.removeItem("access_token");
 }
