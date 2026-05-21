@@ -1,4 +1,18 @@
-from app.schemas.dataset import DatasetDetail, DatasetSummary
-from app.schemas.upload import UploadResponse
+from app.schemas.dataset import (
+    ChartRecommendation,
+    DatasetDetail,
+    DatasetProfile,
+    DatasetSummary,
+    DatasetUploadResponse,
+)
+from app.schemas.job import JobDetail, JobSummary
 
-__all__ = ["UploadResponse", "DatasetSummary", "DatasetDetail"]
+__all__ = [
+    "DatasetUploadResponse",
+    "DatasetSummary",
+    "DatasetDetail",
+    "DatasetProfile",
+    "ChartRecommendation",
+    "JobSummary",
+    "JobDetail",
+]

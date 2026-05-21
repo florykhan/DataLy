@@ -1,117 +1,130 @@
 # DataLy
 
-DataLy is a Databricks-style data analytics platform. Users upload CSV files via the web app; the backend stores raw files, runs a Python profiling pipeline, and persists dataset metadata for dashboard display.
+DataLy is a **Databricks-inspired** data analytics platform: upload datasets, run a modern batch pipeline, store results in a local data lake, and serve analytics through a FastAPI backend and Next.js dashboard.
 
-## MVP flow
+## MVP data pipeline flow
 
-1. User uploads a CSV from the web app.
-2. Backend receives the file via API.
-3. Raw file is stored (local filesystem now; Azure Blob Storage later).
-4. Python pipeline profiles the dataset (`backend/app/pipeline/`).
-5. Metadata, column types, missing values, summary stats, and chart recommendations are saved (PostgreSQL).
-6. Frontend dashboard shows preview, columns, stats, recommended charts, and (later) AI explanations.
+```mermaid
+sequenceDiagram
+  participant UI as Next.js
+  participant API as FastAPI
+  participant Lake as data_lake/
+  participant PG as PostgreSQL
+  participant K as Kafka
+  participant W as Worker
+  participant S as PySpark/pandas
+
+  UI->>API: POST /api/datasets/upload
+  API->>Lake: raw/{dataset_id}/file.csv
+  API->>PG: metadata status=uploaded
+  API->>K: dataset.uploaded event
+  K->>W: consume (or inline BackgroundTask)
+  W->>PG: status=processing
+  W->>S: profile CSV
+  S->>Lake: processed/{id}/profile.json
+  W->>PG: status=completed
+  UI->>API: GET /api/datasets/{id}/profile
+  API->>UI: schema, stats, charts, AI summary
+```
+
+### Steps (MVP)
+
+1. User uploads CSV from the frontend.
+2. FastAPI stores the file at `data_lake/raw/{dataset_id}/`.
+3. Dataset metadata is saved in **PostgreSQL** (`uploaded` → `processing` → `completed`).
+4. A **Kafka** event `dataset.uploaded` is published (optional locally; system still works without Kafka).
+5. A **worker** runs batch profiling (inline or Kafka consumer).
+6. **PySpark** profiles the file (pandas fallback if Spark is off) and writes `data_lake/processed/{dataset_id}/profile.json`.
+7. API endpoints expose profile, charts, and metadata-only **AI summary**.
+8. Next.js dashboard reads the API (no client-side CSV processing).
 
 ## Repository layout
 
 ```
 DataLy/
-├── backend/          # FastAPI API, DB, storage, pipeline, jobs, AI hooks
-├── frontend/         # React + TypeScript + Vite (API consumer only)
-├── data/             # Local dev storage (uploads, processed, samples)
-├── docs/             # Architecture, API, planning notes
-├── infra/            # Docker and Azure deployment assets
-├── scripts/          # Dev and ops helper scripts
+├── backend/          # FastAPI, pipeline, services
+├── frontend/         # Next.js App Router + Tailwind
+├── data_lake/        # Local raw / processed / curated zones
+├── data/             # Legacy dev samples (optional)
+├── docs/
+├── infra/docker/     # Kafka, Spark, Airflow, Postgres notes
+├── scripts/
 └── docker-compose.yml
 ```
 
-## Architecture (high level)
+## Architecture overview
 
-```mermaid
-flowchart LR
-  subgraph client [Frontend]
-    UI[React Dashboard]
-  end
-  subgraph api [Backend API]
-    Routes[FastAPI Routes]
-    Svc[Services]
-    Routes --> Svc
-  end
-  subgraph processing [Processing]
-    Jobs[Jobs / Queue]
-    Pipe[Pipeline Profiler]
-    AI[AI Module]
-    Jobs --> Pipe
-    Pipe --> AI
-  end
-  subgraph data [Data layer]
-    Store[Storage]
-    DB[(PostgreSQL)]
-    Cache[(Redis - future)]
-  end
-  UI -->|HTTP| Routes
-  Svc --> Store
-  Svc --> DB
-  Svc --> Jobs
-  Pipe --> Store
-  Pipe --> DB
-```
+| Layer | Technology | MVP | Phase 2 |
+|-------|------------|-----|---------|
+| API | FastAPI | Upload, CRUD, profile | Auth, rate limits |
+| Metadata | PostgreSQL | Datasets, jobs | Migrations, HA |
+| Object store | `data_lake/` folders | Local free | S3 / Azure Blob |
+| Streaming | **Kafka** (Docker) | Optional | **Amazon Kinesis** (cloud) |
+| Batch | **PySpark** + pandas | `local[*]` | Spark cluster / EMR |
+| Orchestration | Simple worker | Default | **Airflow** DAGs |
+| AI | Metadata-only summary | Placeholder | LLM API |
+| UI | Next.js | Mock + API-ready | Live API |
 
-**Separation of concerns**
+**Cost constraint:** No paid AWS/Azure services in MVP. Kinesis is documented only as Kafka’s cloud equivalent.
 
-| Layer | Location | Responsibility |
-|-------|----------|----------------|
-| API routes | `backend/app/api/` | HTTP, validation, auth (future) |
-| Schemas | `backend/app/schemas/` | Request/response Pydantic models |
-| Services | `backend/app/services/` | Business logic orchestration |
-| Models | `backend/app/models/` | SQLAlchemy ORM entities |
-| DB | `backend/app/db/` | Engine, sessions, migrations |
-| Storage | `backend/app/storage/` | Raw/processed file I/O |
-| Pipeline | `backend/app/pipeline/` | CSV profiling, stats, chart hints |
-| Jobs | `backend/app/jobs/` | Async work (Redis/Celery later) |
-| AI | `backend/app/ai/` | LLM explanations and chat (later) |
-| Frontend | `frontend/src/` | UI only; no dataset processing |
+## Quick start
 
-The frontend **never** profiles CSVs locally. It calls API endpoints and renders processed results.
-
-## Team ownership (suggested)
-
-| Developer | Areas |
-|-----------|--------|
-| **Developer 1** | `pipeline/`, `ai/`, chart recommendation logic, frontend dashboard |
-| **Developer 2** | `api/`, `services/`, `db/`, `storage/`, `jobs/`, Docker, Azure, auth, uploads |
-
-## Quick start (skeleton)
+### Backend only (simplest)
 
 ```bash
-# Backend
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-uvicorn app.main:app --reload --port 8000
-
-# Frontend
-cd frontend
-npm install
-cp .env.example .env
-npm run dev
-
-# Full stack (when Docker is configured)
-docker compose up --build
+docker compose up -d db
+cd backend && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && cp .env.example .env
+python -m app.db.create_tables
+uvicorn app.main:app --reload
+# http://localhost:8000/docs
 ```
 
-## Environment
+Use `KAFKA_ENABLED=false` and `INLINE_PROCESSING=true` in `.env`.
 
-- Backend: `backend/.env.example`
-- Frontend: `frontend/.env.example`
-- Root: `.env.example` (compose / shared defaults)
+### Backend + Kafka
 
-## Docs
+```bash
+docker compose --profile kafka up -d db zookeeper kafka backend
+```
 
-- [Architecture](docs/architecture/README.md)
-- [API conventions](docs/api/README.md)
-- [Planning](docs/planning/README.md)
+### Frontend
+
+```bash
+cd frontend && npm install && cp .env.example .env.local
+# NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api
+npm run dev
+# http://localhost:3000
+```
+
+## How Kafka, Spark, and Airflow fit
+
+- **Kafka** — decouples upload from processing; publishes `dataset.uploaded`. If Kafka is down, inline processing still runs.
+- **Spark** — batch engine for schema inference, stats, and chart hints; writes profile JSON to the lake.
+- **Airflow** — Phase 2 scheduler for the same steps as the worker; not required to start the stack.
+
+See [backend/README.md](backend/README.md) for API details and [docs/architecture/README.md](docs/architecture/README.md) for design notes.
+
+## Frontend connection
+
+The Next.js app under `frontend/` will call:
+
+- `POST /api/datasets/upload`
+- `GET /api/datasets`, `GET /api/datasets/{id}`
+- `GET /api/datasets/{id}/profile`, `/charts`
+- `GET /api/jobs`
+
+Set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api` and replace mock services in `frontend/services/`.
+
+## Team split (suggested)
+
+| Developer | Focus |
+|-----------|--------|
+| **Developer 1** | Spark pipeline, chart logic, AI summary, frontend dashboards |
+| **Developer 2** | FastAPI, Postgres, Kafka, Docker, data lake, deployment |
 
 ## Status
 
-This repository is an **initial skeleton**: folder structure, placeholders, and wiring—not full MVP functionality.
+**MVP implemented:** upload, local data lake, Postgres metadata, Kafka publish (optional), pandas/PySpark profiling, profile API, job records.
+
+**Phase 2:** Airflow orchestration, Kinesis on AWS, cloud lake, production Spark, real LLM summaries.

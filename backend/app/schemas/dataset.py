@@ -1,6 +1,27 @@
+from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+
+class DatasetUploadResponse(BaseModel):
+    dataset_id: str
+    filename: str
+    status: str
+    file_path: str
+    message: str = "Upload received; processing started"
+
+
+class DatasetSummary(BaseModel):
+    id: str
+    name: str
+    owner_id: str
+    original_filename: str
+    status: str
+    row_count: int | None = None
+    column_count: int | None = None
+    upload_time: datetime
+    completed_at: datetime | None = None
 
 
 class ColumnInfo(BaseModel):
@@ -17,17 +38,21 @@ class ChartRecommendation(BaseModel):
     reason: str = ""
 
 
-class DatasetSummary(BaseModel):
-    id: str
-    name: str
-    status: str
-    row_count: int | None = None
-    column_count: int | None = None
+class DatasetProfile(BaseModel):
+    dataset_id: str
+    row_count: int
+    column_count: int
+    columns: list[ColumnInfo] = Field(default_factory=list)
+    summary_stats: dict[str, Any] = Field(default_factory=dict)
+    categorical_summaries: dict[str, Any] = Field(default_factory=dict)
+    missing_values: dict[str, Any] = Field(default_factory=dict)
+    preview: list[dict[str, Any]] = Field(default_factory=list)
+    chart_recommendations: list[ChartRecommendation] = Field(default_factory=list)
+    processed_path: str | None = None
 
 
 class DatasetDetail(DatasetSummary):
-    preview: list[dict[str, Any]] = []
-    columns: list[ColumnInfo] = []
-    summary_stats: dict[str, Any] = {}
-    chart_recommendations: list[ChartRecommendation] = []
-    ai_explanation: str | None = None
+    file_path: str
+    processed_path: str | None = None
+    profile: DatasetProfile | None = None
+    ai_summary: str | None = None

@@ -1,5 +1,5 @@
-# DataLy local development stack (skeleton)
-# Services: API, frontend, PostgreSQL; Redis/Azure wired in later.
+# DataLy local data platform — free tier, no paid cloud services.
+# MVP: Postgres + API + optional Kafka. Spark/Airflow are Phase 2 profiles.
 
 services:
   db:
@@ -18,10 +18,30 @@ services:
       timeout: 5s
       retries: 5
 
-  # redis:
-  #   image: redis:7-alpine
-  #   ports:
-  #     - "6379:6379"
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    profiles: ["kafka", "full"]
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    profiles: ["kafka", "full"]
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
 
   backend:
     build:
@@ -33,25 +53,51 @@ services:
       - ./backend/.env
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@db:5432/dataly}
+      DATA_LAKE_ROOT: /data_lake
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      INLINE_PROCESSING: "true"
     volumes:
       - ./backend:/app
-      - ./data:/data
+      - ./data_lake:/data_lake
     depends_on:
       db:
         condition: service_healthy
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    profiles: ["kafka", "full"]
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@db:5432/dataly}
+      DATA_LAKE_ROOT: /data_lake
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      KAFKA_ENABLED: "true"
+      INLINE_PROCESSING: "false"
+    volumes:
+      - ./backend:/app
+      - ./data_lake:/data_lake
+    depends_on:
+      - db
+      - kafka
+    command: python -m app.pipeline.workers.dataset_worker consume
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "${FRONTEND_PORT:-5173}:5173"
+      - "${FRONTEND_PORT:-3000}:3000"
     environment:
-      VITE_API_BASE_URL: http://localhost:8000/api/v1
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api
     volumes:
       - ./frontend:/app
       - /app/node_modules
+      - /app/.next
     depends_on:
       - backend
 

@@ -1,9 +1,9 @@
-# Pipeline (Developer 1)
+# Pipeline
 
-Python data processing: load CSV, infer types, missing values, summary statistics, chart recommendations.
+| Path | Role |
+|------|------|
+| `spark/` | Batch profiling (PySpark + pandas fallback) |
+| `workers/` | **MVP** — consumes events or inline processing |
+| `airflow/dags/` | **Phase 2** — orchestration skeleton |
 
-Invoked by jobs after upload—not by the frontend. Output is JSON persisted via services/DB.
-
-- `profiler.py` — core profiling logic
-- `charts.py` — chart recommendation rules
-- `runner.py` — entrypoint called from job worker
+Airflow is not required to run the system.

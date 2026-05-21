@@ -1,17 +1,10 @@
-from fastapi.testclient import TestClient
-
-from app.main import app
-
-client = TestClient(app)
-
-
-def test_root():
-    response = client.get("/")
-    assert response.status_code == 200
-    assert response.json()["app"] == "DataLy"
+def test_root(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert r.json()["app"] == "DataLy"
 
 
-def test_health():
-    response = client.get("/api/v1/health")
-    assert response.status_code == 200
-    assert response.json()["status"] == "healthy"
+def test_health(client):
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    assert r.json()["status"] == "healthy"
