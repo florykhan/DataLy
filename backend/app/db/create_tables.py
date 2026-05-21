@@ -1,3 +1,6 @@
+"""
+Dev script: python -m app.db.create_tables
+"""
 from app.db.session import engine, Base
 
 from app.models.user import User
@@ -9,3 +12,4 @@ def create_tables():
 
 if __name__ == "__main__":
     create_tables()
+    print("Tables created (if models are defined).")
