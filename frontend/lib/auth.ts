@@ -52,12 +52,21 @@ export async function signIn(_username: string, _password: string): Promise<User
 
   const res = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: formData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: _username, password: _password }),
   });
 
   if (!res.ok) {
-    throw new Error("Invalid credentials");
+    const errorText = await res.text();
+  
+    console.error("LOGIN FAILED:", {
+      status: res.status,
+      statusText: res.statusText,
+      body: errorText,
+      url: `${API_URL}/auth/login`,
+    });
+  
+    throw new Error(`Login failed: ${res.status} ${errorText}`);
   }
 
   const data: LoginResponse = await res.json();

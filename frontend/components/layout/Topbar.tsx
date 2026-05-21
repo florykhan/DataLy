@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { LogoutBtn } from "../auth/LogoutBtn";
 
 interface TopbarProps {
   title: string;
@@ -23,6 +24,8 @@ export function Topbar({ title, subtitle, actions }: TopbarProps) {
         >
           AA
         </Link>
+
+        <LogoutBtn />
       </div>
     </header>
   );
