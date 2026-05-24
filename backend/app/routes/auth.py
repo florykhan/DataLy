@@ -12,14 +12,17 @@ router = APIRouter()
 
 @router.post("/register", response_model=UserResponse)
 def register(user_data: UserRegister, db: Session = Depends(get_db)):
-    existing_user = db.query(User).filter(User.username == user_data.username).first()
+    email = user_data.email.lower()
+    existing_user = db.query(User).filter(User.email == email).first()
+    print(user_data.username)
 
     if existing_user:
-        raise HTTPException(status_code=400, detail="Username already exists")
-    
+        raise HTTPException(status_code=400, detail="Email already registered")
     new_user = User(
+        email=email,
         username=user_data.username,
-        hashed_psw=hash_password(user_data.password)
+        hashed_psw=hash_password(user_data.password),
+        is_email_verified=False,
     )
 
     db.add(new_user)
@@ -31,13 +34,13 @@ def register(user_data: UserRegister, db: Session = Depends(get_db)):
 
 @router.post("/login")
 def login(user_data: UserLogin, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.username == user_data.username).first()
-
+    user = db.query(User).filter(User.email == user_data.email).first()
+    print(user_data.email)
     if not user:
-        raise HTTPException(status_code=401, detail="Invalid username or password")
+        raise HTTPException(status_code=401, detail="Invalid username")
     
     if not verify_password(user_data.password, user.hashed_psw):
-        raise HTTPException(status_code=401, detail="Invalid username or password")
+        raise HTTPException(status_code=401, detail="Invalid password")
     
     access_token = create_access_token(
         data={

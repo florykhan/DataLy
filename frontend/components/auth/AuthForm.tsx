@@ -25,7 +25,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       if (mode === "login") {
         await signIn(email, password);
       } else {
-        await signUp(email, password, name);
+        await signUp(name, email, password);
       }
       router.push("/workspace");
     } finally {

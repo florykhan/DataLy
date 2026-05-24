@@ -44,16 +44,17 @@ const MOCK_USER: User = {
 };
 
 
-export async function signIn(_username: string, _password: string): Promise<User> {
-  const formData = new URLSearchParams();
-
-  formData.append("username", _username);
-  formData.append("password", _password);
+export async function signIn(_email: string, _password: string, /*_username?: string*/): Promise<User> {
+  // const formData = new URLSearchParams();
+  // const log = (_email ?? _username)!;
+  // formData.append("email", log);
+  // formData.append("email", _email);
+  // formData.append("password", _password);
 
   const res = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username: _username, password: _password }),
+    body: JSON.stringify({ email: _email, /*username: _username,*/ password: _password }),
   });
 
   if (!res.ok) {
@@ -83,21 +84,21 @@ export async function signIn(_username: string, _password: string): Promise<User
 }
 
 export async function signUp(
-  // _email: string,
   _username: string,
+  _email: string,
   _password: string
 ): Promise<User> {
   const res = await fetch(`${API_URL}/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ /*email: _email,*/ username: _username, password: _password }),
+    body: JSON.stringify({ username: _username, email: _email, password: _password }),
   });
 
   if (!res.ok) {
     throw new Error("Registration failed");
   }
 
-  return signIn(_username, _password);
+  return signIn(_email = _email, _password = _password, /*_username = _username*/);
 }
 
 export async function signOut(): Promise<void> {
