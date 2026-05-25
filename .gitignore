@@ -37,3 +37,6 @@ logs/
 
 # Docker
 .docker/
+
+# Personal local notes (not for repo)
+backend/app/pipeline/spark/README.md
