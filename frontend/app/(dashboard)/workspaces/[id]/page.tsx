@@ -17,6 +17,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/ui/Table";
+import { apiFetch } from "@/services/apiFetch";
 
 
 type Workspace = {
@@ -55,10 +56,8 @@ export default function WorkspacePage() {
         setLoadingDatasets(true);
         setDatasetsError("");
 
-        const token = localStorage.getItem("access_token");
-        const res = await fetch(`${API_URL}/workspaces/${id}/datasets`, {
+        const res = await apiFetch(`workspaces/${id}/datasets`, {
           method: "GET",
-          headers: { Authorization: `Bearer ${token}` },
         });
 
         if (!res.ok){
@@ -82,10 +81,7 @@ export default function WorkspacePage() {
     useEffect(() => {
         async function fetchWorkspace() {
             try {
-              const token = localStorage.getItem("access_token");
-              const res = await fetch(`${API_URL}/workspaces/${id}`, {
-                  headers: { Authorization: `Bearer ${token}`},
-              });
+              const res = await apiFetch(`workspaces/${id}`);
 
               if (!res.ok) {
                   throw new Error(`Failed to fetch workspace: ${res.statusText}`);

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/services/apiFetch";
 import { useState } from "react";
 
 type UploadDatasetModalProps = {
@@ -32,11 +33,10 @@ export function UploadDatasetModal({
 
             const token = localStorage.getItem("access_token");
 
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/workspaces/${workspaceId}/datasets`,
+            const res = await apiFetch(
+                `workspaces/${workspaceId}/datasets`,
                 {
                     method: "POST",
-                    headers: { Authorization: `Bearer ${token}` },
                     body: formData,
                 }
             );

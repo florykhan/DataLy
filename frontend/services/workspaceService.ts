@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "@/lib/constants";
+import { apiFetch } from "./apiFetch";
 
 export type Workspace = 
 {
@@ -26,9 +27,8 @@ function getAuthHeaders(): HeadersInit
 }
 
 export async function getWorkspaces(): Promise<Workspace[]> {
-    const response = await fetch(`${API_BASE_URL}workspaces/`, {
-        method: "GET",
-        headers: getAuthHeaders(),
+    const response = await apiFetch(`workspaces/`, {
+        method: "GET"
     });
     
     if (!response.ok)
@@ -40,9 +40,8 @@ export async function getWorkspaces(): Promise<Workspace[]> {
 }
 
 export async function createWorkspace(name: string): Promise<Workspace> {
-    const response = await fetch(`${API_BASE_URL}workspaces/`, {
+    const response = await apiFetch(`workspaces/`, {
         method: "POST",
-        headers: getAuthHeaders(),
         body: JSON.stringify({ name }),
     });
 
@@ -57,9 +56,8 @@ export async function renameWorkspace(
     workspaceId: number,
     name: string
 ): Promise<Workspace> {
-    const response = await fetch(`${API_BASE_URL}workspaces/${workspaceId}/`, {
+    const response = await apiFetch(`workspaces/${workspaceId}/`, {
         method: "PUT",
-        headers: getAuthHeaders(),
         body: JSON.stringify({ name }),
     });
 
@@ -71,9 +69,8 @@ export async function renameWorkspace(
 }
 
 export async function deleteWorkspace(workspaceId: number): Promise<void> {
-    const response = await fetch(`${API_BASE_URL}workspaces/${workspaceId}/`, {
+    const response = await apiFetch(`workspaces/${workspaceId}/`, {
         method: "DELETE",
-        headers: getAuthHeaders(),
     });
 
     if (!response.ok) {
