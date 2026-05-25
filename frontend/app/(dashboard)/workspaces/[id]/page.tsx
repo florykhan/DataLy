@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { UploadDatasetModal } from "@/components/modals/UploadDatasetModal";
 import { Topbar, TopbarUploadAction } from "@/components/layout/Topbar";
 import { listDatasets } from "@/services/datasetService";
-import { Badge } from "@/components/ui/Badge";
 import { formatDate, formatNumber } from "@/lib/utils";
+import { useParams, useRouter } from "next/navigation";
+import { Badge } from "@/components/ui/Badge";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import {
@@ -17,11 +18,21 @@ import {
   TableRow,
 } from "@/components/ui/Table";
 
+
 type Workspace = {
     id: string;
     name: string;
     status?: string;
 };
+
+type Dataset = {
+    id: number;
+    name: string;
+    status: string;
+    row_count?: number | null;
+    column_count?: number | null;
+    updated_at: string;
+}
 
 const datasets = await listDatasets();
 
@@ -29,10 +40,44 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export default function WorkspacePage() {
 
+    const router = useRouter();
     const { id } = useParams();
     const [workspace, setWorkspace] = useState<Workspace | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const [ datasets, setDatasets ] = useState<Dataset[]>([]);
+    const [loadingDatasets, setLoadingDatasets] = useState(true);
+    const [datasetsError, setDatasetsError] = useState("");
+
+    async function loadDatasets() {
+      try {
+        setLoadingDatasets(true);
+        setDatasetsError("");
+
+        const token = localStorage.getItem("access_token");
+        const res = await fetch(`${API_URL}/workspaces/${id}/datasets`, {
+          method: "GET",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (!res.ok){
+          const data = await res.json().catch(() => null);
+          throw new Error(data?.detail || "Failed to load datasets");
+        }
+
+        const data = await res.json();
+        setDatasets(data);
+      } catch (err: any) {
+        setDatasetsError(err.message || "An error occurred while loading datasets");
+      } finally {
+        setLoadingDatasets(false);
+      }
+    }
+
+    useEffect(() => {
+      loadDatasets();
+    }, [id]);
 
     useEffect(() => {
         async function fetchWorkspace() {
@@ -84,7 +129,7 @@ export default function WorkspacePage() {
     
       return (
         <>
-          <Topbar title={workspace.name} subtitle="Datasets: Managed tables and uploaded files" actions={<TopbarUploadAction />} />
+          <Topbar title={workspace.name} subtitle="Datasets: Managed tables and uploaded files"/>
           <div className="p-6">
 
             <Link
@@ -93,6 +138,23 @@ export default function WorkspacePage() {
             >
               ← Back to workspaces
             </Link>
+
+            <div className="mb-4 flex items-center justify-between">
+              <h1 className="text-xl font-semibold text-white">Datasets</h1>
+              
+              <UploadDatasetModal 
+                workspaceId={workspace.id}
+                onUploaded={loadDatasets}
+              />
+            </div>
+
+            {loadingDatasets && (
+              <p className="mb-3 text-sm text-slate-400">Loading datasets...</p>
+            )}
+
+            {datasetsError && (
+              <p className="mb-3 text-sm text-red-400">{datasetsError}</p>
+            )}
 
             <Table>
               <TableHead>
@@ -119,7 +181,7 @@ export default function WorkspacePage() {
                     </TableCell>
                     <TableCell>{ds.row_count != null ? formatNumber(ds.row_count) : "—"}</TableCell>
                     <TableCell>{ds.column_count ?? "—"}</TableCell>
-                    <TableCell>{formatDate(ds.updated_at)}</TableCell>
+                    <TableCell>{ds.updated_at ? formatDate(ds.updated_at) : "—"}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

@@ -2,32 +2,18 @@ from typing import Any
 
 from pydantic import BaseModel
 
-
-class ColumnInfo(BaseModel):
+class DatasetCreate(BaseModel):
+    id: int
+    workspace_id: int
+    user_id: int
     name: str
-    dtype: str
-    missing_count: int = 0
-    missing_pct: float = 0.0
+    file_path: str
 
 
-class ChartRecommendation(BaseModel):
-    chart_type: str
-    x_column: str | None = None
-    y_column: str | None = None
-    reason: str = ""
-
-
-class DatasetSummary(BaseModel):
-    id: str
+class DatasetResponse(BaseModel):
+    id: int
+    workspace_id: int
+    user_id: int
     name: str
+    file_path: str
     status: str
-    row_count: int | None = None
-    column_count: int | None = None
-
-
-class DatasetDetail(DatasetSummary):
-    preview: list[dict[str, Any]] = []
-    columns: list[ColumnInfo] = []
-    summary_stats: dict[str, Any] = {}
-    chart_recommendations: list[ChartRecommendation] = []
-    ai_explanation: str | None = None

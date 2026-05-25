@@ -3,8 +3,6 @@ from fastapi import APIRouter
 from app.routes import (
     workspace,
     db_check,
-    datasets,
-    uploads,
     auth
 )
 
@@ -25,18 +23,5 @@ api_router.include_router(
 api_router.include_router(
     workspace.router,
     prefix="/workspaces",
-    tags=["Workspaces"]
-)
-
-api_router.include_router(
-    datasets.router,
-    prefix="/datasets",
-    tags=["Datasets"]
-)
-
-
-api_router.include_router(
-    uploads.router,
-    prefix="/uploads",
-    tags=["Uploads"]
+    tags=[]
 )

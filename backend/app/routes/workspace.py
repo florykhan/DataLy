@@ -6,10 +6,16 @@ from app.models.user import User
 from app.models.workspace import Workspace
 from app.schemas.workspace import WorkspaceCreate, WorkspaceResponse
 from app.dependencies.auth import get_current_user
+from app.routes.datasets import router as datasets_router
 
 router = APIRouter()
 
-@router.post("/", response_model=WorkspaceResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+        "/",
+        response_model=WorkspaceResponse,
+        status_code=status.HTTP_201_CREATED,
+        tags=["Workspaces"]
+)
 def create_workspace(
     workspace_data: WorkspaceCreate,
     db: Session = Depends(get_db),
@@ -27,17 +33,18 @@ def create_workspace(
 
     return new_workspace
 
-@router.get("/", response_model=list[WorkspaceResponse])
+
+@router.get("/", response_model=list[WorkspaceResponse], tags=["Workspaces"])
 def get_my_workspaces(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    workspaces = (db.query(Workspace).filter(Workspace.owner_id == current_user.id).all())
+    workspaces = db.query(Workspace).filter(Workspace.owner_id == current_user.id).all()
 
     return workspaces
 
 
-@router.get("/{workspace_id}", response_model=WorkspaceResponse)
+@router.get("/{workspace_id}", response_model=WorkspaceResponse, tags=["Workspaces"])
 def get_workspace(
     workspace_id: int,
     db: Session = Depends(get_db),
@@ -56,7 +63,8 @@ def get_workspace(
     
     return workspace
 
-@router.put("/{workspace_id}", response_model=WorkspaceResponse)
+
+@router.put("/{workspace_id}", response_model=WorkspaceResponse, tags=["Workspaces"])
 def update_workspace(
     workspace_id: int,
     workspace_data: WorkspaceCreate,
@@ -82,7 +90,7 @@ def update_workspace(
     return workspace
 
 
-@router.delete("/{workspace_id}")
+@router.delete("/{workspace_id}", tags=["Workspaces"])
 def delete_workspace(
     workspace_id: int,
     db: Session = Depends(get_db),
@@ -103,4 +111,11 @@ def delete_workspace(
     db.commit()
 
     return {"message": "Workspace deleted successfully"}
+
+
+router.include_router(
+    datasets_router,
+    prefix="/{workspace_id}/datasets",
+    tags=[]
+)
     
