@@ -6,7 +6,7 @@ import type { Job } from "@/types/job";
 export const MOCK_DATASETS: DatasetSummary[] = [
   {
     id: "ds-001",
-    name: "sales_q4_2024",
+    name: "TEST_sales_q4_2024",
     status: "ready",
     row_count: 12840,
     column_count: 14,
@@ -14,7 +14,7 @@ export const MOCK_DATASETS: DatasetSummary[] = [
   },
   {
     id: "ds-002",
-    name: "customer_churn",
+    name: "TEST_customer_churn",
     status: "processing",
     row_count: null,
     column_count: 22,
@@ -22,7 +22,7 @@ export const MOCK_DATASETS: DatasetSummary[] = [
   },
   {
     id: "ds-003",
-    name: "inventory_snapshot",
+    name: "TEST_inventory_snapshot",
     status: "ready",
     row_count: 5021,
     column_count: 9,
