@@ -1,0 +1,1201 @@
+order_id,order_date,country,city,product_category,product_name,quantity,unit_price,revenue,payment_method,customer_age,customer_gender,discount_pct
+ORD-20230000,2024-09-18,United States,Houston,Sports,Dumbbell Set,3,74.99,214.17,Apple Pay,39.0,Male,4.8
+ORD-20230001,2023-11-20,Australia,Melbourne,Home,Storage Bins,3,27.87,79.85,Credit Card,61.0,Female,4.5
+ORD-20230002,2024-07-22,United States,Seattle,Home,Storage Bins,4,36.83,139.22,Debit Card,60.0,Non-binary,5.5
+ORD-20230003,2023-12-09,Germany,Berlin,Beauty,Shampoo Set,1,83.17,79.01,Debit Card,42.0,Male,5.0
+ORD-20230004,2024-08-30,Canada,Montreal,Electronics,4K Monitor,4,50.79,195.44,Debit Card,29.0,Female,3.8
+ORD-20230005,2024-05-29,Australia,Brisbane,Sports,Tennis Racket,3,37.49,108.76,Apple Pay,56.0,Female,3.3
+ORD-20230006,2024-04-08,France,Lyon,Electronics,USB-C Hub,3,61.71,171.62,Debit Card,,Female,7.3
+ORD-20230007,2023-02-12,France,Marseille,Electronics,Wireless Earbuds,5,58.76,277.93,Debit Card,55.0,Female,5.4
+ORD-20230008,2023-01-17,Germany,Hamburg,Apparel,Running Shoes,2,36.24,71.18,Debit Card,26.0,Male,1.8
+ORD-20230009,2023-08-09,Germany,Munich,Electronics,4K Monitor,2,42.78,84.45,PayPal,69.0,Male,1.3
+ORD-20230010,2024-07-22,Germany,Berlin,Sports,Hydration Pack,2,67.06,130.5,Credit Card,43.0,Female,2.7
+ORD-20230011,2023-05-10,Australia,Sydney,Beauty,Electric Toothbrush,3,20.18,57.94,Credit Card,51.0,Male,4.3
+ORD-20230012,2023-01-31,Canada,Toronto,Sports,Dumbbell Set,4,94.4,358.34,Google Pay,27.0,Male,
+ORD-20230013,2024-03-07,France,Lyon,Home,Desk Lamp,4,39.56,156.5,PayPal,45.0,Male,1.1
+ORD-20230014,2023-12-12,Germany,Hamburg,Electronics,Mechanical Keyboard,3,51.79,151.18,PayPal,65.0,Male,2.7
+ORD-20230015,2023-03-21,Canada,Toronto,Apparel,Denim Jeans,2,34.21,65.61,Google Pay,70.0,Female,4.1
+ORD-20230016,2023-09-28,United Kingdom,London,Electronics,Mechanical Keyboard,3,28.45,80.4,Google Pay,47.0,Female,5.8
+ORD-20230017,2023-02-02,France,Marseille,Electronics,Wireless Earbuds,3,22.78,67.66,PayPal,68.0,Male,
+ORD-20230018,2024-04-28,Germany,Berlin,Electronics,USB-C Hub,2,82.14,155.24,Debit Card,31.0,Female,5.5
+ORD-20230019,2023-05-11,United States,Seattle,Beauty,Face Serum,4,99.86,393.45,Apple Pay,46.0,Female,1.5
+ORD-20230020,2023-04-07,France,Paris,Electronics,Wireless Earbuds,2,63.7,126.51,Apple Pay,29.0,Male,0.7
+ORD-20230021,2023-04-06,United States,Houston,Electronics,Mechanical Keyboard,5,34.25,166.11,Apple Pay,34.0,Male,3.0
+ORD-20230022,2024-04-07,Germany,Berlin,Home,Air Purifier,1,24.62,23.98,Credit Card,71.0,Male,2.6
+ORD-20230023,2023-01-14,Germany,Munich,Sports,Hydration Pack,5,86.77,413.46,Google Pay,52.0,Male,4.7
+ORD-20230024,2023-10-01,Australia,Melbourne,Apparel,Winter Jacket,1,82.94,77.88,PayPal,31.0,Male,6.1
+ORD-20230025,2023-02-18,France,Marseille,Beauty,Face Serum,5,36.51,169.77,Debit Card,70.0,Female,7.0
+ORD-20230026,2023-03-26,United States,Los Angeles,Home,Coffee Maker,3,39.21,112.69,Apple Pay,56.0,Female,4.2
+ORD-20230027,2024-09-30,Australia,Sydney,Beauty,Electric Toothbrush,4,30.06,116.87,Google Pay,50.0,Female,2.8
+ORD-20230028,2024-01-18,United Kingdom,London,Electronics,4K Monitor,5,24.24,111.99,Debit Card,66.0,Male,7.6
+ORD-20230029,2024-07-23,United Kingdom,Birmingham,Apparel,Cotton T-Shirt,3,46.01,132.78,Debit Card,66.0,Female,3.8
+ORD-20230030,2023-07-14,Australia,Melbourne,Sports,Tennis Racket,2,36.43,72.5,Apple Pay,38.0,Female,0.5
+ORD-20230031,2023-08-05,Germany,Munich,Electronics,Mechanical Keyboard,2,91.38,174.17,Debit Card,66.0,Male,4.7
+ORD-20230032,2024-04-07,United Kingdom,Birmingham,Home,Air Purifier,4,30.46,113.92,Debit Card,,Male,6.5
+ORD-20230033,2023-03-03,Canada,Toronto,Sports,Tennis Racket,3,18.83,53.78,Apple Pay,62.0,Male,4.8
+ORD-20230034,2024-03-06,France,Marseille,Electronics,4K Monitor,4,30.9,117.91,Google Pay,47.0,Male,4.6
+ORD-20230035,2024-03-13,France,Marseille,Home,Desk Lamp,2,32.29,61.67,Google Pay,41.0,Male,4.5
+ORD-20230036,2024-10-17,United Kingdom,Birmingham,Sports,Dumbbell Set,4,50.85,192.42,Debit Card,26.0,Male,5.4
+ORD-20230037,2024-06-16,Canada,Vancouver,Sports,Dumbbell Set,1,29.7,29.17,Google Pay,74.0,Male,1.8
+ORD-20230038,2024-09-12,France,Marseille,Home,Coffee Maker,2,39.93,79.38,Credit Card,43.0,Male,0.6
+ORD-20230039,2023-11-19,Germany,Berlin,Beauty,Shampoo Set,2,56.93,107.03,Google Pay,65.0,Female,6.0
+ORD-20230040,2024-04-19,Canada,Montreal,Electronics,Mechanical Keyboard,1,67.9,63.76,Debit Card,62.0,Female,6.1
+ORD-20230041,2023-01-27,United States,Seattle,Apparel,Denim Jeans,5,41.9,189.18,PayPal,66.0,Female,9.7
+ORD-20230042,2024-07-17,Australia,Brisbane,Beauty,Sunscreen SPF50,1,81.38,72.75,Google Pay,46.0,Male,10.6
+ORD-20230043,2023-04-24,Canada,Vancouver,Electronics,USB-C Hub,3,19.8,58.39,Google Pay,52.0,Female,1.7
+ORD-20230044,2024-10-07,United States,Houston,Electronics,Wireless Earbuds,2,16.33,29.88,Apple Pay,44.0,Male,
+ORD-20230045,2023-04-16,United Kingdom,Manchester,Beauty,Electric Toothbrush,3,92.42,270.05,Apple Pay,71.0,Female,2.6
+ORD-20230046,2023-12-13,Germany,Munich,Sports,Dumbbell Set,5,140.1,675.98,Google Pay,52.0,Male,3.5
+ORD-20230047,2023-06-08,France,Lyon,Electronics,4K Monitor,5,14.29,70.09,Credit Card,30.0,Male,1.9
+ORD-20230048,2024-04-18,Germany,Munich,Home,Air Purifier,3,49.5,141.07,Apple Pay,53.0,Female,5.0
+ORD-20230049,2024-10-09,France,Lyon,Beauty,Electric Toothbrush,3,61.52,174.96,Apple Pay,65.0,Male,5.2
+ORD-20230050,2024-09-06,United States,New York,Electronics,Wireless Earbuds,5,54.69,262.79,Credit Card,60.0,Female,3.9
+ORD-20230051,2023-09-29,Germany,Hamburg,Sports,Hydration Pack,3,73.14,216.35,Apple Pay,35.0,Male,1.4
+ORD-20230052,2024-04-12,United States,Houston,Sports,Dumbbell Set,5,42.63,200.36,Apple Pay,65.0,Prefer not to say,6.0
+ORD-20230053,2024-12-23,France,Lyon,Apparel,Cotton T-Shirt,5,40.24,187.52,Credit Card,42.0,Female,6.8
+ORD-20230054,2024-10-24,France,Paris,Apparel,Running Shoes,2,57.33,113.28,Google Pay,46.0,Female,1.2
+ORD-20230055,2024-04-10,United Kingdom,London,Beauty,Sunscreen SPF50,5,40.5,195.41,Google Pay,48.0,Female,3.5
+ORD-20230056,2024-07-15,France,,Apparel,Winter Jacket,3,136.91,390.19,PayPal,37.0,Male,5.0
+ORD-20230057,2023-10-18,France,Lyon,Home,Coffee Maker,1,53.72,51.79,PayPal,19.0,Male,3.6
+ORD-20230058,2024-03-12,Australia,Melbourne,Home,Desk Lamp,1,43.06,40.95,Debit Card,53.0,Female,4.9
+ORD-20230059,2024-06-10,France,Marseille,Sports,Hydration Pack,3,23.67,68.88,Debit Card,43.0,Male,3.0
+ORD-20230060,2024-12-19,France,Lyon,Home,Storage Bins,1,51.26,45.16,PayPal,20.0,Male,11.9
+ORD-20230061,2023-12-06,France,Lyon,Beauty,Sunscreen SPF50,5,16.84,80.41,Apple Pay,63.0,Male,4.5
+ORD-20230062,2023-09-30,Germany,Hamburg,Apparel,Running Shoes,1,60.09,58.41,Credit Card,67.0,Male,2.8
+ORD-20230063,2023-06-21,Germany,Hamburg,Apparel,Running Shoes,5,99.3,482.1,Apple Pay,19.0,Female,2.9
+ORD-20230064,2023-06-23,Australia,Brisbane,Sports,Tennis Racket,2,11.86,21.11,Apple Pay,40.0,Female,11.0
+ORD-20230065,2023-03-03,Canada,Montreal,Beauty,Face Serum,4,59.65,236.93,Google Pay,41.0,Female,0.7
+ORD-20230066,2024-05-26,United States,Chicago,Electronics,USB-C Hub,5,17.26,83.62,Credit Card,38.0,Female,3.1
+ORD-20230067,2023-11-27,Germany,Berlin,Home,Coffee Maker,2,49.28,86.24,Apple Pay,48.0,Female,12.5
+ORD-20230068,2023-08-26,Germany,Hamburg,Apparel,Running Shoes,3,58.27,170.61,Credit Card,35.0,Female,2.4
+ORD-20230069,2024-09-30,United Kingdom,London,Electronics,Wireless Earbuds,2,55.25,103.98,Debit Card,45.0,Prefer not to say,5.9
+ORD-20230070,2024-10-20,Canada,Montreal,Apparel,Cotton T-Shirt,4,35.18,137.76,PayPal,72.0,Male,2.1
+ORD-20230071,2024-12-01,France,Lyon,Electronics,Wireless Earbuds,5,28.37,137.45,PayPal,47.0,Female,3.1
+ORD-20230072,2023-10-08,United States,New York,Beauty,Face Serum,4,79.6,312.99,PayPal,,Female,1.7
+ORD-20230073,2023-01-01,United Kingdom,London,Home,Storage Bins,1,39.81,39.29,Apple Pay,65.0,Female,1.3
+ORD-20230074,2023-12-17,United Kingdom,London,Home,Coffee Maker,5,26.91,123.65,Apple Pay,44.0,Male,8.1
+ORD-20230075,2023-04-11,United Kingdom,London,Sports,Yoga Mat,2,52.09,100.01,Google Pay,53.0,Female,4.0
+ORD-20230076,2024-09-12,United States,Chicago,Apparel,Denim Jeans,4,47.2,176.15,Debit Card,66.0,Female,6.7
+ORD-20230077,2024-03-16,United Kingdom,Birmingham,Home,Desk Lamp,5,119.32,556.03,Credit Card,52.0,Female,6.8
+ORD-20230078,2023-02-27,Canada,Vancouver,Sports,Dumbbell Set,5,53.92,267.17,Debit Card,58.0,Male,0.9
+ORD-20230079,2024-03-09,Australia,Sydney,Electronics,USB-C Hub,1,45.0,42.98,Credit Card,74.0,Female,4.5
+ORD-20230080,2024-03-02,France,Paris,Home,Storage Bins,3,44.98,127.65,Credit Card,33.0,Female,5.4
+ORD-20230081,2024-04-29,Germany,Munich,Electronics,4K Monitor,2,16.73,32.42,Debit Card,32.0,Male,3.1
+ORD-20230082,2024-05-09,United Kingdom,Manchester,Home,Desk Lamp,4,90.74,323.76,Debit Card,47.0,Female,10.8
+ORD-20230083,2023-10-25,United States,Houston,Apparel,Denim Jeans,3,31.64,90.17,PayPal,72.0,Female,5.0
+ORD-20230084,2024-10-28,Australia,Sydney,Beauty,Sunscreen SPF50,5,23.59,117.36,Apple Pay,47.0,Male,0.5
+ORD-20230085,2024-02-21,Canada,Montreal,Home,Storage Bins,5,24.04,115.15,Credit Card,29.0,Male,4.2
+ORD-20230086,2023-10-03,Germany,Berlin,Apparel,Cotton T-Shirt,5,117.28,564.7,Apple Pay,51.0,Female,3.7
+ORD-20230087,2023-12-08,United States,Houston,Home,Storage Bins,3,73.68,211.09,PayPal,57.0,Female,4.5
+ORD-20230088,2023-03-14,United States,Seattle,Sports,Yoga Mat,1,43.29,41.64,Apple Pay,47.0,Female,3.8
+ORD-20230089,2023-12-18,Germany,Berlin,Electronics,Wireless Earbuds,0,66.58,61.45,Credit Card,34.0,Male,7.7
+ORD-20230090,2024-12-19,United Kingdom,Birmingham,Sports,Hydration Pack,1,24.26,23.9,PayPal,49.0,Female,1.5
+ORD-20230091,2024-01-31,Australia,Brisbane,Sports,Tennis Racket,3,35.71,103.38,Apple Pay,59.0,Female,3.5
+ORD-20230092,2024-07-08,France,Lyon,Beauty,Shampoo Set,1,41.22,38.5,Google Pay,23.0,Female,6.6
+ORD-20230093,2023-10-29,United Kingdom,Birmingham,Sports,Yoga Mat,4,60.68,237.87,Google Pay,37.0,Male,2.0
+ORD-20230094,2023-04-28,Australia,Sydney,Apparel,Running Shoes,2,27.75,52.78,Apple Pay,48.0,Male,4.9
+ORD-20230095,2023-04-02,Australia,Melbourne,Apparel,Running Shoes,2,57.2,105.48,Debit Card,29.0,Female,7.8
+ORD-20230096,2024-10-31,France,Paris,Apparel,Running Shoes,1,72.79,68.79,Google Pay,28.0,Prefer not to say,5.5
+ORD-20230097,2023-12-09,United States,Seattle,Beauty,Electric Toothbrush,2,57.31,106.6,Credit Card,63.0,Male,7.0
+ORD-20230098,2023-06-04,United States,Houston,Sports,Hydration Pack,5,48.04,235.64,PayPal,34.0,Female,1.9
+ORD-20230099,2023-04-22,Germany,Munich,Sports,Yoga Mat,3,42.17,118.29,Google Pay,,Male,6.5
+ORD-20230100,2024-11-24,Canada,Vancouver,Electronics,4K Monitor,4,19.26,73.5,Debit Card,43.0,Male,4.6
+ORD-20230101,2024-01-23,Australia,Brisbane,Apparel,Cotton T-Shirt,3,34.28,97.8,PayPal,40.0,Male,4.9
+ORD-20230102,2024-10-24,United States,Houston,Home,Air Purifier,4,70.32,268.06,PayPal,25.0,Female,4.7
+ORD-20230103,2024-04-28,United Kingdom,Birmingham,Electronics,Mechanical Keyboard,4,55.06,216.5,Google Pay,,Male,1.7
+ORD-20230104,2023-04-12,United Kingdom,London,Beauty,Shampoo Set,4,62.86,239.12,Apple Pay,57.0,Male,4.9
+ORD-20230105,2024-04-01,Canada,Vancouver,Sports,Dumbbell Set,2,79.44,143.79,Apple Pay,40.0,Male,9.5
+ORD-20230106,2024-11-14,France,Lyon,Apparel,Winter Jacket,1,64.88,63.78,Debit Card,37.0,Female,1.7
+ORD-20230107,2024-09-07,Germany,Hamburg,Beauty,Sunscreen SPF50,2,56.86,112.01,Google Pay,44.0,Female,1.5
+ORD-20230108,2023-07-08,Canada,Vancouver,Sports,Dumbbell Set,2,57.09,109.16,Apple Pay,27.0,Female,4.4
+ORD-20230109,2024-09-04,United States,Los Angeles,Home,Storage Bins,1,42.84,41.13,PayPal,28.0,Female,4.0
+ORD-20230110,2024-11-12,United States,Chicago,Home,Air Purifier,5,98.44,469.56,Apple Pay,68.0,Male,4.6
+ORD-20230111,2023-05-09,Germany,Berlin,Sports,Hydration Pack,3,38.39,112.52,Credit Card,74.0,Prefer not to say,2.3
+ORD-20230112,2024-06-15,United States,Chicago,Electronics,Wireless Earbuds,4,76.36,282.23,PayPal,56.0,Female,7.6
+ORD-20230113,2024-08-22,United Kingdom,Birmingham,Sports,Hydration Pack,5,91.56,423.01,PayPal,68.0,Female,7.6
+ORD-20230114,2023-04-23,Canada,Montreal,Beauty,Face Serum,2,54.25,106.44,Debit Card,62.0,Female,1.9
+ORD-20230115,2023-05-03,Germany,Munich,Sports,Hydration Pack,2,39.09,77.79,Credit Card,23.0,Female,0.5
+ORD-20230116,2024-07-03,Canada,Montreal,Home,Desk Lamp,2,42.57,78.07,Google Pay,29.0,Male,8.3
+ORD-20230117,2023-05-09,France,Paris,Sports,Yoga Mat,2,78.29,146.72,Debit Card,55.0,Female,6.3
+ORD-20230118,2024-12-13,France,Lyon,Electronics,USB-C Hub,5,11.61,57.24,PayPal,59.0,Male,1.4
+ORD-20230119,2024-06-02,Australia,Melbourne,Apparel,Cotton T-Shirt,2,35.64,67.15,PayPal,41.0,Male,5.8
+ORD-20230120,2023-10-09,United States,Seattle,Apparel,Denim Jeans,1,54.68,52.16,Debit Card,21.0,Female,4.6
+ORD-20230121,2024-04-16,United States,Los Angeles,Home,Storage Bins,4,62.62,242.72,Apple Pay,21.0,Female,3.1
+ORD-20230122,2024-05-11,Germany,Munich,Home,Coffee Maker,2,101.16,198.07,Credit Card,25.0,Male,2.1
+ORD-20230123,2023-02-10,United Kingdom,London,Apparel,Winter Jacket,2,156.79,294.77,Credit Card,70.0,Female,6.0
+ORD-20230124,2024-03-28,Australia,Sydney,Electronics,Wireless Earbuds,3,23.16,64.76,Credit Card,74.0,Female,6.8
+ORD-20230125,2024-11-23,United Kingdom,Manchester,Electronics,4K Monitor,3,60.81,167.47,Apple Pay,46.0,Non-binary,8.2
+ORD-20230126,2024-03-02,France,Lyon,Beauty,Shampoo Set,4,45.36,173.64,Credit Card,51.0,Female,4.3
+ORD-20230127,2024-04-07,Australia,Melbourne,Home,Desk Lamp,5,35.63,176.01,Debit Card,50.0,Female,1.2
+ORD-20230128,2023-08-23,United Kingdom,Manchester,Apparel,Denim Jeans,2,68.44,130.31,Debit Card,40.0,Female,4.8
+ORD-20230129,2023-07-07,Australia,Melbourne,Sports,Hydration Pack,3,28.22,79.83,Google Pay,71.0,Female,5.7
+ORD-20230130,2023-01-04,United States,Seattle,Beauty,Electric Toothbrush,5,32.14,143.67,Credit Card,66.0,Male,10.6
+ORD-20230131,2024-07-28,United Kingdom,Manchester,Home,Coffee Maker,3,21.55,62.39,Google Pay,27.0,Male,3.5
+ORD-20230132,2024-12-05,United States,Chicago,Apparel,Denim Jeans,2,18.79,36.26,Apple Pay,39.0,Female,3.5
+ORD-20230133,2024-02-17,Germany,Hamburg,Home,Desk Lamp,2,11.42,21.79,Credit Card,24.0,Male,4.6
+ORD-20230134,2023-08-10,United Kingdom,Birmingham,Electronics,4K Monitor,4,122.72,462.9,Apple Pay,27.0,Male,5.7
+ORD-20230135,2023-01-30,United States,Los Angeles,Sports,Tennis Racket,1,76.1,71.99,Apple Pay,37.0,Female,5.4
+ORD-20230136,2024-08-13,Canada,Montreal,Electronics,4K Monitor,2,124.3,240.64,PayPal,42.0,Female,3.2
+ORD-20230137,2024-12-26,Germany,Berlin,Apparel,Denim Jeans,2,159.24,304.79,PayPal,20.0,Male,4.3
+ORD-20230138,2023-02-13,Australia,Brisbane,Beauty,Face Serum,2,128.01,239.12,Google Pay,40.0,Female,6.6
+ORD-20230139,2023-08-15,France,Paris,Electronics,USB-C Hub,2,36.28,69.59,Credit Card,58.0,Male,4.1
+ORD-20230140,2024-11-19,United States,Seattle,Sports,Hydration Pack,2,44.11,83.54,PayPal,73.0,Male,5.3
+ORD-20230141,2023-10-10,Australia,Melbourne,Home,Desk Lamp,5,17.05,79.96,Google Pay,43.0,Male,6.2
+ORD-20230142,2023-04-25,France,Lyon,Electronics,Wireless Earbuds,2,15.97,28.27,Debit Card,73.0,Female,11.5
+ORD-20230143,2023-02-16,Canada,Toronto,Apparel,Running Shoes,5,32.48,153.14,Google Pay,29.0,Male,5.7
+ORD-20230144,2024-11-23,France,Lyon,Sports,Hydration Pack,4,94.85,372.95,Debit Card,39.0,Male,1.7
+ORD-20230145,2023-08-23,United States,Chicago,Home,Coffee Maker,4,49.39,194.4,Debit Card,27.0,Male,1.6
+ORD-20230146,2023-12-30,Australia,Sydney,Beauty,Face Serum,3,50.92,138.25,Apple Pay,45.0,Female,9.5
+ORD-20230147,2023-06-16,France,Paris,Sports,Tennis Racket,2,41.3,79.54,PayPal,45.0,Female,3.7
+ORD-20230148,2024-07-24,Australia,Brisbane,Sports,Tennis Racket,4,100.18,385.09,Apple Pay,55.0,Male,3.9
+ORD-20230149,2023-11-07,France,Marseille,Sports,Dumbbell Set,3,76.99,216.19,Apple Pay,60.0,Female,6.4
+ORD-20230150,2024-06-29,Germany,Berlin,Apparel,Denim Jeans,1,40.25,37.92,PayPal,29.0,Female,5.8
+ORD-20230151,2024-07-09,United Kingdom,Manchester,Electronics,USB-C Hub,4,68.56,264.92,PayPal,33.0,Female,
+ORD-20230152,2024-05-29,Germany,Berlin,Sports,Tennis Racket,5,36.8,179.58,PayPal,43.0,Male,2.4
+ORD-20230153,2023-05-09,United Kingdom,London,Apparel,Winter Jacket,1,39.79,37.4,,33.0,Female,6.0
+ORD-20230154,2023-09-27,United States,Chicago,Sports,Dumbbell Set,5,17.72,85.32,Credit Card,67.0,Prefer not to say,3.7
+ORD-20230155,2024-10-25,Germany,Munich,Home,Storage Bins,5,35.39,162.09,Apple Pay,46.0,Female,8.4
+ORD-20230156,2024-09-02,Germany,Munich,Sports,Tennis Racket,4,134.94,532.2,Credit Card,35.0,Female,1.4
+ORD-20230157,2024-11-16,Australia,Sydney,Beauty,Electric Toothbrush,4,16.79,65.75,Google Pay,21.0,Male,2.1
+ORD-20230158,2024-05-12,Australia,Melbourne,Electronics,USB-C Hub,1,29.94,27.78,Google Pay,25.0,Male,7.2
+ORD-20230159,2023-07-21,France,Marseille,Home,Coffee Maker,5,23.57,109.13,Google Pay,62.0,Male,7.4
+ORD-20230160,2023-06-05,Canada,Vancouver,Sports,Hydration Pack,5,45.43,210.57,Debit Card,47.0,Male,7.3
+ORD-20230161,2024-06-29,Australia,Sydney,Electronics,4K Monitor,2,12.31,22.55,Google Pay,67.0,Male,8.4
+ORD-20230162,2023-10-28,Australia,Brisbane,Electronics,USB-C Hub,1,53.33,49.76,Debit Card,23.0,Female,6.7
+ORD-20230163,2023-12-05,United States,Los Angeles,Electronics,Wireless Earbuds,3,59.11,167.58,Google Pay,33.0,Female,5.5
+ORD-20230164,2023-10-21,United Kingdom,London,Electronics,USB-C Hub,3,222.03,659.43,Google Pay,54.0,Male,1.0
+ORD-20230165,2024-09-13,United States,Los Angeles,Apparel,Cotton T-Shirt,4,12.31,45.3,Credit Card,53.0,Male,8.0
+ORD-20230166,2024-11-16,Canada,Toronto,Electronics,USB-C Hub,1,16.93,15.58,Credit Card,64.0,Male,
+ORD-20230167,2023-06-23,Canada,Toronto,Home,Coffee Maker,5,46.03,220.48,Debit Card,70.0,Female,4.2
+ORD-20230168,2024-01-17,Australia,Brisbane,Apparel,Denim Jeans,2,18.88,35.99,Credit Card,74.0,Female,4.7
+ORD-20230169,2024-12-21,Germany,Munich,Sports,Dumbbell Set,1,30.48,29.05,Google Pay,39.0,Non-binary,4.7
+ORD-20230170,2024-07-16,Germany,Hamburg,Sports,Dumbbell Set,2,18.39,33.43,Apple Pay,30.0,Male,9.1
+ORD-20230171,2023-02-10,United Kingdom,Manchester,Sports,Dumbbell Set,3,63.57,184.99,Debit Card,20.0,Male,3.0
+ORD-20230172,2024-06-28,Canada,Toronto,Home,Storage Bins,2,49.31,96.94,Google Pay,31.0,Female,1.7
+ORD-20230173,2024-04-08,Germany,Hamburg,Home,Air Purifier,1,12.44,11.73,PayPal,29.0,Male,5.7
+ORD-20230174,2024-02-27,France,Marseille,Electronics,4K Monitor,5,42.0,205.38,Debit Card,27.0,Female,2.2
+ORD-20230175,2023-02-22,United States,New York,Electronics,Wireless Earbuds,2,128.72,231.18,Credit Card,62.0,Male,10.2
+ORD-20230176,2024-01-17,Germany,Hamburg,Apparel,Denim Jeans,3,20.22,57.99,Apple Pay,63.0,Female,4.4
+ORD-20230177,2024-09-06,Germany,Berlin,Sports,Yoga Mat,4,21.73,80.4,PayPal,35.0,Female,7.5
+ORD-20230178,2023-08-04,Germany,Hamburg,Sports,Hydration Pack,1,32.75,30.92,Credit Card,53.0,Female,5.6
+ORD-20230179,2024-05-13,United Kingdom,Birmingham,Sports,Tennis Racket,3,24.99,73.02,PayPal,43.0,Male,2.6
+ORD-20230180,2024-02-03,Australia,Sydney,Beauty,Sunscreen SPF50,3,46.51,138.13,Debit Card,46.0,Male,1.0
+ORD-20230181,2023-02-22,Canada,Vancouver,Beauty,Electric Toothbrush,1,47.11,44.71,Apple Pay,28.0,Female,
+ORD-20230182,2023-11-12,United States,New York,Home,Coffee Maker,4,37.89,150.35,Credit Card,71.0,Female,0.8
+ORD-20230183,2024-04-13,Germany,Munich,Electronics,4K Monitor,2,35.68,68.43,Credit Card,61.0,Male,4.1
+ORD-20230184,2023-07-29,Germany,Hamburg,Beauty,Face Serum,4,44.53,170.64,Credit Card,48.0,Male,4.2
+ORD-20230185,2023-05-29,Australia,Brisbane,Home,Storage Bins,2,63.72,125.27,Apple Pay,74.0,Male,1.7
+ORD-20230186,2023-08-23,Canada,Montreal,Beauty,Shampoo Set,1,56.15,52.84,Google Pay,60.0,Female,5.9
+ORD-20230187,2023-05-18,Germany,Berlin,Home,Coffee Maker,3,19.62,58.04,Credit Card,19.0,Female,1.4
+ORD-20230188,2023-07-20,United States,New York,Apparel,Denim Jeans,5,64.69,303.72,Credit Card,26.0,Male,6.1
+ORD-20230189,2023-02-22,United Kingdom,Manchester,Sports,Dumbbell Set,2,78.51,148.23,PayPal,49.0,Female,5.6
+ORD-20230190,2024-06-13,France,Paris,Beauty,Electric Toothbrush,1,23.18,22.83,Google Pay,38.0,Female,1.5
+ORD-20230191,2024-06-03,Australia,Sydney,Electronics,4K Monitor,3,47.27,140.68,Apple Pay,64.0,Male,0.8
+ORD-20230192,2024-03-16,United States,New York,Beauty,Shampoo Set,4,13.66,51.58,Credit Card,28.0,Male,5.6
+ORD-20230193,2024-11-09,Canada,Montreal,Home,Coffee Maker,4,41.62,155.99,Google Pay,73.0,Male,6.3
+ORD-20230194,2023-02-27,United Kingdom,Birmingham,Electronics,Mechanical Keyboard,4,8.99,32.47,Apple Pay,26.0,Male,9.7
+ORD-20230195,2024-09-11,Australia,Sydney,Sports,Tennis Racket,1,83.17,79.09,Credit Card,39.0,Female,4.9
+ORD-20230196,2024-11-19,Germany,Berlin,Sports,Dumbbell Set,3,91.05,269.6,Google Pay,31.0,Male,1.3
+ORD-20230197,2024-05-20,Germany,Hamburg,Electronics,4K Monitor,1,13.47,12.92,PayPal,22.0,Female,4.1
+ORD-20230198,2023-09-02,Australia,Brisbane,Electronics,4K Monitor,3,31.2,89.86,PayPal,55.0,Female,4.0
+ORD-20230199,2023-04-14,Germany,Hamburg,Sports,Dumbbell Set,2,39.26,76.71,PayPal,43.0,Female,2.3
+ORD-20230200,2023-01-24,Canada,Vancouver,Apparel,Winter Jacket,3,113.65,332.77,Apple Pay,32.0,Female,2.4
+ORD-20230201,2023-10-03,United Kingdom,Manchester,Sports,Hydration Pack,1,38.91,38.05,Debit Card,42.0,Female,2.2
+ORD-20230202,2023-01-17,United States,Houston,Beauty,Sunscreen SPF50,2,76.01,145.48,PayPal,70.0,Prefer not to say,4.3
+ORD-20230203,2024-02-04,Australia,Sydney,Apparel,Winter Jacket,5,51.34,249.0,Credit Card,45.0,Non-binary,3.0
+ORD-20230204,2023-02-07,United Kingdom,Manchester,Electronics,Wireless Earbuds,2,107.19,201.95,Credit Card,71.0,Male,5.8
+ORD-20230205,2024-01-04,France,Marseille,Beauty,Shampoo Set,5,21.47,104.45,PayPal,48.0,Non-binary,2.7
+ORD-20230206,2023-01-23,United Kingdom,London,Sports,Dumbbell Set,1,47.59,45.02,PayPal,33.0,Female,5.4
+ORD-20230207,2023-12-07,Germany,Munich,Apparel,Denim Jeans,3,20.94,61.75,Apple Pay,37.0,Female,1.7
+ORD-20230208,2023-06-24,Canada,Vancouver,Home,Coffee Maker,5,54.68,246.61,Apple Pay,58.0,Prefer not to say,9.8
+ORD-20230209,2024-01-14,Germany,Munich,Home,Coffee Maker,1,37.71,36.24,Google Pay,33.0,Female,3.9
+ORD-20230210,2023-07-19,France,Paris,Sports,Yoga Mat,2,46.11,90.93,PayPal,36.0,Female,1.4
+ORD-20230211,2024-07-06,Canada,Toronto,Apparel,Running Shoes,2,78.44,144.64,Credit Card,62.0,Male,7.8
+ORD-20230212,2023-11-14,Australia,Brisbane,Home,Storage Bins,1,47.09,43.13,Debit Card,74.0,Male,8.4
+ORD-20230213,2023-01-25,United States,New York,Apparel,Denim Jeans,1,38.33,36.8,Google Pay,33.0,Female,4.0
+ORD-20230214,2023-07-13,France,Paris,Sports,Dumbbell Set,3,58.51,169.39,Debit Card,42.0,Female,3.5
+ORD-20230215,2023-07-07,Australia,Melbourne,Electronics,4K Monitor,3,44.02,124.53,Apple Pay,64.0,Female,5.7
+ORD-20230216,2024-12-07,Australia,Brisbane,Electronics,USB-C Hub,3,28.81,84.1,PayPal,51.0,Female,2.7
+ORD-20230217,2024-02-16,United States,Seattle,Beauty,Face Serum,2,30.09,58.98,Apple Pay,47.0,Female,2.0
+ORD-20230218,2024-11-15,United States,Houston,Apparel,Running Shoes,2,50.57,93.35,Apple Pay,43.0,Female,7.7
+ORD-20230219,2023-11-29,Australia,Sydney,Sports,Hydration Pack,4,91.44,348.2,Apple Pay,,Male,4.8
+ORD-20230220,2023-11-27,Germany,Berlin,Apparel,Winter Jacket,4,37.91,149.37,Google Pay,21.0,Female,1.5
+ORD-20230221,2024-04-23,United States,Houston,Electronics,4K Monitor,3,16.05,47.24,Debit Card,36.0,Female,1.9
+ORD-20230222,2023-02-14,France,Lyon,Home,Desk Lamp,5,25.8,119.45,PayPal,53.0,Female,7.4
+ORD-20230223,2024-07-17,United Kingdom,Manchester,Sports,Tennis Racket,5,46.99,218.97,Debit Card,63.0,Female,6.8
+ORD-20230224,2024-12-21,Australia,Melbourne,Beauty,Electric Toothbrush,3,90.96,243.68,Credit Card,46.0,Male,10.7
+ORD-20230225,2024-03-23,France,,Home,Air Purifier,5,46.87,229.19,Google Pay,30.0,Male,2.2
+ORD-20230226,2023-05-18,Australia,Melbourne,Home,Desk Lamp,1,22.03,19.3,Google Pay,61.0,Female,12.4
+ORD-20230227,2024-05-31,United Kingdom,London,Electronics,USB-C Hub,1,20.77,18.96,Google Pay,20.0,Female,8.7
+ORD-20230228,2024-07-06,France,Marseille,Beauty,Sunscreen SPF50,2,64.8,129.08,Apple Pay,42.0,Male,0.4
+ORD-20230229,2023-02-27,Canada,Montreal,Sports,Hydration Pack,5,48.23,233.67,Credit Card,61.0,Male,3.1
+ORD-20230230,2023-02-18,Canada,Montreal,Beauty,Face Serum,5,63.26,267.91,Credit Card,29.0,Male,15.3
+ORD-20230231,2023-10-03,Germany,Munich,Beauty,Electric Toothbrush,1,82.08,78.14,Debit Card,39.0,Male,4.8
+ORD-20230232,2023-02-20,Canada,Toronto,Apparel,Running Shoes,4,86.62,337.82,Google Pay,65.0,Female,2.5
+ORD-20230233,2024-09-15,United Kingdom,London,Beauty,Face Serum,3,9.78,28.28,Credit Card,46.0,Prefer not to say,3.6
+ORD-20230234,2023-02-07,Germany,Berlin,Home,Storage Bins,5,94.9,455.05,Debit Card,41.0,Female,4.1
+ORD-20230235,2023-08-27,Germany,Munich,Apparel,Winter Jacket,3,83.69,241.28,PayPal,52.0,Female,3.9
+ORD-20230236,2023-06-23,Germany,Hamburg,Beauty,Sunscreen SPF50,1,51.59,49.42,PayPal,20.0,Male,4.2
+ORD-20230237,2024-07-05,United States,New York,Beauty,Electric Toothbrush,2,14.44,27.44,PayPal,28.0,Female,5.0
+ORD-20230238,2024-08-01,Germany,Munich,Sports,Tennis Racket,2,43.79,79.79,Google Pay,34.0,Female,8.9
+ORD-20230239,2024-12-12,Canada,Montreal,Home,Air Purifier,5,36.83,176.42,Debit Card,48.0,Female,4.2
+ORD-20230240,2023-05-25,France,Marseille,Sports,Yoga Mat,1,41.97,34.96,Credit Card,57.0,Male,16.7
+ORD-20230241,2024-06-08,United Kingdom,Birmingham,Electronics,USB-C Hub,5,19.24,92.83,Credit Card,55.0,Female,3.5
+ORD-20230242,2023-04-28,Australia,Brisbane,Apparel,Cotton T-Shirt,3,17.94,49.94,Apple Pay,41.0,Male,7.2
+ORD-20230243,2024-06-09,Australia,Melbourne,Apparel,Denim Jeans,4,52.18,204.13,Google Pay,23.0,Female,2.2
+ORD-20230244,2024-05-10,France,Lyon,Beauty,Sunscreen SPF50,3,27.23,70.66,PayPal,51.0,Male,13.5
+ORD-20230245,2024-09-22,United Kingdom,Manchester,Sports,Dumbbell Set,5,16.06,77.09,PayPal,29.0,Female,4.0
+ORD-20230246,2023-06-21,France,Marseille,Apparel,Denim Jeans,5,19.35,89.3,Debit Card,63.0,Female,7.7
+ORD-20230247,2023-10-21,France,Lyon,Beauty,Sunscreen SPF50,1,77.29,74.58,Google Pay,30.0,Male,3.5
+ORD-20230248,2024-05-13,Australia,Melbourne,Electronics,Wireless Earbuds,4,68.23,251.63,Google Pay,71.0,Male,7.8
+ORD-20230249,2023-11-03,Australia,Melbourne,Beauty,Shampoo Set,4,16.23,64.34,Credit Card,30.0,Male,0.9
+ORD-20230250,2024-02-16,France,Paris,Apparel,Running Shoes,2,64.33,122.36,Credit Card,69.0,Male,4.9
+ORD-20230251,2024-04-11,United Kingdom,Manchester,Home,Air Purifier,4,67.98,259.68,Credit Card,39.0,Female,4.5
+ORD-20230252,2023-11-16,Australia,Melbourne,Apparel,Denim Jeans,1,95.37,90.41,Debit Card,34.0,,5.2
+ORD-20230253,2024-11-24,United Kingdom,,Electronics,Mechanical Keyboard,4,33.07,121.43,Debit Card,19.0,Male,8.2
+ORD-20230254,2024-01-13,Canada,Montreal,Electronics,Mechanical Keyboard,2,73.54,143.7,Credit Card,74.0,Female,2.3
+ORD-20230255,2024-08-26,Canada,,Sports,Hydration Pack,3,60.67,181.1,Credit Card,70.0,Female,0.5
+ORD-20230256,2023-05-23,United Kingdom,Birmingham,Apparel,Running Shoes,4,43.01,165.33,Credit Card,40.0,Male,3.9
+ORD-20230257,2023-04-01,Canada,Montreal,Sports,Tennis Racket,5,27.7,135.87,Apple Pay,72.0,Female,1.9
+ORD-20230258,2024-07-04,France,Marseille,Home,Desk Lamp,4,34.2,129.0,Credit Card,38.0,Male,5.7
+ORD-20230259,2024-07-18,France,,Home,Desk Lamp,2,36.27,72.32,Debit Card,69.0,Male,0.3
+ORD-20230260,2024-11-11,France,Marseille,Apparel,Running Shoes,3,26.63,73.5,Google Pay,31.0,Female,8.0
+ORD-20230261,2024-04-05,Canada,Vancouver,Beauty,Sunscreen SPF50,3,55.13,162.58,PayPal,29.0,Male,1.7
+ORD-20230262,2024-09-21,Australia,Brisbane,Beauty,Electric Toothbrush,2,77.24,147.84,Credit Card,66.0,Prefer not to say,
+ORD-20230263,2024-06-27,United Kingdom,Manchester,Apparel,Cotton T-Shirt,2,28.43,49.3,Google Pay,,Male,13.3
+ORD-20230264,2023-06-29,Australia,Melbourne,Beauty,Shampoo Set,3,27.29,80.56,PayPal,44.0,,1.6
+ORD-20230265,2023-12-11,Canada,Vancouver,Apparel,Winter Jacket,3,30.77,87.42,Credit Card,37.0,Male,5.3
+ORD-20230266,2024-03-01,Canada,Montreal,Apparel,Running Shoes,1,41.05,36.58,Apple Pay,47.0,Male,10.9
+ORD-20230267,2024-12-21,Germany,Munich,Electronics,USB-C Hub,2,86.84,168.64,Google Pay,48.0,Female,2.9
+ORD-20230268,2023-12-08,Australia,Brisbane,Home,Air Purifier,1,41.02,37.08,Credit Card,32.0,Female,9.6
+ORD-20230269,2023-06-15,Australia,Sydney,Electronics,USB-C Hub,5,44.19,212.77,Debit Card,,Female,3.7
+ORD-20230270,2024-06-24,Australia,Melbourne,Home,Coffee Maker,2,35.43,67.25,Google Pay,35.0,Male,5.1
+ORD-20230271,2023-12-02,United States,Los Angeles,Home,Desk Lamp,3,39.18,111.78,PayPal,,Female,4.9
+ORD-20230272,2024-07-25,United Kingdom,Birmingham,Beauty,Shampoo Set,3,19.75,56.23,Credit Card,59.0,Male,5.1
+ORD-20230273,2024-08-05,United States,New York,Home,Storage Bins,3,96.5,268.37,Google Pay,70.0,Female,7.3
+ORD-20230274,2024-11-20,Canada,Toronto,Electronics,Wireless Earbuds,3,50.2,137.5,PayPal,63.0,Male,8.7
+ORD-20230275,2023-09-16,United States,New York,Apparel,Cotton T-Shirt,4,41.36,158.16,Google Pay,23.0,Male,4.4
+ORD-20230276,2024-05-20,United Kingdom,Manchester,Apparel,Running Shoes,4,32.4,125.06,Google Pay,22.0,Male,3.5
+ORD-20230277,2024-02-28,United Kingdom,Birmingham,Beauty,Sunscreen SPF50,1,44.08,42.54,Credit Card,46.0,Female,3.5
+ORD-20230278,2023-06-28,Germany,Munich,Sports,Yoga Mat,2,78.31,142.05,PayPal,67.0,Male,9.3
+ORD-20230279,2024-02-12,Germany,Berlin,Home,Coffee Maker,3,47.59,132.78,Google Pay,56.0,Female,7.0
+ORD-20230280,2024-06-23,France,Marseille,Beauty,Sunscreen SPF50,5,72.89,346.59,Debit Card,43.0,Female,4.9
+ORD-20230281,2024-04-14,United Kingdom,Birmingham,Sports,Tennis Racket,2,40.85,79.41,PayPal,42.0,Female,2.8
+ORD-20230282,2024-03-05,Australia,Sydney,Sports,Yoga Mat,2,80.34,151.68,PayPal,42.0,,5.6
+ORD-20230283,2024-11-16,Germany,Berlin,Home,Storage Bins,2,33.65,61.04,Google Pay,,Female,9.3
+ORD-20230284,2023-04-01,Canada,Toronto,Home,Desk Lamp,5,72.3,354.63,Debit Card,44.0,Female,1.9
+ORD-20230285,2023-06-08,Germany,Berlin,Beauty,Face Serum,5,36.58,177.05,Credit Card,23.0,Male,3.2
+ORD-20230286,2023-06-11,United Kingdom,London,Home,Air Purifier,2,52.69,98.42,Debit Card,73.0,Male,6.6
+ORD-20230287,2023-03-06,Canada,Vancouver,Home,Storage Bins,4,76.66,285.79,Apple Pay,71.0,Female,6.8
+ORD-20230288,2024-04-18,Germany,Hamburg,Home,Desk Lamp,4,81.68,302.87,Debit Card,26.0,Male,7.3
+ORD-20230289,2023-04-24,United States,Houston,Electronics,4K Monitor,2,98.2,174.99,Apple Pay,18.0,Female,10.9
+ORD-20230290,2024-03-06,United States,Houston,Sports,Yoga Mat,1,63.31,61.28,Apple Pay,29.0,Male,3.2
+ORD-20230291,2023-12-11,Australia,Brisbane,Beauty,Electric Toothbrush,4,30.8,121.11,Debit Card,30.0,Male,1.7
+ORD-20230292,2023-11-02,France,Paris,Sports,Dumbbell Set,4,73.08,272.15,Credit Card,62.0,Female,6.9
+ORD-20230293,2023-09-03,Germany,Hamburg,Sports,Tennis Racket,1,56.37,53.61,Google Pay,73.0,Female,4.9
+ORD-20230294,2024-02-01,Australia,Melbourne,Electronics,4K Monitor,5,69.73,340.98,Credit Card,55.0,Female,2.2
+ORD-20230295,2024-08-21,United Kingdom,Birmingham,Beauty,Electric Toothbrush,3,60.29,175.26,Debit Card,33.0,Female,3.1
+ORD-20230296,2023-06-26,Australia,Melbourne,Electronics,Wireless Earbuds,4,73.82,284.65,Debit Card,64.0,Female,3.6
+ORD-20230297,2023-12-12,France,Lyon,Beauty,Electric Toothbrush,1,37.66,36.98,Google Pay,51.0,Female,1.8
+ORD-20230298,2024-07-19,United Kingdom,Birmingham,Electronics,Wireless Earbuds,2,29.58,53.13,PayPal,68.0,Male,10.2
+ORD-20230299,2024-06-01,Germany,Hamburg,Home,Desk Lamp,5,85.04,417.55,Apple Pay,45.0,Male,1.8
+ORD-20230300,2023-07-14,United Kingdom,London,Home,Coffee Maker,2,130.71,258.02,PayPal,32.0,Female,1.3
+ORD-20230301,2024-03-26,United States,Seattle,Electronics,Mechanical Keyboard,4,43.91,161.76,Google Pay,61.0,Female,7.9
+ORD-20230302,2023-12-03,Germany,Hamburg,Apparel,Cotton T-Shirt,1,41.73,40.56,Debit Card,54.0,Male,2.8
+ORD-20230303,2024-03-26,Canada,Vancouver,Beauty,Shampoo Set,3,50.19,139.28,Credit Card,31.0,Male,7.5
+ORD-20230304,2023-10-27,United Kingdom,Manchester,Electronics,4K Monitor,5,22.98,99.04,Credit Card,64.0,Male,13.8
+ORD-20230305,2023-09-04,United States,Seattle,Electronics,USB-C Hub,4,15.1,56.29,PayPal,55.0,Male,6.8
+ORD-20230306,2023-05-30,Australia,Brisbane,Home,Desk Lamp,5,31.59,137.73,Credit Card,44.0,Female,12.8
+ORD-20230307,2023-07-08,United Kingdom,London,Apparel,Winter Jacket,4,33.13,121.52,PayPal,54.0,Male,8.3
+ORD-20230308,2023-05-17,Canada,Toronto,Sports,Tennis Racket,3,58.43,164.77,Credit Card,43.0,Male,6.0
+ORD-20230309,2023-07-17,United States,New York,Sports,Tennis Racket,5,36.4,173.26,Credit Card,28.0,Female,4.8
+ORD-20230310,2024-05-17,United Kingdom,Manchester,Apparel,Running Shoes,4,23.9,91.97,PayPal,59.0,Male,3.8
+ORD-20230311,2024-07-21,Canada,Montreal,Home,Coffee Maker,1,44.8,43.37,PayPal,65.0,Male,3.2
+ORD-20230312,2024-09-18,United States,Houston,Electronics,Mechanical Keyboard,1,27.9,26.2,,28.0,Female,6.1
+ORD-20230313,2024-10-30,United States,,Beauty,Face Serum,4,67.13,264.22,Credit Card,52.0,Male,1.6
+ORD-20230314,2023-02-25,United Kingdom,London,Electronics,Wireless Earbuds,3,23.96,67.64,Apple Pay,56.0,Female,5.9
+ORD-20230315,2023-01-04,United States,Seattle,Sports,Dumbbell Set,4,45.81,166.02,Credit Card,21.0,Female,9.4
+ORD-20230316,2023-04-15,France,Marseille,Electronics,USB-C Hub,1,67.48,65.25,PayPal,54.0,Female,3.3
+ORD-20230317,2023-04-23,United Kingdom,Manchester,Home,Coffee Maker,3,60.71,172.84,Apple Pay,70.0,Female,5.1
+ORD-20230318,2023-03-21,United States,New York,Apparel,Running Shoes,2,24.08,44.4,Google Pay,26.0,Male,7.8
+ORD-20230319,2023-07-24,United Kingdom,Manchester,Sports,Yoga Mat,5,35.92,169.36,Credit Card,,Male,5.7
+ORD-20230320,2024-04-18,France,Marseille,Home,Coffee Maker,2,31.99,62.32,Apple Pay,27.0,Female,2.6
+ORD-20230321,2023-09-17,Germany,Hamburg,Apparel,Winter Jacket,2,31.35,58.69,Credit Card,24.0,Male,6.4
+ORD-20230322,2024-10-03,United Kingdom,Manchester,Apparel,Cotton T-Shirt,4,68.53,271.93,Google Pay,20.0,Male,0.8
+ORD-20230323,2024-02-17,United States,New York,Beauty,Shampoo Set,2,65.34,128.59,Debit Card,37.0,Female,1.6
+ORD-20230324,2024-11-25,Germany,Berlin,Beauty,Sunscreen SPF50,2,41.94,76.83,Apple Pay,58.0,Male,8.4
+ORD-20230325,2023-08-25,United Kingdom,Manchester,Home,Air Purifier,1,56.6,54.85,Credit Card,28.0,Male,3.1
+ORD-20230326,2023-03-07,United States,,Electronics,4K Monitor,1,78.21,74.77,PayPal,45.0,Non-binary,4.4
+ORD-20230327,2023-12-16,Germany,Hamburg,Beauty,Shampoo Set,5,51.43,249.95,Credit Card,58.0,Female,2.8
+ORD-20230328,2024-03-13,France,Paris,Apparel,Running Shoes,3,24.74,69.47,Apple Pay,34.0,Female,6.4
+ORD-20230329,2023-03-04,United Kingdom,Birmingham,Beauty,Face Serum,1,51.56,49.09,,52.0,Male,4.8
+ORD-20230330,2024-01-05,France,Lyon,Electronics,USB-C Hub,5,20.64,95.87,Apple Pay,38.0,Female,7.1
+ORD-20230331,2023-08-02,Germany,Munich,Home,Storage Bins,5,53.61,243.12,Google Pay,46.0,Male,9.3
+ORD-20230332,2024-07-18,Australia,Brisbane,Electronics,Mechanical Keyboard,5,40.54,193.58,PayPal,46.0,Female,4.5
+ORD-20230333,2024-05-09,Canada,Vancouver,Beauty,Shampoo Set,3,32.9,91.59,Credit Card,35.0,Female,
+ORD-20230334,2023-04-09,Canada,Montreal,Apparel,Denim Jeans,2,34.05,64.49,PayPal,46.0,Female,5.3
+ORD-20230335,2023-11-29,Canada,Toronto,Sports,Hydration Pack,3,74.94,209.53,Apple Pay,29.0,Male,6.8
+ORD-20230336,2023-11-17,France,Lyon,Beauty,Sunscreen SPF50,3,40.62,117.11,PayPal,,,3.9
+ORD-20230337,2024-05-20,France,Paris,Sports,Yoga Mat,1,48.96,45.78,Credit Card,68.0,Male,6.5
+ORD-20230338,2024-01-05,Germany,Munich,Apparel,Winter Jacket,5,15.85,76.48,Apple Pay,35.0,Female,3.5
+ORD-20230339,2023-02-11,Germany,Munich,Electronics,USB-C Hub,4,113.09,419.34,PayPal,26.0,Male,7.3
+ORD-20230340,2024-11-05,Australia,Sydney,Beauty,Sunscreen SPF50,4,70.39,266.64,Google Pay,22.0,Male,5.3
+ORD-20230341,2023-01-06,France,Paris,Home,Desk Lamp,3,12.9,36.96,Credit Card,68.0,Female,4.5
+ORD-20230342,2023-08-28,United States,Houston,Sports,Hydration Pack,2,19.2,37.98,Credit Card,74.0,Male,1.1
+ORD-20230343,2023-01-15,United Kingdom,Birmingham,Electronics,USB-C Hub,1,53.45,47.41,Google Pay,60.0,Male,11.3
+ORD-20230344,2023-08-15,United States,Houston,Apparel,Winter Jacket,3,17.29,50.83,PayPal,49.0,Female,2.0
+ORD-20230345,2024-11-11,Australia,Brisbane,Home,Storage Bins,1,70.37,67.63,Apple Pay,57.0,Male,3.9
+ORD-20230346,2023-06-02,United Kingdom,Birmingham,Apparel,Denim Jeans,4,43.72,174.18,PayPal,58.0,Male,0.4
+ORD-20230347,2023-10-30,Germany,Munich,Home,Storage Bins,5,87.85,424.32,Google Pay,46.0,Male,3.4
+ORD-20230348,2024-12-01,Canada,Montreal,Home,Desk Lamp,3,69.12,197.2,Credit Card,48.0,Male,4.9
+ORD-20230349,2023-03-22,Canada,Vancouver,Sports,Hydration Pack,5,45.86,221.27,PayPal,65.0,Male,3.5
+ORD-20230350,2023-12-12,Germany,Berlin,Beauty,Face Serum,1,65.85,60.19,Debit Card,26.0,Female,8.6
+ORD-20230351,2024-10-08,Germany,Hamburg,Sports,Tennis Racket,3,20.55,60.91,Credit Card,24.0,Male,1.2
+ORD-20230352,2023-09-09,Germany,Hamburg,Sports,Tennis Racket,2,37.84,67.43,Apple Pay,53.0,Male,10.9
+ORD-20230353,2024-10-22,Canada,Montreal,Sports,Tennis Racket,1,72.9,68.31,Apple Pay,65.0,Female,6.3
+ORD-20230354,2023-08-13,United Kingdom,Birmingham,Beauty,Face Serum,2,26.43,51.54,Google Pay,60.0,Female,2.5
+ORD-20230355,2023-10-21,United States,Houston,Sports,Hydration Pack,4,92.5,347.06,Google Pay,62.0,Female,6.2
+ORD-20230356,2024-08-11,Germany,Hamburg,Electronics,4K Monitor,2,20.77,40.5,Google Pay,,Female,2.5
+ORD-20230357,2024-11-13,United States,Chicago,Beauty,Face Serum,3,45.7,130.93,PayPal,55.0,Female,4.5
+ORD-20230358,2024-03-15,Canada,Vancouver,Electronics,USB-C Hub,5,40.34,185.56,Apple Pay,53.0,Female,8.0
+ORD-20230359,2024-05-02,Australia,Melbourne,Electronics,USB-C Hub,3,54.25,155.91,PayPal,24.0,Non-binary,4.2
+ORD-20230360,2024-03-05,Canada,Vancouver,Sports,Dumbbell Set,3,23.3,65.43,Google Pay,33.0,Female,6.4
+ORD-20230361,2023-02-07,United States,Seattle,Sports,Yoga Mat,3,47.58,141.31,Google Pay,34.0,Female,1.0
+ORD-20230362,2023-08-20,France,Paris,Home,Coffee Maker,4,68.84,259.94,PayPal,30.0,Male,5.6
+ORD-20230363,2023-06-25,Germany,Hamburg,Apparel,Denim Jeans,2,63.74,112.18,Debit Card,38.0,Male,12.0
+ORD-20230364,2024-07-31,Australia,Sydney,Electronics,4K Monitor,5,43.5,199.67,Credit Card,60.0,Female,8.2
+ORD-20230365,2023-05-15,France,Lyon,Sports,Dumbbell Set,1,76.14,70.05,Google Pay,23.0,Male,8.0
+ORD-20230366,2023-08-07,United Kingdom,Birmingham,Beauty,Shampoo Set,2,32.5,63.05,Apple Pay,50.0,Male,3.0
+ORD-20230367,2023-08-30,Canada,Toronto,Electronics,Wireless Earbuds,4,53.55,209.7,Debit Card,74.0,Male,2.1
+ORD-20230368,2024-06-17,France,Marseille,Beauty,Sunscreen SPF50,2,66.67,121.74,Google Pay,66.0,Female,8.7
+ORD-20230369,2024-12-03,Australia,Brisbane,Sports,Hydration Pack,5,19.0,83.79,Apple Pay,50.0,Male,11.8
+ORD-20230370,2023-07-06,France,Paris,Sports,Hydration Pack,2,98.13,187.82,Credit Card,66.0,Male,4.3
+ORD-20230371,2023-07-02,United States,New York,Electronics,Mechanical Keyboard,2,45.07,85.45,Google Pay,43.0,Male,5.2
+ORD-20230372,2023-07-11,Canada,Vancouver,Apparel,Winter Jacket,3,58.46,158.02,Apple Pay,23.0,Female,9.9
+ORD-20230373,2024-01-10,Australia,Sydney,Home,Storage Bins,5,31.55,146.87,Apple Pay,,Male,6.9
+ORD-20230374,2024-05-29,Germany,Hamburg,Apparel,Winter Jacket,3,66.36,187.33,PayPal,71.0,,5.9
+ORD-20230375,2024-12-01,Germany,Munich,Sports,Hydration Pack,1,43.48,42.31,Credit Card,19.0,Female,2.7
+ORD-20230376,2024-04-18,United States,Chicago,Electronics,Mechanical Keyboard,3,57.9,162.58,Credit Card,35.0,Female,6.4
+ORD-20230377,2024-05-01,United Kingdom,London,Electronics,Wireless Earbuds,3,45.85,130.12,Debit Card,50.0,Female,5.4
+ORD-20230378,2023-11-09,Australia,Melbourne,Apparel,Winter Jacket,5,29.82,138.22,Credit Card,48.0,Female,7.3
+ORD-20230379,2023-07-17,Canada,Montreal,Apparel,Denim Jeans,2,18.67,36.59,Google Pay,41.0,Female,2.0
+ORD-20230380,2024-05-15,United Kingdom,London,Electronics,4K Monitor,4,38.28,149.75,Apple Pay,55.0,Male,2.2
+ORD-20230381,2024-06-18,United States,Seattle,Beauty,Electric Toothbrush,2,55.61,110.55,Debit Card,38.0,Female,0.6
+ORD-20230382,2024-08-10,Germany,Munich,Apparel,Running Shoes,2,74.45,134.75,Debit Card,56.0,Female,9.5
+ORD-20230383,2024-02-16,United Kingdom,Birmingham,Home,Desk Lamp,2,42.99,84.95,Credit Card,24.0,Female,1.2
+ORD-20230384,2023-01-02,Canada,Montreal,Sports,Dumbbell Set,2,119.07,233.14,Apple Pay,58.0,Female,2.1
+ORD-20230385,2024-12-21,United Kingdom,Birmingham,Apparel,Running Shoes,3,25.02,69.28,Apple Pay,47.0,Male,7.7
+ORD-20230386,2023-08-16,France,Marseille,Beauty,Electric Toothbrush,4,48.79,187.74,Google Pay,58.0,Male,3.8
+ORD-20230387,2024-08-16,United States,Los Angeles,Home,Air Purifier,1,43.18,40.89,Debit Card,67.0,Female,5.3
+ORD-20230388,2024-01-14,Canada,Vancouver,Electronics,4K Monitor,3,71.51,199.94,Credit Card,37.0,Male,6.8
+ORD-20230389,2024-01-27,United States,Los Angeles,Apparel,Denim Jeans,2,61.44,117.72,PayPal,47.0,Female,4.2
+ORD-20230390,2023-09-08,Canada,Vancouver,Electronics,4K Monitor,3,42.45,106.08,,28.0,Male,16.7
+ORD-20230391,2023-06-03,Australia,Sydney,Apparel,Cotton T-Shirt,2,23.76,45.62,Google Pay,71.0,Male,4.0
+ORD-20230392,2024-12-23,United States,,Electronics,Mechanical Keyboard,2,56.24,102.13,Credit Card,57.0,Female,9.2
+ORD-20230393,2023-12-30,France,Lyon,Apparel,Running Shoes,3,35.8,104.71,Debit Card,47.0,Female,2.5
+ORD-20230394,2023-02-09,Canada,Toronto,Sports,Yoga Mat,5,46.1,225.66,Credit Card,51.0,Female,2.1
+ORD-20230395,2023-06-10,United States,Los Angeles,Apparel,Running Shoes,3,18.56,54.4,,31.0,Female,2.3
+ORD-20230396,2023-09-05,Australia,Sydney,Beauty,Shampoo Set,4,25.12,99.17,PayPal,48.0,Female,1.3
+ORD-20230397,2023-04-28,United States,Chicago,Sports,Yoga Mat,3,31.24,89.32,Apple Pay,50.0,Male,4.7
+ORD-20230398,2023-03-06,Canada,Toronto,Beauty,Shampoo Set,5,20.45,100.61,Google Pay,63.0,Male,1.6
+ORD-20230399,2023-12-17,Germany,Munich,Sports,Tennis Racket,4,57.88,221.33,Debit Card,25.0,Female,4.4
+ORD-20230400,2023-10-04,Canada,Toronto,Beauty,Sunscreen SPF50,3,91.78,273.69,Google Pay,45.0,Female,0.6
+ORD-20230401,2023-09-25,Canada,Toronto,Apparel,Winter Jacket,2,14.86,28.86,Google Pay,65.0,Male,2.9
+ORD-20230402,2023-10-16,United Kingdom,London,Apparel,Cotton T-Shirt,1,28.72,28.06,PayPal,24.0,Male,2.3
+ORD-20230403,2024-10-26,Canada,Toronto,Sports,Tennis Racket,5,52.61,251.21,Credit Card,19.0,Female,4.5
+ORD-20230404,2023-04-25,Germany,Munich,Home,Air Purifier,1,31.75,31.37,Apple Pay,48.0,Male,1.2
+ORD-20230405,2023-02-23,United Kingdom,Manchester,Electronics,Mechanical Keyboard,1,30.77,27.97,Credit Card,30.0,Female,9.1
+ORD-20230406,2024-05-16,United Kingdom,Manchester,Electronics,Mechanical Keyboard,2,37.75,72.18,PayPal,69.0,Female,4.4
+ORD-20230407,2024-10-30,France,Marseille,Electronics,Mechanical Keyboard,3,42.01,112.92,PayPal,61.0,Female,10.4
+ORD-20230408,2023-08-21,France,Lyon,Apparel,Cotton T-Shirt,5,26.3,127.82,Apple Pay,74.0,Female,2.8
+ORD-20230409,2024-08-05,United States,Chicago,Beauty,Shampoo Set,3,48.86,125.77,Credit Card,47.0,Female,14.2
+ORD-20230410,2024-06-01,United States,Chicago,Electronics,USB-C Hub,4,41.18,157.97,Apple Pay,45.0,Female,4.1
+ORD-20230411,2023-11-14,United States,New York,Electronics,Mechanical Keyboard,4,54.96,205.99,Apple Pay,69.0,Female,6.3
+ORD-20230412,2024-01-18,Australia,Melbourne,Apparel,Running Shoes,4,56.17,219.51,Google Pay,19.0,Female,2.3
+ORD-20230413,2024-12-03,Germany,Munich,Sports,Dumbbell Set,5,28.4,141.72,PayPal,52.0,Prefer not to say,0.2
+ORD-20230414,2024-06-13,France,Lyon,Sports,Hydration Pack,1,44.22,43.07,Google Pay,23.0,Female,2.6
+ORD-20230415,2023-02-28,United Kingdom,London,Beauty,Shampoo Set,2,16.94,32.02,Debit Card,24.0,Male,5.5
+ORD-20230416,2023-05-30,Australia,Sydney,Beauty,Face Serum,4,68.49,273.41,PayPal,28.0,Female,0.2
+ORD-20230417,2024-05-25,Canada,Vancouver,Sports,Yoga Mat,4,31.98,115.51,Credit Card,56.0,Female,9.7
+ORD-20230418,2023-05-13,United Kingdom,Birmingham,Apparel,Denim Jeans,3,42.58,117.27,Google Pay,52.0,Female,8.2
+ORD-20230419,2024-12-13,France,Lyon,Home,Desk Lamp,4,31.98,113.21,Apple Pay,39.0,Male,11.5
+ORD-20230420,2024-07-25,Germany,Munich,Sports,Tennis Racket,4,97.61,388.88,Apple Pay,66.0,Female,0.4
+ORD-20230421,2023-09-06,France,Paris,Sports,Hydration Pack,2,30.66,60.09,Debit Card,19.0,Female,2.0
+ORD-20230422,2024-12-01,Canada,Montreal,Beauty,Shampoo Set,3,39.49,110.3,PayPal,42.0,Male,6.9
+ORD-20230423,2024-12-29,Canada,Montreal,Electronics,USB-C Hub,3,27.51,80.22,Apple Pay,41.0,Male,2.8
+ORD-20230424,2023-01-06,France,Paris,Home,Air Purifier,5,20.5,90.0,Debit Card,69.0,Female,12.2
+ORD-20230425,2023-03-03,Canada,Montreal,Beauty,Electric Toothbrush,1,61.37,59.9,PayPal,43.0,Male,2.4
+ORD-20230426,2023-12-11,France,Lyon,Apparel,Denim Jeans,5,60.18,262.69,PayPal,49.0,Female,12.7
+ORD-20230427,2024-01-15,Australia,Brisbane,Electronics,Mechanical Keyboard,1,60.62,58.26,Apple Pay,71.0,Male,3.9
+ORD-20230428,2024-08-24,United States,Seattle,Sports,Dumbbell Set,3,60.24,147.47,PayPal,21.0,Male,18.4
+ORD-20230429,2023-03-16,Germany,Hamburg,Apparel,Cotton T-Shirt,5,65.86,324.36,PayPal,19.0,,1.5
+ORD-20230430,2023-04-04,Australia,Melbourne,Home,Storage Bins,5,28.03,137.77,Google Pay,47.0,Male,1.7
+ORD-20230431,2024-04-23,Canada,Toronto,Beauty,Face Serum,4,35.22,130.74,Google Pay,45.0,Male,7.2
+ORD-20230432,2024-04-26,Australia,Sydney,Sports,Tennis Racket,5,82.72,398.3,Google Pay,42.0,Female,3.7
+ORD-20230433,2023-05-01,France,Paris,Home,Air Purifier,1,24.64,23.38,PayPal,19.0,Male,5.1
+ORD-20230434,2023-12-11,Australia,Sydney,Apparel,Running Shoes,2,11.06,20.42,Credit Card,51.0,Female,7.7
+ORD-20230435,2024-04-21,United States,Houston,Apparel,Denim Jeans,2,18.81,36.83,Debit Card,62.0,Male,2.1
+ORD-20230436,2023-07-19,Australia,Brisbane,Home,Coffee Maker,3,81.69,238.94,Google Pay,27.0,Female,2.5
+ORD-20230437,2023-04-20,Canada,Toronto,Sports,Tennis Racket,2,45.64,87.17,PayPal,35.0,Female,4.5
+ORD-20230438,2024-03-08,Canada,Vancouver,Apparel,Running Shoes,2,47.23,93.04,Debit Card,35.0,Male,1.5
+ORD-20230439,2024-02-25,Australia,Brisbane,Electronics,4K Monitor,4,23.21,84.76,Apple Pay,20.0,Female,8.7
+ORD-20230440,2023-03-22,United States,Seattle,Sports,Hydration Pack,3,82.85,236.62,Credit Card,66.0,Non-binary,4.8
+ORD-20230441,2024-01-21,Canada,Vancouver,Beauty,Electric Toothbrush,2,23.78,44.66,Google Pay,41.0,Female,6.1
+ORD-20230442,2023-05-08,Germany,Berlin,Apparel,Cotton T-Shirt,4,53.86,202.08,,69.0,Female,6.2
+ORD-20230443,2023-12-28,United States,Houston,Electronics,Wireless Earbuds,5,32.32,159.5,Apple Pay,44.0,Male,1.3
+ORD-20230444,2024-09-23,France,Marseille,Sports,Yoga Mat,2,53.09,100.87,Debit Card,47.0,Male,5.0
+ORD-20230445,2023-07-18,United Kingdom,Birmingham,Sports,Yoga Mat,1,90.42,88.16,Apple Pay,19.0,Female,2.5
+ORD-20230446,2023-04-06,Australia,Melbourne,Sports,Dumbbell Set,1,34.6,33.7,Google Pay,51.0,Male,2.6
+ORD-20230447,2023-03-25,France,Marseille,Beauty,Face Serum,3,41.5,115.66,Google Pay,22.0,Female,7.1
+ORD-20230448,2024-06-19,France,Marseille,Beauty,Sunscreen SPF50,3,68.1,201.03,Google Pay,61.0,Female,1.6
+ORD-20230449,2024-01-03,Canada,Vancouver,Beauty,Shampoo Set,3,17.99,50.84,Debit Card,20.0,Female,5.8
+ORD-20230450,2023-09-17,Germany,Hamburg,Sports,Dumbbell Set,1,53.69,53.37,PayPal,22.0,Male,0.6
+ORD-20230451,2023-07-02,United Kingdom,London,Home,Air Purifier,2,29.29,56.65,Google Pay,74.0,Female,3.3
+ORD-20230452,2023-04-28,United States,Los Angeles,Beauty,Sunscreen SPF50,1,55.14,52.38,Apple Pay,35.0,Male,5.0
+ORD-20230453,2024-09-11,Australia,Sydney,Sports,Dumbbell Set,3,52.66,154.98,Google Pay,56.0,Male,1.9
+ORD-20230454,2024-05-05,France,Marseille,Sports,Hydration Pack,4,50.33,193.27,Debit Card,31.0,Male,4.0
+ORD-20230455,2023-06-04,France,Marseille,Electronics,Wireless Earbuds,3,117.65,343.07,Apple Pay,53.0,Male,
+ORD-20230456,2024-05-25,Canada,Montreal,Apparel,Denim Jeans,2,19.72,36.76,Credit Card,67.0,Female,6.8
+ORD-20230457,2023-08-24,United States,Houston,Sports,Dumbbell Set,5,38.69,184.36,PayPal,30.0,Male,4.7
+ORD-20230458,2023-03-21,Australia,Melbourne,Beauty,Sunscreen SPF50,3,25.0,71.02,,36.0,Female,5.3
+ORD-20230459,2023-09-06,Australia,Melbourne,Beauty,Face Serum,5,73.68,339.66,Credit Card,45.0,Female,
+ORD-20230460,2024-11-01,Germany,Berlin,Home,Storage Bins,4,79.98,298.49,Apple Pay,25.0,Female,6.7
+ORD-20230461,2024-10-05,Canada,Vancouver,Sports,Hydration Pack,3,28.49,77.69,Apple Pay,43.0,Female,9.1
+ORD-20230462,2024-08-14,Germany,Munich,Electronics,4K Monitor,4,22.39,84.19,Credit Card,55.0,Female,6.0
+ORD-20230463,2023-02-26,United States,New York,Home,Coffee Maker,4,57.13,219.84,Apple Pay,66.0,Male,3.8
+ORD-20230464,2024-06-14,United States,Chicago,Sports,Yoga Mat,3,67.93,197.06,PayPal,47.0,Male,3.3
+ORD-20230465,2023-09-07,Germany,Hamburg,Beauty,Shampoo Set,4,34.74,129.51,Credit Card,37.0,Male,6.8
+ORD-20230466,2024-10-19,Germany,Berlin,Apparel,Denim Jeans,3,53.61,149.25,PayPal,26.0,Female,7.2
+ORD-20230467,2024-03-23,United Kingdom,Manchester,Sports,Dumbbell Set,5,91.23,448.85,Google Pay,41.0,Female,1.6
+ORD-20230468,2023-06-22,Germany,Hamburg,Electronics,4K Monitor,4,25.75,84.97,PayPal,54.0,Female,17.5
+ORD-20230469,2023-07-28,United States,Los Angeles,Home,Storage Bins,2,68.92,131.91,Debit Card,24.0,Female,4.3
+ORD-20230470,2023-12-19,United Kingdom,Manchester,Electronics,4K Monitor,1,25.17,24.64,Debit Card,71.0,Male,2.1
+ORD-20230471,2024-01-06,France,Lyon,Home,Storage Bins,5,29.35,137.65,Apple Pay,58.0,Male,6.2
+ORD-20230472,2023-11-23,United Kingdom,Manchester,Sports,Yoga Mat,1,46.47,44.47,Google Pay,55.0,Female,4.3
+ORD-20230473,2024-03-03,Canada,Montreal,Beauty,Sunscreen SPF50,2,69.23,113.12,Apple Pay,45.0,Female,18.3
+ORD-20230474,2023-08-19,Australia,Sydney,Beauty,Sunscreen SPF50,3,69.37,205.4,Apple Pay,42.0,Female,1.3
+ORD-20230475,2024-08-17,Germany,Berlin,Apparel,Winter Jacket,3,19.59,57.07,Credit Card,47.0,,2.9
+ORD-20230476,2023-11-09,France,Lyon,Apparel,Cotton T-Shirt,4,42.45,158.42,PayPal,58.0,Female,6.7
+ORD-20230477,2023-10-28,Germany,Munich,Apparel,Denim Jeans,5,36.9,180.63,Credit Card,51.0,Female,2.1
+ORD-20230478,2023-08-31,United States,Houston,Sports,Tennis Racket,1,36.71,32.71,Credit Card,68.0,Female,10.9
+ORD-20230479,2023-10-16,Canada,Toronto,Sports,Dumbbell Set,2,24.99,47.18,Credit Card,29.0,Male,5.6
+ORD-20230480,2023-03-05,United States,Seattle,Apparel,Running Shoes,5,73.33,339.15,Debit Card,46.0,Male,7.5
+ORD-20230481,2024-04-28,United Kingdom,,Beauty,Sunscreen SPF50,5,22.72,111.9,PayPal,42.0,Female,1.5
+ORD-20230482,2024-01-15,Canada,Montreal,Apparel,Denim Jeans,4,71.52,280.64,Apple Pay,,Male,1.9
+ORD-20230483,2024-09-19,Australia,Melbourne,Apparel,Winter Jacket,4,80.07,316.76,PayPal,30.0,Female,1.1
+ORD-20230484,2024-05-20,Germany,Munich,Home,Desk Lamp,4,28.01,110.47,Google Pay,46.0,Female,1.4
+ORD-20230485,2024-06-02,France,Paris,Beauty,Sunscreen SPF50,1,21.64,20.82,Google Pay,24.0,Female,3.8
+ORD-20230486,2023-08-25,United States,Los Angeles,Beauty,Sunscreen SPF50,5,54.2,249.59,Google Pay,27.0,Female,7.9
+ORD-20230487,2023-09-07,Canada,Montreal,Sports,Dumbbell Set,1,21.53,18.75,Debit Card,53.0,Male,12.9
+ORD-20230488,2023-04-23,United Kingdom,London,Home,Air Purifier,4,12.22,44.04,PayPal,21.0,Male,9.9
+ORD-20230489,2024-08-07,Canada,Montreal,Beauty,Electric Toothbrush,3,31.26,91.62,PayPal,60.0,Female,2.3
+ORD-20230490,2023-06-22,France,Marseille,Sports,Yoga Mat,5,29.85,148.65,Google Pay,27.0,Male,0.4
+ORD-20230491,2023-01-07,Canada,Toronto,Apparel,Running Shoes,2,72.06,131.44,Debit Card,22.0,Female,8.8
+ORD-20230492,2023-10-28,Australia,Brisbane,Beauty,Electric Toothbrush,3,87.05,257.49,Google Pay,30.0,Female,1.4
+ORD-20230493,2023-08-31,Australia,Sydney,Apparel,Winter Jacket,1,46.88,46.32,PayPal,66.0,Male,1.2
+ORD-20230494,2023-06-13,Germany,Munich,Sports,Tennis Racket,2,35.01,65.33,Apple Pay,55.0,Male,6.7
+ORD-20230495,2023-11-17,Canada,Toronto,Beauty,Face Serum,4,36.9,139.78,Google Pay,48.0,Female,5.3
+ORD-20230496,2023-08-01,France,Marseille,Sports,Yoga Mat,1,42.54,40.03,PayPal,65.0,Male,5.9
+ORD-20230497,2024-03-20,Germany,Munich,Apparel,Denim Jeans,2,88.44,162.91,Debit Card,66.0,Female,7.9
+ORD-20230498,2023-05-25,Australia,Melbourne,Apparel,Denim Jeans,2,47.29,93.82,PayPal,26.0,Female,0.8
+ORD-20230499,2024-12-30,Canada,Vancouver,Home,Coffee Maker,1,82.88,77.82,Debit Card,42.0,Male,6.1
+ORD-20230500,2023-07-20,Australia,Sydney,Home,Storage Bins,3,30.95,88.76,Google Pay,27.0,Female,4.4
+ORD-20230501,2024-01-10,Germany,Berlin,Apparel,Cotton T-Shirt,2,126.36,229.22,Apple Pay,37.0,Female,9.3
+ORD-20230502,2023-06-13,France,Lyon,Home,Storage Bins,4,139.18,534.45,Apple Pay,51.0,Female,4.0
+ORD-20230503,2023-10-29,Germany,Berlin,Beauty,Sunscreen SPF50,1,47.9,46.22,Credit Card,61.0,Female,3.5
+ORD-20230504,2024-02-10,Germany,Munich,Electronics,USB-C Hub,1,31.78,30.6,Debit Card,34.0,Female,3.7
+ORD-20230505,2023-11-25,France,Lyon,Sports,Hydration Pack,2,56.3,105.51,Apple Pay,52.0,Male,6.3
+ORD-20230506,2024-11-07,Germany,Hamburg,Electronics,Wireless Earbuds,1,80.85,78.1,Apple Pay,35.0,Female,3.4
+ORD-20230507,2023-01-31,United Kingdom,Manchester,Sports,Tennis Racket,3,18.64,55.25,Debit Card,27.0,Female,1.2
+ORD-20230508,2024-01-01,United Kingdom,Manchester,Apparel,Cotton T-Shirt,5,54.24,261.17,Credit Card,50.0,Female,3.7
+ORD-20230509,2024-09-01,Australia,Brisbane,Apparel,Winter Jacket,2,35.36,66.12,Google Pay,30.0,Female,6.5
+ORD-20230510,2024-03-06,Germany,Berlin,Home,Desk Lamp,3,66.17,191.96,Debit Card,41.0,Male,3.3
+ORD-20230511,2024-06-28,United Kingdom,Birmingham,Home,Desk Lamp,2,73.49,144.92,Google Pay,27.0,Female,1.4
+ORD-20230512,2024-01-04,United Kingdom,London,Sports,Yoga Mat,1,38.47,37.2,PayPal,21.0,Male,3.3
+ORD-20230513,2024-10-15,United Kingdom,London,Sports,Tennis Racket,3,13.94,39.48,Credit Card,68.0,Non-binary,5.6
+ORD-20230514,2024-07-03,Australia,Melbourne,Apparel,Winter Jacket,4,56.18,212.36,PayPal,27.0,Female,5.5
+ORD-20230515,2023-02-23,France,Paris,Apparel,Cotton T-Shirt,1,26.14,25.75,PayPal,41.0,Female,1.5
+ORD-20230516,2023-08-02,United Kingdom,Manchester,Sports,Yoga Mat,2,80.77,136.5,Apple Pay,45.0,Female,15.5
+ORD-20230517,2023-05-21,France,Paris,Electronics,Wireless Earbuds,2,72.93,141.78,Google Pay,58.0,Male,2.8
+ORD-20230518,2023-11-16,Australia,Sydney,Apparel,Running Shoes,4,69.53,269.22,Debit Card,44.0,Male,3.2
+ORD-20230519,2023-03-17,United States,Chicago,Home,Coffee Maker,3,58.2,158.89,Apple Pay,60.0,Male,9.0
+ORD-20230520,2023-11-08,France,Lyon,Apparel,Winter Jacket,5,56.12,266.01,Debit Card,39.0,Female,5.2
+ORD-20230521,2024-10-31,Australia,Sydney,Beauty,Sunscreen SPF50,1,106.9,103.16,Apple Pay,39.0,Male,3.5
+ORD-20230522,2023-05-10,France,Lyon,Beauty,Electric Toothbrush,4,31.31,112.47,Debit Card,29.0,Female,10.2
+ORD-20230523,2023-08-13,United Kingdom,Birmingham,Sports,Tennis Racket,5,15.81,78.26,Debit Card,61.0,Male,1.0
+ORD-20230524,2023-07-11,United Kingdom,Birmingham,Sports,Yoga Mat,2,143.11,255.59,Credit Card,18.0,Male,10.7
+ORD-20230525,2023-05-15,United States,Seattle,Home,Desk Lamp,5,50.7,240.06,Google Pay,37.0,Female,5.3
+ORD-20230526,2023-10-25,Canada,Toronto,Electronics,USB-C Hub,1,97.22,87.6,PayPal,26.0,Female,9.9
+ORD-20230527,2023-11-16,France,Lyon,Apparel,Cotton T-Shirt,4,18.03,68.59,Apple Pay,38.0,Male,4.9
+ORD-20230528,2024-08-28,United Kingdom,Birmingham,Sports,Tennis Racket,2,60.07,117.98,Debit Card,,Female,1.8
+ORD-20230529,2024-05-01,Australia,Brisbane,Sports,Tennis Racket,1,77.94,73.26,Google Pay,69.0,Male,6.0
+ORD-20230530,2023-09-23,Canada,Vancouver,Apparel,Winter Jacket,4,31.68,122.41,Apple Pay,68.0,Male,3.4
+ORD-20230531,2024-08-27,United Kingdom,Manchester,Apparel,Cotton T-Shirt,1,79.86,75.79,Credit Card,55.0,Male,5.1
+ORD-20230532,2023-06-07,United Kingdom,London,Sports,Tennis Racket,1,100.79,94.54,PayPal,31.0,Male,6.2
+ORD-20230533,2023-11-29,Canada,Toronto,Electronics,Wireless Earbuds,3,59.88,174.07,Credit Card,42.0,Female,3.1
+ORD-20230534,2024-05-17,United Kingdom,London,Apparel,Winter Jacket,2,61.85,120.48,Credit Card,49.0,Male,2.6
+ORD-20230535,2023-06-15,Canada,Vancouver,Electronics,Wireless Earbuds,4,73.67,274.94,Google Pay,59.0,Female,6.7
+ORD-20230536,2023-04-18,Germany,Berlin,Electronics,USB-C Hub,3,169.88,480.59,Debit Card,71.0,Male,5.7
+ORD-20230537,2024-11-08,France,Marseille,Apparel,Cotton T-Shirt,4,86.09,311.99,PayPal,59.0,Female,9.4
+ORD-20230538,2024-11-20,Canada,Montreal,Home,Coffee Maker,1,40.55,39.09,PayPal,72.0,Female,3.6
+ORD-20230539,2024-01-28,United Kingdom,Birmingham,Home,Desk Lamp,4,28.16,109.6,Debit Card,71.0,Male,2.7
+ORD-20230540,2023-05-21,United Kingdom,London,Electronics,Mechanical Keyboard,3,113.09,316.2,PayPal,21.0,Male,6.8
+ORD-20230541,2024-01-14,United States,Houston,Home,Coffee Maker,5,14.73,69.45,Debit Card,56.0,Female,5.7
+ORD-20230542,2024-02-23,France,Paris,Electronics,4K Monitor,3,28.37,78.81,PayPal,70.0,Male,7.4
+ORD-20230543,2024-06-28,Australia,Sydney,Sports,Dumbbell Set,4,37.41,140.51,PayPal,32.0,Non-binary,6.1
+ORD-20230544,2023-07-06,United Kingdom,London,Apparel,Running Shoes,3,31.71,90.75,Apple Pay,38.0,Female,4.6
+ORD-20230545,2024-03-07,Germany,Munich,Beauty,Sunscreen SPF50,1,30.97,30.41,PayPal,73.0,Female,1.8
+ORD-20230546,2024-02-21,Germany,Berlin,Home,Coffee Maker,4,20.44,81.02,Debit Card,35.0,Female,0.9
+ORD-20230547,2023-09-08,United States,Seattle,Beauty,Sunscreen SPF50,4,85.93,326.53,Apple Pay,34.0,Male,5.0
+ORD-20230548,2024-12-03,Germany,Munich,Sports,Yoga Mat,1,59.03,54.37,Credit Card,73.0,Male,7.9
+ORD-20230549,2023-07-30,Australia,Brisbane,Electronics,4K Monitor,5,22.97,105.78,Debit Card,35.0,Female,7.9
+ORD-20230550,2024-11-09,Germany,Hamburg,Apparel,Running Shoes,2,157.29,309.86,Google Pay,55.0,Female,1.5
+ORD-20230551,2023-04-19,Australia,Sydney,Home,Storage Bins,1,58.33,56.23,Credit Card,73.0,Male,3.6
+ORD-20230552,2024-05-24,United Kingdom,Birmingham,Sports,Hydration Pack,3,48.84,142.86,PayPal,50.0,Female,2.5
+ORD-20230553,2023-11-08,Canada,Vancouver,Beauty,Electric Toothbrush,3,73.3,202.31,Google Pay,70.0,Female,8.0
+ORD-20230554,2024-01-24,United Kingdom,Manchester,Home,Desk Lamp,5,74.33,360.13,Credit Card,21.0,Male,3.1
+ORD-20230555,2023-02-04,Canada,Vancouver,Apparel,Denim Jeans,4,25.99,97.2,Credit Card,43.0,Male,6.5
+ORD-20230556,2023-11-20,France,Lyon,Beauty,Face Serum,4,30.05,115.51,PayPal,59.0,Male,3.9
+ORD-20230557,2023-11-04,United States,New York,Sports,Dumbbell Set,2,29.29,56.18,Apple Pay,32.0,,4.1
+ORD-20230558,2023-10-13,Germany,Berlin,Electronics,Mechanical Keyboard,1,56.49,51.74,Debit Card,42.0,Female,8.4
+ORD-20230559,2024-03-07,France,Marseille,Electronics,4K Monitor,4,25.97,95.57,Credit Card,25.0,Male,8.0
+ORD-20230560,2024-01-21,Australia,Melbourne,Home,Coffee Maker,2,43.79,85.39,PayPal,55.0,Male,2.5
+ORD-20230561,2023-09-22,France,Lyon,Home,Storage Bins,4,22.95,88.04,PayPal,61.0,Female,4.1
+ORD-20230562,2023-05-07,France,Marseille,Home,Desk Lamp,5,25.72,121.01,Debit Card,61.0,Male,5.9
+ORD-20230563,2024-01-26,United Kingdom,Manchester,Electronics,Wireless Earbuds,2,21.35,38.73,Apple Pay,21.0,Male,9.3
+ORD-20230564,2024-07-07,United States,New York,Beauty,Face Serum,5,49.79,222.81,Google Pay,53.0,Male,10.5
+ORD-20230565,2024-05-15,France,Lyon,Apparel,Cotton T-Shirt,5,78.61,377.72,Debit Card,23.0,Male,3.9
+ORD-20230566,2024-10-10,United Kingdom,London,Apparel,Running Shoes,4,25.9,99.87,PayPal,35.0,Female,3.6
+ORD-20230567,2024-10-15,Canada,Montreal,Electronics,Mechanical Keyboard,4,37.22,135.33,Credit Card,39.0,Male,9.1
+ORD-20230568,2024-10-16,United States,Houston,Beauty,Sunscreen SPF50,2,57.87,105.67,Credit Card,,Female,8.7
+ORD-20230569,2024-07-03,Australia,Melbourne,Apparel,Cotton T-Shirt,2,57.97,101.8,Credit Card,21.0,Female,12.2
+ORD-20230570,2024-11-11,United Kingdom,Birmingham,Apparel,Denim Jeans,2,16.82,30.04,Debit Card,60.0,Male,10.7
+ORD-20230571,2024-01-20,United States,Seattle,Beauty,Face Serum,5,84.18,395.23,Debit Card,22.0,Prefer not to say,6.1
+ORD-20230572,2024-09-24,France,Marseille,Electronics,4K Monitor,1,28.07,27.82,Debit Card,44.0,Male,0.9
+ORD-20230573,2023-03-25,United States,Houston,Apparel,Running Shoes,1,37.24,35.75,Apple Pay,40.0,Female,4.0
+ORD-20230574,2024-02-16,Australia,Melbourne,Sports,Hydration Pack,4,40.35,156.4,PayPal,61.0,Male,3.1
+ORD-20230575,2024-06-07,Australia,Sydney,Sports,Tennis Racket,3,55.18,155.94,PayPal,41.0,Male,5.8
+ORD-20230576,2023-05-08,United Kingdom,Birmingham,Home,Air Purifier,1,95.02,91.03,Apple Pay,63.0,Male,4.2
+ORD-20230577,2024-04-21,France,Paris,Beauty,Shampoo Set,2,35.93,69.7,Credit Card,29.0,Female,3.0
+ORD-20230578,2024-02-19,France,Paris,Sports,Dumbbell Set,4,56.65,217.76,Debit Card,62.0,Prefer not to say,3.9
+ORD-20230579,2023-07-03,France,Marseille,Electronics,Wireless Earbuds,5,34.66,160.13,Debit Card,32.0,Male,7.6
+ORD-20230580,2024-06-20,Canada,Toronto,Apparel,Denim Jeans,4,33.15,114.57,PayPal,29.0,Male,13.6
+ORD-20230581,2023-04-24,Canada,Toronto,Home,Coffee Maker,3,64.31,191.77,Debit Card,34.0,Female,0.6
+ORD-20230582,2024-12-01,United Kingdom,London,Home,Storage Bins,4,19.58,76.6,Debit Card,22.0,Non-binary,2.2
+ORD-20230583,2024-09-10,France,Lyon,Apparel,Denim Jeans,3,40.3,117.15,Debit Card,21.0,Male,3.1
+ORD-20230584,2024-08-05,Canada,Toronto,Sports,Yoga Mat,4,110.9,430.29,Google Pay,25.0,Non-binary,3.0
+ORD-20230585,2023-07-18,Canada,Toronto,Home,Air Purifier,3,49.1,133.31,PayPal,34.0,Female,9.5
+ORD-20230586,2023-08-09,Australia,Sydney,Electronics,Mechanical Keyboard,5,27.07,132.78,PayPal,20.0,Prefer not to say,1.9
+ORD-20230587,2023-07-02,Canada,Toronto,Beauty,Shampoo Set,3,38.98,111.68,Debit Card,65.0,Male,4.5
+ORD-20230588,2024-08-18,Canada,Vancouver,Sports,Yoga Mat,2,26.34,49.94,Google Pay,55.0,Female,5.2
+ORD-20230589,2023-02-03,United Kingdom,Manchester,Home,Desk Lamp,5,51.93,251.08,PayPal,35.0,Female,
+ORD-20230590,2023-08-15,United States,New York,Beauty,Shampoo Set,1,76.02,64.54,Google Pay,63.0,Female,15.1
+ORD-20230591,2024-12-27,Germany,Berlin,Sports,Tennis Racket,3,74.4,215.16,Credit Card,55.0,Male,3.6
+ORD-20230592,2023-09-03,United States,Chicago,Apparel,Cotton T-Shirt,0,75.88,274.69,Debit Card,45.0,Female,9.5
+ORD-20230593,2024-10-24,Germany,Hamburg,Sports,Hydration Pack,3,68.63,199.51,PayPal,64.0,Female,3.1
+ORD-20230594,2023-04-25,United States,New York,Home,Air Purifier,3,32.0,95.42,Credit Card,66.0,Male,0.6
+ORD-20230595,2024-04-02,France,Marseille,Beauty,Face Serum,1,22.12,20.02,Google Pay,72.0,Non-binary,9.5
+ORD-20230596,2024-10-03,Canada,Montreal,Sports,Yoga Mat,4,68.74,256.81,PayPal,27.0,Female,6.6
+ORD-20230597,2023-01-16,United States,Chicago,Apparel,Running Shoes,2,85.87,165.04,Debit Card,42.0,Female,3.9
+ORD-20230598,2024-12-28,Australia,Sydney,Sports,Hydration Pack,5,32.97,160.56,Apple Pay,46.0,Female,2.6
+ORD-20230599,2023-06-14,United States,Chicago,Electronics,USB-C Hub,4,49.99,188.96,Credit Card,68.0,Male,5.5
+ORD-20230600,2023-10-21,France,Lyon,Apparel,Running Shoes,5,114.33,469.9,Apple Pay,25.0,Male,17.8
+ORD-20230601,2023-05-14,United States,New York,Home,Coffee Maker,1,30.55,28.81,Credit Card,66.0,Female,5.7
+ORD-20230602,2023-03-02,United Kingdom,London,Electronics,Mechanical Keyboard,4,19.77,75.21,Credit Card,59.0,Female,4.9
+ORD-20230603,2024-03-19,United States,New York,Electronics,Mechanical Keyboard,1,65.53,65.01,Apple Pay,49.0,Female,0.8
+ORD-20230604,2023-11-10,Canada,Montreal,Apparel,Cotton T-Shirt,4,20.67,77.06,,22.0,Female,6.8
+ORD-20230605,2023-10-28,Germany,Berlin,Apparel,Cotton T-Shirt,3,49.25,143.76,PayPal,21.0,Female,2.7
+ORD-20230606,2023-02-18,United States,Houston,Electronics,4K Monitor,5,101.91,470.82,PayPal,54.0,Male,7.6
+ORD-20230607,2023-06-30,United Kingdom,London,Apparel,Winter Jacket,5,74.24,346.7,Google Pay,26.0,Female,6.6
+ORD-20230608,2024-04-19,Germany,Munich,Apparel,Denim Jeans,4,43.41,147.94,PayPal,59.0,Female,14.8
+ORD-20230609,2023-03-12,France,Paris,Beauty,Shampoo Set,2,65.86,120.52,Credit Card,50.0,Female,8.5
+ORD-20230610,2024-04-21,United Kingdom,Manchester,Apparel,Cotton T-Shirt,5,17.47,82.37,Apple Pay,40.0,Female,5.7
+ORD-20230611,2024-05-30,Australia,Melbourne,Apparel,Cotton T-Shirt,3,108.93,293.78,PayPal,64.0,Male,10.1
+ORD-20230612,2024-06-09,Australia,Sydney,Electronics,Mechanical Keyboard,1,43.21,42.73,Debit Card,29.0,Male,1.1
+ORD-20230613,2024-07-29,Australia,Sydney,Electronics,4K Monitor,3,35.85,103.79,PayPal,26.0,Male,3.5
+ORD-20230614,2023-01-23,Germany,Munich,Electronics,4K Monitor,5,27.69,131.94,Debit Card,32.0,Female,4.7
+ORD-20230615,2023-05-23,Canada,Vancouver,Apparel,Denim Jeans,2,26.32,51.9,Apple Pay,47.0,Female,1.4
+ORD-20230616,2023-11-27,France,Lyon,Electronics,4K Monitor,2,20.14,39.43,Apple Pay,38.0,Female,2.1
+ORD-20230617,2024-09-03,Canada,Vancouver,Beauty,Electric Toothbrush,1,30.66,28.97,Credit Card,27.0,Female,5.5
+ORD-20230618,2024-03-25,United Kingdom,Birmingham,Sports,Hydration Pack,2,43.63,83.77,PayPal,70.0,Male,4.0
+ORD-20230619,2023-12-19,France,Lyon,Beauty,Face Serum,5,30.07,145.09,Google Pay,,Male,3.5
+ORD-20230620,2023-01-28,United Kingdom,London,Electronics,USB-C Hub,3,35.15,95.22,Credit Card,20.0,Male,9.7
+ORD-20230621,2024-07-01,Canada,Toronto,Sports,Tennis Racket,1,56.01,53.99,Debit Card,65.0,Male,3.6
+ORD-20230622,2023-09-02,Australia,Melbourne,Apparel,Cotton T-Shirt,2,41.47,75.64,Google Pay,25.0,Male,8.8
+ORD-20230623,2023-07-23,United Kingdom,Birmingham,Beauty,Electric Toothbrush,4,14.39,52.15,PayPal,,Female,9.4
+ORD-20230624,2023-09-13,United States,Houston,Home,Storage Bins,1,17.93,17.46,Credit Card,57.0,Male,2.6
+ORD-20230625,2023-12-23,United States,Chicago,Apparel,Denim Jeans,5,64.61,322.73,Google Pay,52.0,Female,0.1
+ORD-20230626,2023-10-22,France,Marseille,Sports,Tennis Racket,2,29.3,55.08,PayPal,42.0,Female,6.0
+ORD-20230627,2024-09-29,Germany,Berlin,Home,Air Purifier,3,50.71,144.68,Debit Card,72.0,Male,4.9
+ORD-20230628,2024-07-17,Canada,Vancouver,Sports,Tennis Racket,5,34.79,168.04,PayPal,36.0,Male,3.4
+ORD-20230629,2023-09-12,United States,Chicago,Beauty,Shampoo Set,3,48.42,136.54,Google Pay,42.0,Female,6.0
+ORD-20230630,2024-10-05,Germany,Munich,Electronics,Mechanical Keyboard,3,31.69,87.27,PayPal,34.0,Male,8.2
+ORD-20230631,2024-05-30,United Kingdom,London,Beauty,Shampoo Set,3,101.17,294.71,Apple Pay,33.0,Female,2.9
+ORD-20230632,2023-04-10,France,Marseille,Apparel,Running Shoes,3,44.95,128.38,Apple Pay,63.0,Female,4.8
+ORD-20230633,2023-04-28,United States,Chicago,Home,Storage Bins,5,83.49,404.09,Google Pay,72.0,Female,3.2
+ORD-20230634,2023-01-14,Germany,Munich,Electronics,Wireless Earbuds,3,38.58,106.83,Credit Card,43.0,Female,7.7
+ORD-20230635,2023-09-07,United States,Seattle,Sports,Tennis Racket,1,32.8,30.54,PayPal,24.0,Female,6.9
+ORD-20230636,2023-10-28,United States,Chicago,Beauty,Face Serum,5,54.89,229.99,Debit Card,66.0,Male,16.2
+ORD-20230637,2024-09-03,Australia,Melbourne,Sports,Hydration Pack,4,62.95,245.76,Credit Card,56.0,,2.4
+ORD-20230638,2023-12-25,United States,Los Angeles,Electronics,4K Monitor,5,47.32,225.01,Debit Card,47.0,Male,4.9
+ORD-20230639,2024-06-06,France,Paris,Electronics,Mechanical Keyboard,2,39.22,77.66,Google Pay,,Male,1.0
+ORD-20230640,2023-03-25,Australia,Brisbane,Sports,Tennis Racket,3,46.67,134.55,Credit Card,44.0,Male,3.9
+ORD-20230641,2024-10-10,Australia,Brisbane,Electronics,USB-C Hub,4,47.3,186.17,Google Pay,55.0,Male,1.6
+ORD-20230642,2023-01-09,Canada,Toronto,Apparel,Cotton T-Shirt,1,38.99,38.44,Credit Card,36.0,Male,1.4
+ORD-20230643,2023-01-30,Canada,Montreal,Beauty,Sunscreen SPF50,1,62.94,61.87,Credit Card,26.0,Female,1.7
+ORD-20230644,2023-12-09,United Kingdom,Birmingham,Apparel,Running Shoes,1,139.59,135.4,PayPal,43.0,Female,3.0
+ORD-20230645,2024-12-30,France,Paris,Electronics,4K Monitor,1,54.12,51.85,Apple Pay,74.0,Male,4.2
+ORD-20230646,2023-05-06,Australia,Sydney,Home,Desk Lamp,3,143.48,414.08,Credit Card,32.0,Male,3.8
+ORD-20230647,2024-09-09,Australia,Melbourne,Sports,Dumbbell Set,1,27.33,25.69,PayPal,31.0,Male,6.0
+ORD-20230648,2023-10-06,France,Paris,Beauty,Face Serum,1,20.7,19.95,Apple Pay,38.0,Female,3.6
+ORD-20230649,2024-05-18,Canada,Montreal,Home,Desk Lamp,5,26.4,125.8,Credit Card,48.0,Male,4.7
+ORD-20230650,2024-04-01,United Kingdom,Manchester,Apparel,Winter Jacket,2,73.44,139.54,Debit Card,52.0,Male,5.0
+ORD-20230651,2023-07-07,United Kingdom,London,Apparel,Winter Jacket,4,43.83,164.63,Google Pay,57.0,Female,6.1
+ORD-20230652,2023-09-12,United Kingdom,Birmingham,Beauty,Sunscreen SPF50,4,88.52,342.04,Debit Card,24.0,Female,3.4
+ORD-20230653,2023-03-19,Germany,Berlin,Beauty,Electric Toothbrush,1,68.78,62.59,Apple Pay,32.0,Male,9.0
+ORD-20230654,2023-04-02,United States,New York,Electronics,USB-C Hub,4,34.83,126.92,PayPal,33.0,Female,8.9
+ORD-20230655,2024-10-26,United States,Chicago,Sports,Yoga Mat,2,36.36,68.43,Google Pay,21.0,Male,5.9
+ORD-20230656,2023-07-11,Canada,Vancouver,Apparel,Cotton T-Shirt,3,186.13,508.13,Google Pay,64.0,Female,9.0
+ORD-20230657,2023-03-14,Australia,Melbourne,Sports,Tennis Racket,1,33.14,31.68,Apple Pay,74.0,Male,4.4
+ORD-20230658,2023-10-03,Canada,Vancouver,Apparel,Denim Jeans,5,29.3,142.54,Google Pay,,Female,2.7
+ORD-20230659,2024-06-06,Australia,Brisbane,Beauty,Shampoo Set,4,57.29,207.16,PayPal,36.0,Male,9.6
+ORD-20230660,2023-04-11,Germany,Munich,Sports,Tennis Racket,1,31.3,29.2,Credit Card,68.0,Male,6.7
+ORD-20230661,2023-09-15,United States,Seattle,Home,Coffee Maker,2,56.14,107.56,Google Pay,21.0,Male,4.2
+ORD-20230662,2023-07-23,France,Marseille,Apparel,Winter Jacket,1,89.94,87.78,Credit Card,24.0,Female,2.4
+ORD-20230663,2024-01-24,France,Lyon,Home,Coffee Maker,3,18.97,54.01,Credit Card,53.0,Male,5.1
+ORD-20230664,2024-09-05,Germany,,Sports,Tennis Racket,3,44.84,132.1,Credit Card,25.0,Female,1.8
+ORD-20230665,2023-07-20,United States,Los Angeles,Apparel,Running Shoes,2,44.52,88.24,PayPal,63.0,Female,0.9
+ORD-20230666,2024-03-11,Canada,Montreal,Electronics,Wireless Earbuds,5,30.33,134.67,Google Pay,18.0,Female,11.2
+ORD-20230667,2024-01-19,Germany,Berlin,Apparel,Denim Jeans,1,15.3,14.87,Apple Pay,69.0,Female,2.8
+ORD-20230668,2024-10-08,France,Paris,Apparel,Cotton T-Shirt,2,55.19,101.33,Debit Card,56.0,Female,8.2
+ORD-20230669,2023-12-14,Australia,Melbourne,Electronics,USB-C Hub,2,72.66,140.52,Debit Card,73.0,Male,3.3
+ORD-20230670,2024-02-04,Canada,Vancouver,Beauty,Shampoo Set,1,11.3,11.11,PayPal,21.0,Male,1.7
+ORD-20230671,2024-06-09,United States,Chicago,Electronics,4K Monitor,4,41.38,163.86,Google Pay,51.0,Male,1.0
+ORD-20230672,2023-05-19,United Kingdom,Manchester,Home,Storage Bins,5,31.19,146.44,Debit Card,39.0,Male,6.1
+ORD-20230673,2024-11-24,United Kingdom,Birmingham,Sports,Tennis Racket,1,65.75,61.08,Credit Card,24.0,Male,7.1
+ORD-20230674,2023-05-19,Germany,Berlin,Sports,Tennis Racket,3,17.93,49.16,Apple Pay,19.0,Male,8.6
+ORD-20230675,2024-09-20,Germany,Munich,Sports,Yoga Mat,4,16.51,53.29,Google Pay,73.0,Female,19.3
+ORD-20230676,2024-04-09,France,Paris,Apparel,Running Shoes,2,27.09,51.31,Credit Card,37.0,Male,5.3
+ORD-20230677,2023-11-01,Australia,Sydney,Sports,Yoga Mat,1,60.43,59.7,Credit Card,37.0,Female,1.2
+ORD-20230678,2023-03-24,United Kingdom,London,Home,Coffee Maker,2,39.0,74.1,PayPal,38.0,Male,5.0
+ORD-20230679,2024-02-16,Australia,Sydney,Home,Air Purifier,4,29.02,107.26,Apple Pay,46.0,Female,7.6
+ORD-20230680,2023-03-21,France,Paris,Sports,Tennis Racket,5,86.04,412.99,Google Pay,72.0,Female,4.0
+ORD-20230681,2024-04-03,Australia,Sydney,Sports,Tennis Racket,3,102.91,273.84,Credit Card,25.0,Male,11.3
+ORD-20230682,2024-11-22,Canada,Toronto,Beauty,Electric Toothbrush,3,74.07,209.1,Google Pay,64.0,Male,5.9
+ORD-20230683,2023-09-28,Australia,Brisbane,Beauty,Sunscreen SPF50,4,21.06,78.34,Debit Card,68.0,Female,7.0
+ORD-20230684,2024-03-10,United States,Houston,Electronics,4K Monitor,4,44.32,171.08,PayPal,27.0,Female,3.5
+ORD-20230685,2024-12-12,Canada,Montreal,Electronics,4K Monitor,1,116.08,103.66,Credit Card,58.0,Male,10.7
+ORD-20230686,2023-07-17,France,Lyon,Sports,Yoga Mat,5,118.23,587.01,Google Pay,62.0,Male,0.7
+ORD-20230687,2024-10-11,France,Marseille,Beauty,Electric Toothbrush,5,22.67,102.02,Credit Card,45.0,Female,10.0
+ORD-20230688,2024-10-25,France,Lyon,Electronics,4K Monitor,2,20.08,38.96,Debit Card,50.0,Male,3.0
+ORD-20230689,2024-02-19,France,Paris,Home,Air Purifier,5,55.23,272.84,Debit Card,19.0,Male,1.2
+ORD-20230690,2024-05-29,France,Paris,Sports,Hydration Pack,1,29.45,27.57,Debit Card,53.0,Male,6.4
+ORD-20230691,2023-02-12,Australia,Sydney,Electronics,Wireless Earbuds,3,43.37,123.73,Credit Card,65.0,Male,4.9
+ORD-20230692,2024-06-25,Canada,Vancouver,Beauty,Sunscreen SPF50,3,10.95,31.7,Google Pay,43.0,Male,3.5
+ORD-20230693,2024-01-21,United States,New York,Apparel,Running Shoes,3,33.59,94.42,Debit Card,73.0,Female,6.3
+ORD-20230694,2024-02-08,Canada,Toronto,Home,Coffee Maker,1,10.34,9.39,Credit Card,32.0,Male,9.2
+ORD-20230695,2023-06-17,France,Marseille,Beauty,Face Serum,4,110.69,386.97,Debit Card,60.0,Male,12.6
+ORD-20230696,2023-05-25,United Kingdom,Birmingham,Electronics,Mechanical Keyboard,1,48.46,47.88,Apple Pay,47.0,Female,1.2
+ORD-20230697,2023-09-27,France,Marseille,Apparel,Running Shoes,3,34.21,95.55,Debit Card,51.0,Female,6.9
+ORD-20230698,2023-07-19,Germany,Berlin,Beauty,Face Serum,1,25.36,23.94,PayPal,42.0,Male,5.6
+ORD-20230699,2023-08-10,United States,Houston,Sports,Yoga Mat,4,36.31,141.75,PayPal,24.0,Male,2.4
+ORD-20230700,2024-08-03,Australia,Brisbane,Apparel,Cotton T-Shirt,2,25.42,49.52,Credit Card,28.0,Female,2.6
+ORD-20230701,2024-09-02,Germany,Munich,Sports,Tennis Racket,3,39.24,112.3,Credit Card,31.0,Female,4.6
+ORD-20230702,2024-02-22,France,Lyon,Beauty,Shampoo Set,5,21.29,102.72,Credit Card,,Female,3.5
+ORD-20230703,2024-05-10,France,Marseille,Home,Air Purifier,4,29.99,116.36,Debit Card,31.0,Male,3.0
+ORD-20230704,2024-11-28,Australia,Melbourne,Sports,Yoga Mat,2,131.04,246.88,Debit Card,66.0,Female,5.8
+ORD-20230705,2023-04-06,France,Lyon,Home,Air Purifier,5,37.12,173.16,PayPal,58.0,Female,6.7
+ORD-20230706,2024-07-12,Canada,Vancouver,Apparel,Denim Jeans,2,98.93,195.68,PayPal,59.0,Male,1.1
+ORD-20230707,2024-12-30,United Kingdom,Manchester,Electronics,Mechanical Keyboard,1,60.84,55.36,Apple Pay,29.0,Female,9.0
+ORD-20230708,2024-02-21,France,Lyon,Apparel,Winter Jacket,1,24.25,22.04,Apple Pay,48.0,Female,9.1
+ORD-20230709,2024-06-20,United Kingdom,Manchester,Apparel,Denim Jeans,1,37.69,37.09,Debit Card,70.0,Female,1.6
+ORD-20230710,2024-05-18,Germany,Berlin,Beauty,Shampoo Set,2,18.49,36.57,PayPal,27.0,Male,1.1
+ORD-20230711,2024-02-09,Germany,Munich,Home,Desk Lamp,4,100.77,379.7,PayPal,58.0,Male,5.8
+ORD-20230712,2023-01-05,United States,Los Angeles,Apparel,Winter Jacket,5,101.53,459.93,Debit Card,27.0,Male,9.4
+ORD-20230713,2024-04-25,Canada,Vancouver,Beauty,Sunscreen SPF50,5,22.94,109.19,Debit Card,33.0,Female,4.8
+ORD-20230714,2024-01-18,United Kingdom,London,Home,Coffee Maker,1,48.31,45.51,Debit Card,28.0,Prefer not to say,5.8
+ORD-20230715,2023-05-24,France,Paris,Electronics,Wireless Earbuds,4,16.56,59.09,Debit Card,45.0,Male,10.8
+ORD-20230716,2024-05-28,France,Lyon,Electronics,4K Monitor,3,56.9,157.56,Debit Card,62.0,Male,7.7
+ORD-20230717,2024-09-14,Canada,Vancouver,Home,Air Purifier,2,12.77,23.55,Debit Card,58.0,Female,7.8
+ORD-20230718,2024-02-04,Australia,Brisbane,Home,Storage Bins,5,42.6,208.53,PayPal,,Female,2.1
+ORD-20230719,2023-01-16,United Kingdom,Birmingham,Home,Storage Bins,2,88.4,174.15,Apple Pay,52.0,Male,1.5
+ORD-20230720,2023-04-26,United States,Houston,Electronics,Wireless Earbuds,4,41.45,157.68,PayPal,50.0,Female,4.9
+ORD-20230721,2024-08-28,United Kingdom,Manchester,Apparel,Winter Jacket,1,41.97,39.7,Google Pay,69.0,Male,5.4
+ORD-20230722,2024-10-03,United Kingdom,Manchester,Sports,Tennis Racket,1,59.38,56.95,Google Pay,25.0,Female,4.1
+ORD-20230723,2023-10-21,United Kingdom,Manchester,Home,Desk Lamp,1,177.55,171.16,PayPal,20.0,Female,3.6
+ORD-20230724,2024-06-17,Germany,Munich,Beauty,Sunscreen SPF50,5,61.04,279.26,Apple Pay,30.0,Male,8.5
+ORD-20230725,2023-10-12,Germany,Munich,Apparel,Denim Jeans,3,51.33,146.44,Credit Card,49.0,Female,4.9
+ORD-20230726,2023-08-18,Canada,Montreal,Apparel,Running Shoes,2,49.01,96.65,Credit Card,20.0,Female,1.4
+ORD-20230727,2023-12-23,Canada,Montreal,Sports,Tennis Racket,1,42.13,39.31,Apple Pay,45.0,Male,6.7
+ORD-20230728,2023-05-15,Australia,Brisbane,Apparel,Cotton T-Shirt,3,66.06,193.23,Apple Pay,34.0,Male,2.5
+ORD-20230729,2024-02-05,France,Lyon,Electronics,USB-C Hub,2,40.31,79.41,Apple Pay,38.0,Female,1.5
+ORD-20230730,2023-03-28,Canada,Montreal,Apparel,Running Shoes,3,68.08,198.52,Debit Card,32.0,Female,2.8
+ORD-20230731,2024-09-16,United States,Los Angeles,Apparel,Denim Jeans,5,36.44,175.82,Credit Card,36.0,Male,3.5
+ORD-20230732,2024-12-01,United Kingdom,Manchester,Beauty,Face Serum,1,60.14,58.76,Google Pay,23.0,,2.3
+ORD-20230733,2023-05-31,Canada,Vancouver,Apparel,Cotton T-Shirt,3,45.73,125.12,Credit Card,34.0,Male,8.8
+ORD-20230734,2024-12-25,United States,Houston,Home,Coffee Maker,4,56.53,205.09,Google Pay,58.0,Female,9.3
+ORD-20230735,2023-03-07,France,Paris,Home,Desk Lamp,5,30.09,136.76,Debit Card,58.0,Female,9.1
+ORD-20230736,2024-04-13,Australia,Sydney,Sports,Tennis Racket,4,62.73,226.08,,72.0,Male,9.9
+ORD-20230737,2023-03-24,Canada,Montreal,Sports,Hydration Pack,5,38.89,188.23,Apple Pay,72.0,Female,3.2
+ORD-20230738,2024-07-24,Australia,Sydney,Electronics,Wireless Earbuds,5,104.26,511.92,PayPal,40.0,Male,1.8
+ORD-20230739,2023-11-06,United States,Chicago,Home,Desk Lamp,2,39.06,73.98,PayPal,34.0,Male,5.3
+ORD-20230740,2023-04-28,Germany,Berlin,Beauty,Face Serum,3,53.42,151.93,Debit Card,36.0,Male,5.2
+ORD-20230741,2024-01-02,Canada,Vancouver,Home,Coffee Maker,1,22.91,21.95,PayPal,72.0,Male,4.2
+ORD-20230742,2024-03-16,Australia,Melbourne,Electronics,Mechanical Keyboard,1,64.72,63.23,Credit Card,67.0,Male,2.3
+ORD-20230743,2023-02-13,France,Lyon,Sports,Yoga Mat,5,113.66,554.09,Apple Pay,62.0,Male,2.5
+ORD-20230744,2023-03-22,Australia,Melbourne,Beauty,Face Serum,4,90.71,352.32,Google Pay,46.0,Male,2.9
+ORD-20230745,2024-11-21,United States,New York,Apparel,Winter Jacket,3,48.48,141.37,Apple Pay,48.0,Female,2.8
+ORD-20230746,2024-10-07,United Kingdom,London,Sports,Yoga Mat,2,35.08,66.65,Credit Card,35.0,Female,5.0
+ORD-20230747,2024-10-29,Canada,Montreal,Apparel,Cotton T-Shirt,5,24.89,123.58,Debit Card,20.0,Male,0.7
+ORD-20230748,2024-04-19,United States,Seattle,Home,Storage Bins,1,65.56,62.22,Apple Pay,69.0,Female,5.1
+ORD-20230749,2023-07-08,Australia,Sydney,Beauty,Shampoo Set,1,11.67,10.79,Credit Card,26.0,Prefer not to say,7.5
+ORD-20230750,2023-09-28,Australia,Melbourne,Apparel,Winter Jacket,1,38.47,37.85,Google Pay,35.0,Male,1.6
+ORD-20230751,2024-12-29,Canada,Vancouver,Home,Air Purifier,1,21.61,20.75,Google Pay,62.0,Female,4.0
+ORD-20230752,2024-07-14,Germany,Berlin,Sports,Hydration Pack,3,20.18,56.79,PayPal,34.0,Male,6.2
+ORD-20230753,2023-08-22,United Kingdom,Birmingham,Beauty,Sunscreen SPF50,3,13.43,36.46,Credit Card,72.0,Male,9.5
+ORD-20230754,2024-01-07,France,Paris,Apparel,Cotton T-Shirt,3,81.37,234.83,Google Pay,46.0,Male,3.8
+ORD-20230755,2023-01-23,Canada,Vancouver,Home,Desk Lamp,1,53.85,47.93,Apple Pay,,Female,11.0
+ORD-20230756,2024-08-21,France,Paris,Beauty,Electric Toothbrush,4,18.6,70.9,PayPal,63.0,Male,4.7
+ORD-20230757,2023-11-05,United Kingdom,London,Home,Air Purifier,4,87.66,328.9,Google Pay,61.0,Female,6.2
+ORD-20230758,2024-12-25,Germany,Munich,Sports,Tennis Racket,3,36.03,103.44,PayPal,33.0,Non-binary,4.3
+ORD-20230759,2024-12-28,United Kingdom,Birmingham,Home,Storage Bins,2,24.61,44.64,Google Pay,46.0,Male,9.3
+ORD-20230760,2023-01-24,Canada,Vancouver,Home,Desk Lamp,1,31.96,29.34,PayPal,36.0,Male,8.2
+ORD-20230761,2023-04-27,United Kingdom,London,Apparel,Denim Jeans,5,48.77,228.24,Credit Card,28.0,Female,6.4
+ORD-20230762,2023-11-14,Canada,Vancouver,Apparel,Denim Jeans,1,58.06,56.09,Credit Card,48.0,Male,3.4
+ORD-20230763,2023-05-24,Australia,Brisbane,Home,Desk Lamp,3,104.98,306.12,Debit Card,24.0,Female,2.8
+ORD-20230764,2024-04-23,France,Lyon,Apparel,Running Shoes,4,32.37,127.93,Apple Pay,60.0,Female,1.2
+ORD-20230765,2024-01-06,United Kingdom,London,Electronics,4K Monitor,3,64.63,179.93,Credit Card,48.0,Male,7.2
+ORD-20230766,2024-09-17,United States,Los Angeles,Home,Storage Bins,3,36.8,106.43,Apple Pay,24.0,Female,3.6
+ORD-20230767,2023-09-14,United Kingdom,Manchester,Home,Air Purifier,5,57.35,274.13,Debit Card,59.0,Female,4.4
+ORD-20230768,2023-02-08,United Kingdom,Birmingham,Beauty,Electric Toothbrush,3,16.73,46.68,Apple Pay,29.0,Male,7.0
+ORD-20230769,2024-07-11,Canada,Toronto,Home,Air Purifier,1,35.48,33.95,Apple Pay,57.0,Male,4.3
+ORD-20230770,2024-06-04,Australia,Melbourne,Beauty,Face Serum,2,44.53,86.3,Credit Card,31.0,Male,3.1
+ORD-20230771,2023-05-23,United States,Los Angeles,Electronics,4K Monitor,5,33.49,166.28,Apple Pay,62.0,Female,0.7
+ORD-20230772,2023-04-08,United Kingdom,Birmingham,Beauty,Face Serum,4,53.58,209.82,Credit Card,49.0,Male,2.1
+ORD-20230773,2024-04-18,Germany,Hamburg,Sports,Dumbbell Set,4,34.3,130.2,Debit Card,63.0,Female,5.1
+ORD-20230774,2024-12-07,Germany,Hamburg,Home,Coffee Maker,1,28.42,25.52,PayPal,32.0,Male,10.2
+ORD-20230775,2024-10-01,Germany,Hamburg,Apparel,Winter Jacket,5,43.11,197.44,Credit Card,46.0,Female,8.4
+ORD-20230776,2024-02-04,Germany,Berlin,Electronics,Mechanical Keyboard,2,27.71,53.76,PayPal,29.0,Female,3.0
+ORD-20230777,2024-03-23,Australia,Brisbane,Electronics,Mechanical Keyboard,4,32.04,125.47,PayPal,18.0,Female,2.1
+ORD-20230778,2023-01-25,France,,Sports,Tennis Racket,5,59.9,284.82,Credit Card,54.0,Male,4.9
+ORD-20230779,2023-07-19,United States,Seattle,Home,Storage Bins,1,34.52,34.07,Google Pay,34.0,Female,1.3
+ORD-20230780,2024-01-26,United Kingdom,Birmingham,Home,Air Purifier,1,39.52,39.4,Apple Pay,51.0,Female,0.3
+ORD-20230781,2023-09-20,Australia,Brisbane,Beauty,Shampoo Set,2,78.83,140.0,PayPal,53.0,Male,11.2
+ORD-20230782,2024-12-19,United States,Chicago,Electronics,4K Monitor,5,49.1,229.3,Google Pay,68.0,Female,6.6
+ORD-20230783,2024-04-20,Australia,Brisbane,Apparel,Winter Jacket,3,41.65,123.2,PayPal,28.0,Female,1.4
+ORD-20230784,2023-08-05,United Kingdom,London,Apparel,Denim Jeans,4,61.09,241.43,Credit Card,30.0,Female,1.2
+ORD-20230785,2023-05-03,United States,Los Angeles,Electronics,Mechanical Keyboard,5,49.52,246.36,Debit Card,34.0,Male,0.5
+ORD-20230786,2024-10-09,France,Lyon,Sports,Tennis Racket,2,26.46,51.86,Apple Pay,23.0,Male,2.0
+ORD-20230787,2024-05-19,Australia,Sydney,Apparel,Winter Jacket,2,33.21,63.9,Debit Card,22.0,Female,3.8
+ORD-20230788,2024-01-19,Germany,Munich,Apparel,Running Shoes,3,40.27,114.53,Apple Pay,69.0,Female,5.2
+ORD-20230789,2024-11-07,Australia,Melbourne,Electronics,USB-C Hub,3,19.06,55.52,Debit Card,55.0,Male,2.9
+ORD-20230790,2023-03-10,United Kingdom,Manchester,Beauty,Sunscreen SPF50,2,27.71,51.87,Credit Card,31.0,Male,6.4
+ORD-20230791,2023-07-22,France,Lyon,Electronics,USB-C Hub,5,55.0,254.38,Apple Pay,65.0,Male,7.5
+ORD-20230792,2024-05-09,United Kingdom,Birmingham,Home,Air Purifier,1,96.16,92.03,PayPal,36.0,Male,4.3
+ORD-20230793,2024-11-22,Canada,Toronto,Home,Desk Lamp,2,35.25,62.53,PayPal,72.0,Male,11.3
+ORD-20230794,2024-02-17,United States,Chicago,Sports,Dumbbell Set,1,39.47,37.65,Debit Card,22.0,Male,4.6
+ORD-20230795,2024-09-05,Canada,Toronto,Electronics,4K Monitor,3,61.86,178.16,PayPal,49.0,Male,4.0
+ORD-20230796,2024-10-25,France,Lyon,Apparel,Cotton T-Shirt,5,78.66,384.25,Debit Card,58.0,Male,2.3
+ORD-20230797,2024-02-02,United States,Houston,Electronics,Wireless Earbuds,1,43.26,39.8,Debit Card,25.0,Prefer not to say,8.0
+ORD-20230798,2023-06-15,United States,Chicago,Electronics,Mechanical Keyboard,5,67.86,329.8,Apple Pay,73.0,Prefer not to say,2.8
+ORD-20230799,2023-02-26,Canada,Toronto,Sports,Tennis Racket,2,62.92,119.8,Apple Pay,44.0,Female,4.8
+ORD-20230800,2023-07-13,United States,Los Angeles,Sports,Yoga Mat,1,137.18,134.16,PayPal,43.0,Male,2.2
+ORD-20230801,2024-06-30,Australia,Sydney,Sports,Yoga Mat,3,11.08,31.08,Credit Card,52.0,Male,6.5
+ORD-20230802,2024-11-21,Canada,,Sports,Dumbbell Set,5,155.76,736.74,PayPal,40.0,Male,5.4
+ORD-20230803,2024-06-02,Germany,Munich,Beauty,Electric Toothbrush,5,116.14,567.34,PayPal,52.0,Female,2.3
+ORD-20230804,2024-08-07,France,Lyon,Beauty,Sunscreen SPF50,1,68.22,65.9,Apple Pay,61.0,Female,3.4
+ORD-20230805,2023-07-26,United States,Los Angeles,Apparel,Winter Jacket,2,90.27,178.37,Credit Card,65.0,Female,1.2
+ORD-20230806,2024-02-24,Canada,Vancouver,Apparel,Denim Jeans,4,40.09,145.93,Google Pay,40.0,Male,9.0
+ORD-20230807,2023-10-06,United Kingdom,London,Apparel,Running Shoes,5,57.6,281.09,Debit Card,72.0,Male,2.4
+ORD-20230808,2023-02-25,United Kingdom,Manchester,Electronics,Mechanical Keyboard,1,50.28,48.27,Debit Card,32.0,Male,4.0
+ORD-20230809,2023-10-19,France,Lyon,Apparel,Running Shoes,3,31.37,79.33,Debit Card,66.0,Female,15.7
+ORD-20230810,2024-01-14,Canada,Montreal,Beauty,Sunscreen SPF50,1,88.23,81.0,Debit Card,32.0,Male,8.2
+ORD-20230811,2023-10-18,France,Paris,Beauty,Shampoo Set,4,17.58,66.1,Google Pay,56.0,Male,6.0
+ORD-20230812,2024-09-13,United Kingdom,London,Electronics,Wireless Earbuds,4,19.96,73.05,PayPal,36.0,Male,8.5
+ORD-20230813,2024-05-24,United Kingdom,London,Home,Coffee Maker,5,52.83,250.94,Google Pay,70.0,Male,5.0
+ORD-20230814,2024-11-06,France,Marseille,Electronics,Wireless Earbuds,5,47.94,221.0,Credit Card,74.0,Female,7.8
+ORD-20230815,2023-04-23,United States,Seattle,Apparel,Running Shoes,3,72.62,205.88,Debit Card,59.0,Male,5.5
+ORD-20230816,2024-07-13,United States,Houston,Sports,Yoga Mat,3,26.45,72.84,Debit Card,55.0,Non-binary,8.2
+ORD-20230817,2024-06-17,Canada,Montreal,Beauty,Face Serum,4,66.0,262.15,Debit Card,33.0,Female,0.7
+ORD-20230818,2024-11-06,France,Lyon,Beauty,Electric Toothbrush,4,25.94,94.42,Apple Pay,24.0,Female,9.0
+ORD-20230819,2023-09-13,United States,Chicago,Apparel,Cotton T-Shirt,1,409.2,371.96,Debit Card,56.0,Female,9.1
+ORD-20230820,2024-05-29,France,Paris,Electronics,4K Monitor,5,40.96,201.52,Apple Pay,,Male,1.6
+ORD-20230821,2024-10-15,Canada,Vancouver,Electronics,USB-C Hub,5,66.95,326.38,PayPal,70.0,Male,2.5
+ORD-20230822,2023-01-27,Australia,Sydney,Sports,Dumbbell Set,5,74.24,363.4,Debit Card,57.0,Male,2.1
+ORD-20230823,2023-05-20,Canada,Montreal,Sports,Dumbbell Set,2,39.82,78.68,PayPal,65.0,Female,1.2
+ORD-20230824,2023-04-30,United States,Chicago,Home,Air Purifier,3,80.02,220.62,PayPal,53.0,Female,8.1
+ORD-20230825,2024-10-21,United Kingdom,London,Electronics,Wireless Earbuds,4,40.56,158.67,Credit Card,56.0,Female,2.2
+ORD-20230826,2023-05-06,Germany,Hamburg,Electronics,Wireless Earbuds,5,32.59,148.94,Debit Card,24.0,Male,8.6
+ORD-20230827,2023-11-05,Canada,Vancouver,Apparel,Running Shoes,2,30.64,59.69,PayPal,59.0,Male,2.6
+ORD-20230828,2023-12-29,Germany,Munich,Apparel,Winter Jacket,4,50.79,201.53,Credit Card,73.0,Male,0.8
+ORD-20230829,2024-05-03,Canada,Vancouver,Home,Air Purifier,1,62.21,54.87,Google Pay,49.0,Male,11.8
+ORD-20230830,2024-01-03,France,Marseille,Beauty,Sunscreen SPF50,3,54.73,162.38,PayPal,28.0,Male,1.1
+ORD-20230831,2024-05-15,France,Marseille,Sports,Tennis Racket,5,44.71,211.93,Google Pay,71.0,Male,5.2
+ORD-20230832,2023-07-24,United Kingdom,Manchester,Electronics,Wireless Earbuds,2,22.43,44.1,Apple Pay,63.0,Female,1.7
+ORD-20230833,2023-01-06,Canada,Montreal,Home,Air Purifier,1,57.32,55.03,PayPal,,Male,4.0
+ORD-20230834,2024-07-11,Germany,Hamburg,Electronics,Wireless Earbuds,4,23.38,92.3,Credit Card,42.0,Male,1.3
+ORD-20230835,2024-11-18,United Kingdom,London,Apparel,Cotton T-Shirt,5,91.83,435.27,PayPal,72.0,Male,5.2
+ORD-20230836,2024-11-02,Canada,Vancouver,Sports,Tennis Racket,1,49.73,47.29,Credit Card,40.0,Male,4.9
+ORD-20230837,2023-11-24,Australia,Melbourne,Sports,Dumbbell Set,2,37.03,69.69,Apple Pay,63.0,Female,5.9
+ORD-20230838,2023-01-15,United States,Los Angeles,Beauty,Sunscreen SPF50,1,66.13,62.16,Apple Pay,71.0,Female,6.0
+ORD-20230839,2023-06-01,United Kingdom,Birmingham,Electronics,Mechanical Keyboard,2,31.25,59.94,Credit Card,27.0,Male,4.1
+ORD-20230840,2023-01-14,United States,Chicago,Apparel,Running Shoes,5,33.7,162.27,PayPal,50.0,Female,3.7
+ORD-20230841,2023-07-30,United Kingdom,Birmingham,Home,Storage Bins,2,33.82,64.73,Google Pay,70.0,Female,4.3
+ORD-20230842,2024-03-26,France,Lyon,Electronics,Wireless Earbuds,3,135.43,380.69,Credit Card,64.0,Male,6.3
+ORD-20230843,2024-04-13,France,Marseille,Sports,Dumbbell Set,3,50.95,147.81,Debit Card,24.0,Male,3.3
+ORD-20230844,2023-05-14,Australia,Sydney,Electronics,4K Monitor,1,42.4,37.78,Debit Card,60.0,Male,10.9
+ORD-20230845,2024-08-06,Germany,Munich,Apparel,Denim Jeans,2,20.4,39.09,Apple Pay,35.0,Male,4.2
+ORD-20230846,2024-09-24,France,Paris,Home,Coffee Maker,5,140.61,667.9,Debit Card,57.0,Male,5.0
+ORD-20230847,2024-08-08,Germany,Munich,Sports,Hydration Pack,5,52.53,256.61,PayPal,53.0,Female,2.3
+ORD-20230848,2024-01-26,Germany,Munich,Electronics,4K Monitor,2,45.39,80.25,Apple Pay,45.0,Male,11.6
+ORD-20230849,2024-09-28,United States,Chicago,Home,Coffee Maker,2,57.21,102.29,Google Pay,42.0,Female,10.6
+ORD-20230850,2023-08-07,France,Lyon,Sports,Yoga Mat,2,23.83,45.13,Google Pay,32.0,Female,5.3
+ORD-20230851,2024-04-14,United Kingdom,London,Electronics,Mechanical Keyboard,4,17.91,66.98,Debit Card,28.0,Male,6.5
+ORD-20230852,2023-05-24,United States,Seattle,Electronics,Mechanical Keyboard,1,40.53,37.57,PayPal,41.0,Male,7.3
+ORD-20230853,2023-01-04,United Kingdom,Manchester,Apparel,Denim Jeans,2,47.87,85.78,Credit Card,48.0,Female,10.4
+ORD-20230854,2023-02-11,United States,Los Angeles,Home,Storage Bins,2,24.29,43.92,Apple Pay,44.0,Male,9.6
+ORD-20230855,2024-12-16,United Kingdom,London,Sports,Hydration Pack,5,66.72,330.26,Credit Card,50.0,Female,1.0
+ORD-20230856,2024-12-25,United Kingdom,London,Apparel,Winter Jacket,5,32.74,160.43,PayPal,52.0,Male,2.0
+ORD-20230857,2024-12-20,United States,New York,Electronics,4K Monitor,4,23.51,90.28,Debit Card,62.0,Male,4.0
+ORD-20230858,2024-07-21,United Kingdom,London,Apparel,Denim Jeans,4,137.58,542.07,Credit Card,19.0,Male,1.5
+ORD-20230859,2023-01-09,Australia,Melbourne,Home,Desk Lamp,1,36.87,35.99,Apple Pay,27.0,Female,2.4
+ORD-20230860,2023-06-03,Germany,Berlin,Apparel,Denim Jeans,3,134.93,366.33,Google Pay,20.0,Female,9.5
+ORD-20230861,2024-07-28,Canada,Montreal,Home,Coffee Maker,2,19.92,37.53,Credit Card,48.0,Female,5.8
+ORD-20230862,2024-06-15,Germany,Hamburg,Apparel,Winter Jacket,5,44.78,211.81,Credit Card,25.0,Female,5.4
+ORD-20230863,2023-10-04,United States,Los Angeles,Electronics,Mechanical Keyboard,3,174.42,506.52,Credit Card,62.0,Male,3.2
+ORD-20230864,2023-05-05,Germany,Berlin,Sports,Tennis Racket,4,136.42,506.94,Credit Card,62.0,Male,7.1
+ORD-20230865,2024-07-29,Canada,,Home,Desk Lamp,5,148.38,709.26,Credit Card,40.0,,4.4
+ORD-20230866,2023-07-17,France,Lyon,Electronics,Wireless Earbuds,5,73.94,358.24,Credit Card,50.0,Female,3.1
+ORD-20230867,2024-05-10,France,Paris,Apparel,Cotton T-Shirt,3,45.48,132.76,PayPal,67.0,Female,2.7
+ORD-20230868,2024-11-30,United Kingdom,Manchester,Home,Coffee Maker,3,45.49,116.27,Apple Pay,36.0,Male,14.8
+ORD-20230869,2023-08-30,Australia,,Apparel,Cotton T-Shirt,1,30.16,27.75,PayPal,25.0,Female,8.0
+ORD-20230870,2023-04-04,United States,New York,Beauty,Shampoo Set,4,60.16,230.05,PayPal,69.0,Male,
+ORD-20230871,2024-03-04,France,Marseille,Apparel,Cotton T-Shirt,2,21.4,41.94,PayPal,62.0,Male,2.0
+ORD-20230872,2024-04-12,United States,Los Angeles,Electronics,4K Monitor,4,6.42,24.78,Apple Pay,28.0,,3.5
+ORD-20230873,2023-03-07,United States,New York,Sports,Tennis Racket,3,23.3,67.31,Debit Card,27.0,Male,3.7
+ORD-20230874,2023-04-18,United States,New York,Apparel,Running Shoes,2,64.32,123.24,Google Pay,63.0,Non-binary,4.2
+ORD-20230875,2023-04-09,United Kingdom,Manchester,Electronics,Wireless Earbuds,2,60.7,117.52,Debit Card,32.0,Female,3.2
+ORD-20230876,2024-09-14,Canada,Toronto,Sports,Dumbbell Set,5,18.93,88.02,Apple Pay,,Male,7.0
+ORD-20230877,2023-01-12,Australia,Melbourne,Electronics,USB-C Hub,2,39.16,73.62,Google Pay,27.0,Male,6.0
+ORD-20230878,2024-04-08,United States,Houston,Apparel,Cotton T-Shirt,5,40.09,200.25,Apple Pay,20.0,Male,0.1
+ORD-20230879,2023-06-28,United States,Houston,Sports,Hydration Pack,2,50.8,100.08,Debit Card,27.0,Female,1.5
+ORD-20230880,2023-09-09,Germany,Hamburg,Electronics,USB-C Hub,4,63.61,238.16,Google Pay,,Female,6.4
+ORD-20230881,2023-10-24,United Kingdom,Manchester,Apparel,Denim Jeans,4,34.39,131.64,Debit Card,60.0,Female,4.3
+ORD-20230882,2023-09-09,Canada,Montreal,Apparel,Running Shoes,1,88.22,86.46,Google Pay,37.0,Male,2.0
+ORD-20230883,2024-12-02,France,Paris,Electronics,Wireless Earbuds,3,65.78,180.96,PayPal,71.0,Female,8.3
+ORD-20230884,2024-07-12,United States,New York,Apparel,Running Shoes,2,38.94,76.71,Apple Pay,26.0,Female,1.5
+ORD-20230885,2024-12-08,United States,Chicago,Home,Desk Lamp,1,29.09,28.97,Google Pay,53.0,,0.4
+ORD-20230886,2024-02-11,France,Lyon,Apparel,Denim Jeans,3,71.89,210.93,Google Pay,48.0,Male,2.2
+ORD-20230887,2023-02-11,France,Lyon,Beauty,Sunscreen SPF50,5,96.9,459.79,PayPal,53.0,Male,5.1
+ORD-20230888,2024-08-26,France,Lyon,Apparel,Denim Jeans,5,17.75,87.69,Credit Card,40.0,Male,1.2
+ORD-20230889,2023-09-24,France,Paris,Beauty,Face Serum,4,37.41,143.8,Google Pay,54.0,Male,3.9
+ORD-20230890,2023-01-22,United States,Los Angeles,Electronics,4K Monitor,3,48.98,136.36,Google Pay,19.0,Female,7.2
+ORD-20230891,2023-08-07,France,Marseille,Electronics,USB-C Hub,1,83.37,74.28,Debit Card,64.0,Female,10.9
+ORD-20230892,2023-12-21,United Kingdom,Birmingham,Sports,Hydration Pack,3,117.61,336.95,Google Pay,22.0,Female,4.5
+ORD-20230893,2024-10-09,Canada,Montreal,Home,Desk Lamp,1,67.95,67.0,PayPal,20.0,Female,1.4
+ORD-20230894,2024-03-19,United Kingdom,London,Sports,Dumbbell Set,4,23.66,93.69,Google Pay,40.0,,1.0
+ORD-20230895,2024-07-28,Germany,Munich,Electronics,USB-C Hub,3,91.15,234.62,Apple Pay,65.0,Male,14.2
+ORD-20230896,2024-07-29,Canada,Montreal,Home,Desk Lamp,1,129.49,128.2,Credit Card,37.0,Female,1.0
+ORD-20230897,2024-05-09,United States,Los Angeles,Sports,Tennis Racket,1,137.84,133.15,Debit Card,37.0,Female,3.4
+ORD-20230898,2023-06-01,Canada,Vancouver,Beauty,Face Serum,5,41.82,203.25,Google Pay,42.0,Male,2.8
+ORD-20230899,2023-06-12,United States,Chicago,Apparel,Running Shoes,5,106.19,498.03,PayPal,73.0,,6.2
+ORD-20230900,2024-06-07,France,Lyon,Electronics,4K Monitor,2,66.1,125.46,Debit Card,39.0,Prefer not to say,5.1
+ORD-20230901,2023-12-13,United States,Los Angeles,Sports,Dumbbell Set,4,61.0,223.75,Debit Card,66.0,Male,8.3
+ORD-20230902,2023-09-12,United Kingdom,Birmingham,Sports,Hydration Pack,5,59.31,275.79,PayPal,,,7.0
+ORD-20230903,2024-03-04,United States,Houston,Electronics,4K Monitor,1,53.07,52.22,Debit Card,26.0,Female,1.6
+ORD-20230904,2024-05-08,United States,Seattle,Sports,Yoga Mat,1,37.31,32.01,PayPal,24.0,Female,14.2
+ORD-20230905,2024-12-10,Germany,Munich,Sports,Tennis Racket,1,107.25,102.64,PayPal,41.0,Female,4.3
+ORD-20230906,2024-02-27,France,Marseille,Electronics,Mechanical Keyboard,5,71.84,322.92,PayPal,27.0,Male,10.1
+ORD-20230907,2024-10-20,Germany,Berlin,Apparel,Running Shoes,3,19.04,50.27,Apple Pay,42.0,Female,12.0
+ORD-20230908,2024-07-04,Canada,Vancouver,Sports,Hydration Pack,2,23.51,46.22,Google Pay,44.0,Female,1.7
+ORD-20230909,2023-12-22,France,Lyon,Sports,Dumbbell Set,4,50.1,187.37,Apple Pay,27.0,Non-binary,6.5
+ORD-20230910,2023-01-22,Australia,Melbourne,Apparel,Winter Jacket,1,97.92,91.26,Credit Card,71.0,Female,6.8
+ORD-20230911,2023-01-05,Australia,Sydney,Home,Coffee Maker,1,23.8,21.11,Credit Card,,Male,11.3
+ORD-20230912,2024-12-29,Germany,Berlin,Beauty,Sunscreen SPF50,5,40.05,192.44,Google Pay,52.0,Male,3.9
+ORD-20230913,2023-09-21,Australia,Sydney,Apparel,Winter Jacket,2,-1.5,46.87,Apple Pay,19.0,Female,5.5
+ORD-20230914,2023-12-10,France,Lyon,Electronics,Mechanical Keyboard,3,68.06,187.64,Apple Pay,58.0,Male,8.1
+ORD-20230915,2024-01-29,United Kingdom,Birmingham,Electronics,Wireless Earbuds,2,47.16,92.72,Google Pay,58.0,Male,1.7
+ORD-20230916,2023-12-09,Germany,Berlin,Electronics,Mechanical Keyboard,2,57.32,110.28,Debit Card,70.0,Male,3.8
+ORD-20230917,2024-09-16,Australia,Melbourne,Electronics,Wireless Earbuds,4,31.01,117.47,Apple Pay,45.0,Female,5.3
+ORD-20230918,2024-09-28,United Kingdom,Manchester,Electronics,Wireless Earbuds,4,32.56,125.42,Debit Card,58.0,Female,3.7
+ORD-20230919,2023-03-16,United Kingdom,London,Home,Desk Lamp,4,35.99,134.89,Credit Card,31.0,Male,6.3
+ORD-20230920,2024-09-07,Germany,Berlin,Sports,Dumbbell Set,3,33.05,98.16,Credit Card,,Male,1.0
+ORD-20230921,2024-10-09,Australia,Sydney,Apparel,Cotton T-Shirt,3,28.36,78.19,Apple Pay,25.0,Male,8.1
+ORD-20230922,2024-01-15,France,Lyon,Sports,Tennis Racket,3,74.69,210.85,Credit Card,52.0,Male,5.9
+ORD-20230923,2024-02-05,United States,Seattle,Home,Desk Lamp,5,25.37,119.62,PayPal,29.0,Male,5.7
+ORD-20230924,2024-08-31,United States,Chicago,Electronics,4K Monitor,2,25.49,48.94,Google Pay,59.0,Male,4.0
+ORD-20230925,2024-04-18,United Kingdom,London,Sports,Hydration Pack,1,81.11,74.7,Apple Pay,47.0,Male,7.9
+ORD-20230926,2024-08-19,United States,Los Angeles,Apparel,Denim Jeans,3,57.91,168.0,Credit Card,73.0,Male,3.3
+ORD-20230927,2023-05-08,France,Paris,Home,Storage Bins,1,111.44,104.31,Apple Pay,70.0,Female,6.4
+ORD-20230928,2024-08-19,Australia,Melbourne,Beauty,Sunscreen SPF50,2,163.5,314.57,Credit Card,30.0,Male,3.8
+ORD-20230929,2024-09-22,United Kingdom,Birmingham,Apparel,Denim Jeans,5,29.22,142.3,,44.0,Male,2.6
+ORD-20230930,2023-04-03,United Kingdom,Manchester,Sports,Dumbbell Set,4,16.04,62.62,Google Pay,72.0,Male,2.4
+ORD-20230931,2024-06-21,Australia,Melbourne,Beauty,Shampoo Set,3,37.71,100.12,Apple Pay,29.0,Male,11.5
+ORD-20230932,2023-11-18,France,Marseille,Home,Coffee Maker,2,71.88,136.0,Google Pay,43.0,Male,5.4
+ORD-20230933,2024-07-04,United Kingdom,Manchester,Beauty,Shampoo Set,3,50.13,146.48,PayPal,35.0,Male,2.6
+ORD-20230934,2024-01-20,Germany,Berlin,Electronics,Mechanical Keyboard,4,132.41,510.04,Credit Card,25.0,Female,3.7
+ORD-20230935,2024-12-11,United States,New York,Sports,Tennis Racket,2,44.14,85.46,PayPal,31.0,Female,3.2
+ORD-20230936,2023-06-14,Australia,Melbourne,Beauty,Electric Toothbrush,3,26.87,79.64,PayPal,73.0,Male,1.2
+ORD-20230937,2024-06-09,France,Marseille,Sports,Dumbbell Set,5,162.99,780.72,Credit Card,47.0,Male,4.2
+ORD-20230938,2024-11-22,Australia,Brisbane,Sports,Dumbbell Set,3,40.48,118.89,Google Pay,24.0,Non-binary,2.1
+ORD-20230939,2024-04-09,Germany,Berlin,Home,Air Purifier,4,43.64,171.24,Google Pay,28.0,Male,1.9
+ORD-20230940,2023-11-15,United States,New York,Electronics,Mechanical Keyboard,2,44.62,82.99,Apple Pay,38.0,Female,7.0
+ORD-20230941,2024-04-03,France,Paris,Beauty,Sunscreen SPF50,5,41.63,196.49,Credit Card,22.0,Male,5.6
+ORD-20230942,2024-04-11,United States,Los Angeles,Apparel,Denim Jeans,1,33.38,31.44,PayPal,31.0,Male,5.8
+ORD-20230943,2024-11-27,United Kingdom,London,Electronics,USB-C Hub,5,65.93,312.18,Debit Card,57.0,Male,5.3
+ORD-20230944,2023-03-25,Canada,Toronto,Beauty,Sunscreen SPF50,2,46.58,91.3,PayPal,54.0,Male,2.0
+ORD-20230945,2023-04-13,Germany,Hamburg,Sports,Tennis Racket,2,29.3,55.55,Google Pay,64.0,Female,5.2
+ORD-20230946,2024-04-22,United States,Houston,Sports,Yoga Mat,1,37.49,36.85,Credit Card,,Female,1.7
+ORD-20230947,2023-02-16,Canada,Toronto,Apparel,Denim Jeans,2,67.87,126.37,Credit Card,48.0,Male,6.9
+ORD-20230948,2023-03-13,France,Paris,Sports,Tennis Racket,3,30.81,89.1,Google Pay,59.0,Male,3.6
+ORD-20230949,2024-05-18,United Kingdom,Manchester,Sports,Yoga Mat,2,51.68,100.67,Apple Pay,73.0,Female,2.6
+ORD-20230950,2024-04-07,Canada,Montreal,Apparel,Denim Jeans,5,183.59,899.59,Debit Card,59.0,Female,2.0
+ORD-20230951,2024-06-26,Australia,Brisbane,Apparel,Cotton T-Shirt,5,39.41,193.9,,55.0,Male,1.6
+ORD-20230952,2023-08-23,Australia,Brisbane,Sports,Yoga Mat,4,40.13,155.86,Google Pay,34.0,Male,2.9
+ORD-20230953,2023-03-15,United Kingdom,London,Beauty,Sunscreen SPF50,5,23.51,103.8,Credit Card,44.0,Male,11.7
+ORD-20230954,2024-05-06,France,Marseille,Apparel,Running Shoes,3,23.35,68.3,Apple Pay,40.0,Female,2.5
+ORD-20230955,2024-09-01,Germany,Hamburg,Home,Desk Lamp,3,23.84,70.66,Apple Pay,33.0,Non-binary,1.2
+ORD-20230956,2023-10-21,Canada,Montreal,Home,Air Purifier,1,140.42,129.89,Apple Pay,50.0,Female,7.5
+ORD-20230957,2023-04-13,France,Marseille,Beauty,Shampoo Set,4,47.94,177.76,Credit Card,43.0,Female,7.3
+ORD-20230958,2024-02-06,Germany,Hamburg,Sports,Yoga Mat,5,49.05,223.67,PayPal,21.0,Female,8.8
+ORD-20230959,2023-08-13,United Kingdom,Birmingham,Electronics,4K Monitor,3,43.67,125.51,Apple Pay,64.0,Female,4.2
+ORD-20230960,2023-01-02,United States,Seattle,Home,Storage Bins,4,16.36,62.82,Credit Card,59.0,Prefer not to say,4.0
+ORD-20230961,2024-03-18,United States,Chicago,Electronics,4K Monitor,2,22.84,41.52,Google Pay,35.0,Female,9.1
+ORD-20230962,2023-02-26,Australia,Brisbane,Apparel,Running Shoes,1,109.11,100.38,PayPal,47.0,Female,8.0
+ORD-20230963,2024-08-09,United States,Chicago,Beauty,Electric Toothbrush,4,57.67,218.68,PayPal,72.0,Male,5.2
+ORD-20230964,2024-03-16,Germany,Berlin,Beauty,Face Serum,5,25.4,126.49,Apple Pay,20.0,Male,0.4
+ORD-20230965,2024-01-23,France,Paris,Beauty,Shampoo Set,1,44.72,43.78,Apple Pay,60.0,Male,2.1
+ORD-20230966,2023-03-20,Germany,Munich,Home,Storage Bins,1,197.57,192.24,Google Pay,47.0,Male,2.7
+ORD-20230967,2024-04-11,Australia,Sydney,Electronics,Mechanical Keyboard,1,89.94,85.71,Debit Card,24.0,Female,4.7
+ORD-20230968,2024-03-19,France,Paris,Home,Coffee Maker,2,39.12,76.21,Apple Pay,52.0,Male,2.6
+ORD-20230969,2024-09-26,United States,Houston,Apparel,Running Shoes,1,67.63,66.89,Apple Pay,39.0,Male,1.1
+ORD-20230970,2023-05-08,Canada,Toronto,Apparel,Cotton T-Shirt,2,58.03,110.95,Debit Card,69.0,Male,4.4
+ORD-20230971,2023-02-03,Australia,Melbourne,Electronics,4K Monitor,3,70.8,204.12,Debit Card,58.0,Male,3.9
+ORD-20230972,2023-12-10,Germany,Berlin,Home,Coffee Maker,3,68.67,192.21,Debit Card,54.0,Female,6.7
+ORD-20230973,2023-10-12,Canada,Vancouver,Beauty,Sunscreen SPF50,3,46.06,131.69,Google Pay,27.0,Female,4.7
+ORD-20230974,2024-03-23,Canada,Toronto,Beauty,Electric Toothbrush,2,49.05,93.78,Apple Pay,70.0,Female,4.4
+ORD-20230975,2024-07-27,France,Lyon,Home,Coffee Maker,2,32.73,60.29,Credit Card,65.0,Male,7.9
+ORD-20230976,2023-06-23,Canada,Toronto,Apparel,Winter Jacket,5,67.08,295.49,Google Pay,20.0,Male,11.9
+ORD-20230977,2023-01-08,United States,Chicago,Sports,Tennis Racket,1,38.43,37.35,Apple Pay,57.0,Male,2.8
+ORD-20230978,2024-06-04,United States,Los Angeles,Apparel,Running Shoes,3,44.6,111.59,Apple Pay,36.0,Male,16.6
+ORD-20230979,2024-10-11,Germany,Berlin,Home,Air Purifier,5,45.29,198.82,PayPal,24.0,Male,12.2
+ORD-20230980,2024-03-10,Germany,Berlin,Sports,Tennis Racket,3,62.88,180.15,Google Pay,22.0,Male,4.5
+ORD-20230981,2024-10-02,Germany,Munich,Electronics,Wireless Earbuds,2,60.24,113.85,Google Pay,69.0,Female,5.5
+ORD-20230982,2023-08-14,Canada,Montreal,Apparel,Denim Jeans,3,63.84,177.54,Debit Card,18.0,Prefer not to say,7.3
+ORD-20230983,2024-05-11,Germany,Hamburg,Beauty,Shampoo Set,2,33.27,66.14,PayPal,44.0,Female,0.6
+ORD-20230984,2023-01-12,Canada,Toronto,Electronics,USB-C Hub,4,41.53,163.96,Debit Card,59.0,Female,1.3
+ORD-20230985,2024-04-13,France,Marseille,Home,Desk Lamp,4,15.88,57.87,Apple Pay,34.0,Female,8.9
+ORD-20230986,2024-03-19,Germany,Hamburg,Apparel,Denim Jeans,5,22.73,105.24,PayPal,34.0,Female,7.4
+ORD-20230987,2023-09-17,Canada,Vancouver,Home,Coffee Maker,2,74.33,143.61,Credit Card,,Male,3.4
+ORD-20230988,2023-08-10,Canada,Toronto,Home,Coffee Maker,4,39.67,151.7,Apple Pay,59.0,Male,4.4
+ORD-20230989,2024-11-13,United States,New York,Electronics,Wireless Earbuds,2,126.11,240.62,Google Pay,27.0,Female,4.6
+ORD-20230990,2023-06-06,Australia,Sydney,Electronics,USB-C Hub,3,42.87,123.72,Apple Pay,50.0,Male,3.8
+ORD-20230991,2024-12-30,France,Marseille,Beauty,Face Serum,4,73.01,274.52,Debit Card,,Male,6.0
+ORD-20230992,2023-08-31,Germany,Munich,Apparel,Denim Jeans,1,17.6,16.86,Apple Pay,18.0,,4.2
+ORD-20230993,2024-09-04,United Kingdom,Birmingham,Beauty,Shampoo Set,5,28.08,133.66,Debit Card,64.0,Female,4.8
+ORD-20230994,2023-10-17,United Kingdom,Manchester,Sports,Hydration Pack,1,35.28,34.79,Apple Pay,35.0,Male,1.4
+ORD-20230995,2024-02-11,Canada,Toronto,Sports,Tennis Racket,2,30.49,56.65,Google Pay,25.0,Male,7.1
+ORD-20230996,2024-05-23,United States,Houston,Home,Storage Bins,3,58.77,171.02,Credit Card,26.0,,3.0
+ORD-20230997,2023-01-27,United States,Seattle,Apparel,Denim Jeans,4,63.46,244.96,Apple Pay,71.0,Male,3.5
+ORD-20230998,2023-08-27,Australia,Melbourne,Electronics,4K Monitor,4,70.39,277.34,Debit Card,36.0,Male,1.5
+ORD-20230999,2024-11-19,Germany,Berlin,Electronics,4K Monitor,4,57.99,230.34,PayPal,23.0,Female,0.7
+ORD-20231000,2023-01-09,Germany,Berlin,Apparel,Winter Jacket,2,62.45,110.41,Apple Pay,45.0,Male,11.6
+ORD-20231001,2024-06-20,United Kingdom,Manchester,Apparel,Running Shoes,2,42.38,84.0,Debit Card,25.0,Male,0.9
+ORD-20231002,2023-02-10,United Kingdom,Birmingham,Sports,Yoga Mat,1,56.72,55.7,Credit Card,37.0,Female,1.8
+ORD-20231003,2024-07-31,United States,Los Angeles,Apparel,Winter Jacket,1,72.17,68.49,Apple Pay,48.0,Female,5.1
+ORD-20231004,2024-08-26,Australia,Brisbane,Beauty,Sunscreen SPF50,3,50.87,146.35,Debit Card,28.0,Female,4.1
+ORD-20231005,2024-06-18,Australia,Brisbane,Home,Coffee Maker,3,52.24,149.67,PayPal,,Female,4.5
+ORD-20231006,2023-09-12,Australia,Sydney,Sports,Tennis Racket,5,9.73,45.49,Credit Card,,Female,6.5
+ORD-20231007,2024-05-13,Germany,Hamburg,Apparel,Running Shoes,3,42.61,122.84,Apple Pay,45.0,Male,3.9
+ORD-20231008,2023-05-31,United States,Chicago,Electronics,Mechanical Keyboard,3,41.2,120.02,Credit Card,50.0,Male,2.9
+ORD-20231009,2023-01-01,United Kingdom,Manchester,Electronics,Mechanical Keyboard,3,75.56,211.04,Debit Card,58.0,Male,6.9
+ORD-20231010,2023-02-24,Germany,Hamburg,Beauty,Electric Toothbrush,4,31.66,113.98,Google Pay,33.0,Male,10.0
+ORD-20231011,2023-05-10,Australia,Sydney,Sports,Hydration Pack,1,19.89,19.19,Google Pay,37.0,Female,3.5
+ORD-20231012,2023-10-11,Canada,Montreal,Beauty,Face Serum,5,55.71,255.99,Debit Card,36.0,Male,8.1
+ORD-20231013,2023-10-27,United Kingdom,London,Electronics,USB-C Hub,2,44.49,85.95,Credit Card,31.0,Female,3.4
+ORD-20231014,2023-08-01,Australia,Melbourne,Electronics,4K Monitor,2,60.52,101.31,PayPal,38.0,Female,16.3
+ORD-20231015,2023-12-09,United Kingdom,,Electronics,Mechanical Keyboard,1,58.99,49.2,Google Pay,72.0,Female,16.6
+ORD-20231016,2024-10-12,United Kingdom,London,Apparel,Cotton T-Shirt,1,23.35,22.35,Debit Card,37.0,Female,4.3
+ORD-20231017,2023-11-06,Germany,Munich,Home,Air Purifier,5,28.78,143.04,Debit Card,49.0,Male,0.6
+ORD-20231018,2023-03-31,Germany,Munich,Electronics,Mechanical Keyboard,3,67.49,187.08,Apple Pay,74.0,Male,7.6
+ORD-20231019,2024-01-07,United States,Seattle,Apparel,Winter Jacket,1,19.04,18.35,Debit Card,51.0,Female,3.6
+ORD-20231020,2023-05-21,Canada,Toronto,Sports,Yoga Mat,2,22.14,42.24,Google Pay,18.0,Female,4.6
+ORD-20231021,2024-11-09,Canada,Montreal,Home,Air Purifier,4,27.2,105.43,Debit Card,72.0,Female,3.1
+ORD-20231022,2024-02-17,France,Marseille,Home,Air Purifier,1,158.73,155.24,Debit Card,60.0,Female,2.2
+ORD-20231023,2024-04-26,Canada,Montreal,Sports,Dumbbell Set,2,25.65,49.91,Google Pay,30.0,Male,2.7
+ORD-20231024,2024-12-21,Germany,Munich,Electronics,4K Monitor,1,59.82,56.47,Debit Card,62.0,Male,5.6
+ORD-20231025,2023-01-11,Germany,Berlin,Beauty,Electric Toothbrush,3,74.87,206.87,Credit Card,35.0,Male,7.9
+ORD-20231026,2023-05-22,France,Lyon,Sports,Yoga Mat,5,30.33,141.64,Apple Pay,43.0,Female,6.6
+ORD-20231027,2024-08-10,Germany,Munich,Sports,Hydration Pack,4,27.19,104.19,Credit Card,29.0,Male,4.2
+ORD-20231028,2023-07-14,Germany,Hamburg,Beauty,Electric Toothbrush,3,45.68,132.24,Google Pay,73.0,Female,
+ORD-20231029,2024-06-13,Australia,Sydney,Beauty,Face Serum,2,56.28,111.21,Apple Pay,45.0,Female,1.2
+ORD-20231030,2024-03-21,Canada,Montreal,Home,Desk Lamp,5,42.81,209.13,Apple Pay,74.0,Female,2.3
+ORD-20231031,2023-11-04,United Kingdom,Birmingham,Home,Storage Bins,5,32.35,152.53,Google Pay,20.0,Male,5.7
+ORD-20231032,2023-07-20,France,Paris,Apparel,Running Shoes,5,110.22,520.79,Apple Pay,62.0,Male,5.5
+ORD-20231033,2024-04-01,Germany,Berlin,Beauty,Shampoo Set,4,16.27,62.67,Apple Pay,67.0,Female,3.7
+ORD-20231034,2023-07-06,France,Paris,Apparel,Winter Jacket,4,22.35,88.86,Debit Card,21.0,Male,0.6
+ORD-20231035,2024-10-16,Germany,Munich,Sports,Yoga Mat,5,86.82,404.58,Debit Card,54.0,Female,6.8
+ORD-20231036,2024-04-09,United Kingdom,London,Apparel,Cotton T-Shirt,2,42.79,84.21,,67.0,Female,1.6
+ORD-20231037,2024-07-16,United Kingdom,,Beauty,Electric Toothbrush,3,134.24,363.25,Apple Pay,61.0,Male,9.8
+ORD-20231038,2024-07-24,France,Paris,Apparel,Running Shoes,3,56.99,165.5,Apple Pay,27.0,Female,3.2
+ORD-20231039,2024-11-25,Germany,Munich,Apparel,Denim Jeans,3,29.78,85.77,Credit Card,24.0,Male,4.0
+ORD-20231040,2023-09-09,United States,Houston,Beauty,Face Serum,5,36.06,171.47,Credit Card,47.0,Male,4.9
+ORD-20231041,2023-04-28,Canada,Montreal,Apparel,Winter Jacket,5,39.15,177.94,Credit Card,49.0,Male,9.1
+ORD-20231042,2024-11-08,Australia,Brisbane,Electronics,Wireless Earbuds,2,58.32,111.74,Debit Card,63.0,Male,4.2
+ORD-20231043,2024-08-13,Germany,Munich,Beauty,Electric Toothbrush,2,55.75,107.6,Debit Card,36.0,Male,3.5
+ORD-20231044,2023-11-06,Germany,Munich,Home,Air Purifier,4,40.73,150.54,Credit Card,,Female,7.6
+ORD-20231045,2024-01-07,United Kingdom,Birmingham,Beauty,Shampoo Set,3,20.98,59.79,Google Pay,25.0,Male,5.0
+ORD-20231046,2024-03-25,Canada,Toronto,Electronics,USB-C Hub,3,48.37,139.45,Credit Card,22.0,Male,3.9
+ORD-20231047,2024-09-30,United Kingdom,Birmingham,Home,Storage Bins,2,35.55,62.43,Google Pay,,Male,12.2
+ORD-20231048,2024-10-04,Canada,Toronto,Beauty,Face Serum,1,41.77,37.93,Apple Pay,72.0,Male,9.2
+ORD-20231049,2024-10-24,France,Lyon,Sports,Dumbbell Set,3,26.13,70.0,PayPal,66.0,Male,10.7
+ORD-20231050,2024-12-23,Canada,Toronto,Beauty,Shampoo Set,4,46.66,179.36,Debit Card,49.0,Female,3.9
+ORD-20231051,2024-07-27,Australia,Brisbane,Home,Storage Bins,5,55.05,255.98,PayPal,33.0,Female,7.0
+ORD-20231052,2024-08-19,Canada,Montreal,Apparel,Winter Jacket,2,48.35,88.09,Google Pay,43.0,Female,8.9
+ORD-20231053,2024-12-25,Canada,Toronto,Apparel,Denim Jeans,3,37.36,111.74,Credit Card,28.0,Female,0.3
+ORD-20231054,2023-08-02,Australia,Sydney,Sports,Hydration Pack,5,47.6,226.1,Google Pay,23.0,Female,5.0
+ORD-20231055,2024-08-17,Australia,Melbourne,Home,Storage Bins,3,31.58,93.13,Google Pay,45.0,Prefer not to say,1.7
+ORD-20231056,2023-02-20,Australia,Brisbane,Home,Air Purifier,1,68.11,65.93,PayPal,68.0,Male,3.2
+ORD-20231057,2023-04-14,United States,Houston,Sports,Dumbbell Set,2,33.72,63.46,Apple Pay,54.0,,5.9
+ORD-20231058,2023-12-30,United Kingdom,Birmingham,Beauty,Shampoo Set,3,53.01,148.22,Credit Card,19.0,Male,6.8
+ORD-20231059,2023-01-26,United States,New York,Home,Desk Lamp,4,37.35,145.37,Apple Pay,47.0,Female,2.7
+ORD-20231060,2023-07-08,United Kingdom,Birmingham,Beauty,Sunscreen SPF50,3,83.0,228.08,Google Pay,71.0,Male,8.4
+ORD-20231061,2024-07-18,Canada,Toronto,Home,Storage Bins,5,40.64,180.85,Credit Card,35.0,Female,11.0
+ORD-20231062,2024-04-15,France,Marseille,Home,Coffee Maker,5,81.53,367.29,Google Pay,28.0,Male,9.9
+ORD-20231063,2024-04-09,Germany,Berlin,Beauty,Sunscreen SPF50,1,52.66,51.87,PayPal,19.0,Female,1.5
+ORD-20231064,2023-04-20,United Kingdom,Manchester,Beauty,Electric Toothbrush,4,20.22,77.97,Debit Card,44.0,Male,3.6
+ORD-20231065,2024-12-23,Canada,Toronto,Beauty,Face Serum,5,98.12,478.83,Credit Card,71.0,Male,2.4
+ORD-20231066,2023-04-18,France,Lyon,Beauty,Sunscreen SPF50,1,25.79,23.21,Credit Card,23.0,Female,10.0
+ORD-20231067,2024-02-06,United States,Chicago,Electronics,Wireless Earbuds,3,69.03,201.5,Google Pay,40.0,Male,2.7
+ORD-20231068,2023-03-16,Australia,Sydney,Electronics,Mechanical Keyboard,4,69.96,265.01,Credit Card,28.0,Female,5.3
+ORD-20231069,2024-05-19,Australia,Sydney,Electronics,Mechanical Keyboard,4,34.8,126.53,Credit Card,35.0,Male,9.1
+ORD-20231070,2023-09-09,Canada,Toronto,Electronics,Wireless Earbuds,5,64.88,316.29,Credit Card,31.0,Male,
+ORD-20231071,2024-05-30,United States,Los Angeles,Sports,Hydration Pack,4,28.88,109.98,Credit Card,52.0,Male,4.8
+ORD-20231072,2024-04-05,Canada,Montreal,Apparel,Winter Jacket,2,71.91,133.9,Debit Card,35.0,Female,6.9
+ORD-20231073,2023-01-25,Germany,Munich,Sports,Dumbbell Set,2,64.94,128.58,Google Pay,64.0,Female,1.0
+ORD-20231074,2023-06-19,Canada,Montreal,Apparel,Denim Jeans,1,109.82,98.73,Debit Card,61.0,Male,10.1
+ORD-20231075,2024-01-16,Germany,Hamburg,Beauty,Face Serum,1,249.48,235.01,Google Pay,67.0,Female,5.8
+ORD-20231076,2023-08-07,United Kingdom,Birmingham,Sports,Hydration Pack,2,48.88,92.97,Google Pay,40.0,Female,4.9
+ORD-20231077,2024-05-09,France,Paris,Apparel,Running Shoes,4,38.71,145.09,PayPal,55.0,Male,6.3
+ORD-20231078,2023-11-08,France,Marseille,Electronics,USB-C Hub,5,11.65,56.21,Credit Card,58.0,Female,3.5
+ORD-20231079,2024-02-12,Australia,Sydney,Sports,Yoga Mat,2,65.87,127.0,Google Pay,59.0,Male,3.6
+ORD-20231080,2024-07-27,France,Lyon,Beauty,Face Serum,5,133.28,632.41,Debit Card,45.0,Female,5.1
+ORD-20231081,2024-12-02,Germany,Hamburg,Apparel,Cotton T-Shirt,4,31.92,119.0,,38.0,Male,6.8
+ORD-20231082,2024-11-22,United States,Seattle,Beauty,Sunscreen SPF50,1,26.38,26.01,Debit Card,72.0,Male,1.4
+ORD-20231083,2024-01-10,Australia,Melbourne,Sports,Yoga Mat,3,33.52,93.72,Google Pay,70.0,Female,6.8
+ORD-20231084,2023-11-26,Germany,Munich,Home,Desk Lamp,4,84.38,313.89,PayPal,26.0,Female,7.0
+ORD-20231085,2023-03-28,Germany,Hamburg,Beauty,Face Serum,2,8.04,15.66,Apple Pay,28.0,Male,2.6
+ORD-20231086,2024-07-11,United States,Seattle,Home,Desk Lamp,1,40.43,38.17,PayPal,73.0,Male,5.6
+ORD-20231087,2024-04-17,Germany,Berlin,Home,Storage Bins,3,15.97,46.57,Google Pay,34.0,Non-binary,2.8
+ORD-20231088,2023-10-22,United Kingdom,Manchester,Sports,Tennis Racket,5,47.63,226.72,Debit Card,61.0,Female,4.8
+ORD-20231089,2024-08-26,Canada,,Home,Coffee Maker,5,65.28,296.04,Debit Card,48.0,Male,9.3
+ORD-20231090,2023-11-29,United Kingdom,Birmingham,Apparel,Denim Jeans,3,58.87,163.19,Credit Card,34.0,Male,7.6
+ORD-20231091,2023-11-24,Canada,Montreal,Sports,Hydration Pack,4,17.39,67.54,PayPal,41.0,Female,2.9
+ORD-20231092,2023-07-07,France,Marseille,Electronics,Wireless Earbuds,1,32.93,31.81,Apple Pay,34.0,Female,3.4
+ORD-20231093,2023-11-12,United States,Los Angeles,Apparel,Cotton T-Shirt,5,32.91,160.6,Apple Pay,36.0,Male,2.4
+ORD-20231094,2024-01-15,Germany,Berlin,Beauty,Face Serum,5,134.07,644.88,Google Pay,58.0,Female,3.8
+ORD-20231095,2024-03-07,France,Marseille,Electronics,Mechanical Keyboard,3,24.57,70.47,Debit Card,39.0,Female,4.4
+ORD-20231096,2024-05-05,France,Marseille,Apparel,Running Shoes,4,34.74,132.57,Debit Card,52.0,Male,4.6
+ORD-20231097,2023-11-25,United Kingdom,London,Electronics,USB-C Hub,2,79.26,136.49,Google Pay,,Male,13.9
+ORD-20231098,2023-09-23,United States,Chicago,Home,Coffee Maker,5,54.24,254.93,Debit Card,22.0,Male,6.0
+ORD-20231099,2023-06-12,Germany,Berlin,Electronics,4K Monitor,1,15.98,15.48,PayPal,73.0,Male,3.1
+ORD-20231100,2024-10-23,United Kingdom,Birmingham,Sports,Hydration Pack,3,23.4,68.37,Credit Card,19.0,Female,2.6
+ORD-20231101,2023-02-05,Germany,Hamburg,Home,Coffee Maker,4,95.97,371.6,Google Pay,,Female,3.2
+ORD-20231102,2024-10-01,United States,New York,Beauty,Sunscreen SPF50,2,29.2,55.66,Debit Card,71.0,Male,4.7
+ORD-20231103,2024-10-07,France,Lyon,Beauty,Face Serum,1,14.81,14.48,Debit Card,72.0,Male,2.2
+ORD-20231104,2024-05-26,Germany,Munich,Sports,Dumbbell Set,5,76.01,352.31,PayPal,67.0,Female,7.3
+ORD-20231105,2024-01-02,United Kingdom,Manchester,Apparel,Cotton T-Shirt,2,48.94,91.13,PayPal,54.0,Male,6.9
+ORD-20231106,2023-05-01,United States,New York,Apparel,Running Shoes,3,133.01,396.64,PayPal,24.0,Female,0.6
+ORD-20231107,2024-08-15,United States,Chicago,Beauty,Electric Toothbrush,4,46.55,175.96,,26.0,Female,5.5
+ORD-20231108,2024-01-18,Germany,Hamburg,Beauty,Shampoo Set,3,46.44,138.07,Credit Card,34.0,Male,0.9
+ORD-20231109,2023-02-15,United Kingdom,Birmingham,Home,Air Purifier,2,12.24,23.13,Debit Card,43.0,Male,5.5
+ORD-20231110,2024-08-01,Australia,Brisbane,Sports,Yoga Mat,1,41.5,39.42,Debit Card,45.0,Female,5.0
+ORD-20231111,2024-07-23,France,Lyon,Home,Desk Lamp,1,117.66,116.6,Debit Card,38.0,Male,0.9
+ORD-20231112,2024-10-03,United States,Los Angeles,Sports,Tennis Racket,4,31.57,120.09,Google Pay,56.0,Female,4.9
+ORD-20231113,2023-08-22,Germany,Berlin,Apparel,Winter Jacket,4,76.61,301.84,Apple Pay,25.0,Female,1.5
+ORD-20231114,2024-03-17,France,Paris,Sports,Yoga Mat,2,45.36,89.18,Google Pay,71.0,Female,1.7
+ORD-20231115,2023-09-21,United States,Los Angeles,Apparel,Cotton T-Shirt,2,61.56,112.9,Google Pay,67.0,Male,8.3
+ORD-20231116,2024-12-21,United Kingdom,Manchester,Apparel,Denim Jeans,3,53.07,145.52,Debit Card,67.0,Female,8.6
+ORD-20231117,2024-03-03,United Kingdom,London,Beauty,Shampoo Set,1,32.81,31.63,Credit Card,18.0,,3.6
+ORD-20231118,2023-09-02,Australia,Sydney,Sports,Dumbbell Set,3,43.19,106.25,Apple Pay,20.0,Male,18.0
+ORD-20231119,2024-11-29,France,Marseille,Beauty,Electric Toothbrush,5,36.04,174.43,Apple Pay,45.0,Male,3.2
+ORD-20231120,2023-05-13,France,Paris,Home,Air Purifier,2,67.41,130.78,Credit Card,21.0,Female,3.0
+ORD-20231121,2023-11-02,United Kingdom,Birmingham,Electronics,Wireless Earbuds,3,36.41,103.99,Apple Pay,70.0,Female,4.8
+ORD-20231122,2023-12-02,Australia,Sydney,Beauty,Sunscreen SPF50,5,41.19,201.21,Credit Card,63.0,Male,2.3
+ORD-20231123,2023-11-13,Canada,Montreal,Apparel,Running Shoes,4,43.92,170.94,Credit Card,35.0,Male,2.7
+ORD-20231124,2023-05-21,United States,Los Angeles,Apparel,Denim Jeans,3,56.75,164.29,Google Pay,58.0,Female,3.5
+ORD-20231125,2023-11-28,Germany,Berlin,Sports,Dumbbell Set,3,19.2,55.58,PayPal,58.0,Female,3.5
+ORD-20231126,2024-02-23,Germany,Hamburg,Beauty,Sunscreen SPF50,5,41.01,191.72,Apple Pay,39.0,Male,6.5
+ORD-20231127,2023-02-25,United States,New York,Electronics,Wireless Earbuds,1,80.7,76.91,Google Pay,,Male,4.7
+ORD-20231128,2024-04-20,France,Marseille,Beauty,Face Serum,3,259.67,753.3,PayPal,22.0,Male,3.3
+ORD-20231129,2024-06-10,Canada,Toronto,Electronics,Wireless Earbuds,3,32.72,90.41,PayPal,61.0,Male,7.9
+ORD-20231130,2023-07-15,United Kingdom,London,Electronics,4K Monitor,3,27.66,78.17,Apple Pay,57.0,Male,5.8
+ORD-20231131,2023-09-26,Germany,Hamburg,Sports,Hydration Pack,4,32.07,125.84,Google Pay,18.0,Male,1.9
+ORD-20231132,2023-07-31,Australia,Melbourne,Beauty,Electric Toothbrush,4,35.3,138.52,Google Pay,37.0,Female,1.9
+ORD-20231133,2023-01-18,United States,New York,Apparel,Running Shoes,2,63.46,107.76,Apple Pay,53.0,Female,15.1
+ORD-20231134,2024-01-15,France,Marseille,Sports,Dumbbell Set,4,87.65,347.8,Google Pay,19.0,Female,0.8
+ORD-20231135,2023-09-23,France,Paris,Home,Air Purifier,5,47.36,235.85,Google Pay,47.0,Female,0.4
+ORD-20231136,2023-08-09,Australia,Melbourne,Beauty,Sunscreen SPF50,2,20.98,40.28,PayPal,74.0,Male,4.0
+ORD-20231137,2023-09-15,United Kingdom,London,Beauty,Shampoo Set,4,36.1,135.01,Google Pay,21.0,Male,6.5
+ORD-20231138,2024-08-01,Canada,Toronto,Home,Storage Bins,1,33.84,32.52,Google Pay,20.0,Female,3.9
+ORD-20231139,2023-06-26,Australia,Brisbane,Electronics,Wireless Earbuds,2,68.87,127.13,PayPal,42.0,Male,7.7
+ORD-20231140,2024-03-06,Canada,Vancouver,Sports,Tennis Racket,4,93.17,358.52,Apple Pay,,Female,3.8
+ORD-20231141,2023-05-29,France,Marseille,Sports,Dumbbell Set,4,18.25,62.56,Credit Card,43.0,Female,14.3
+ORD-20231142,2023-11-29,Germany,Berlin,Sports,Dumbbell Set,4,83.34,312.02,Google Pay,36.0,Male,6.4
+ORD-20231143,2023-09-01,Canada,Montreal,Beauty,Face Serum,4,75.28,280.64,Debit Card,36.0,Female,6.8
+ORD-20231144,2024-07-20,France,Marseille,Electronics,USB-C Hub,4,165.06,655.62,PayPal,69.0,Male,0.7
+ORD-20231145,2023-10-05,Canada,Vancouver,Beauty,Shampoo Set,5,31.12,147.04,Debit Card,32.0,Prefer not to say,5.5
+ORD-20231146,2024-04-11,Canada,Toronto,Sports,Yoga Mat,2,52.1,100.87,PayPal,31.0,Male,3.2
+ORD-20231147,2023-09-04,United States,Seattle,Home,Coffee Maker,5,39.79,189.8,Google Pay,46.0,Male,4.6
+ORD-20231148,2023-06-02,United States,Seattle,Electronics,4K Monitor,3,15.12,43.68,PayPal,31.0,Female,3.7
+ORD-20231149,2024-07-18,United States,Chicago,Sports,Tennis Racket,1,23.23,22.35,Credit Card,41.0,Male,3.8
+ORD-20231150,2024-03-01,United States,Chicago,Apparel,Running Shoes,2,101.88,200.3,Debit Card,50.0,Male,1.7
+ORD-20231151,2023-09-02,Australia,Sydney,Apparel,Denim Jeans,5,35.28,166.52,Credit Card,35.0,Female,5.6
+ORD-20231152,2024-05-27,United Kingdom,Birmingham,Sports,Tennis Racket,5,49.43,242.45,Apple Pay,62.0,Female,1.9
+ORD-20231153,2024-11-21,Canada,Toronto,Apparel,Winter Jacket,1,46.81,46.34,Debit Card,72.0,Male,1.0
+ORD-20231154,2023-07-16,Germany,Hamburg,Beauty,Face Serum,2,106.5,203.84,Google Pay,32.0,Female,4.3
+ORD-20231155,2024-01-23,Canada,,Beauty,Electric Toothbrush,5,65.52,324.98,Debit Card,46.0,Female,0.8
+ORD-20231156,2023-02-28,Australia,Melbourne,Electronics,Mechanical Keyboard,3,69.18,191.97,Google Pay,38.0,Male,7.5
+ORD-20231157,2024-06-08,France,Marseille,Beauty,Shampoo Set,3,32.69,84.44,PayPal,35.0,Female,13.9
+ORD-20231158,2024-05-20,Australia,Sydney,Sports,Dumbbell Set,5,26.96,132.78,Apple Pay,,Male,1.5
+ORD-20231159,2024-08-13,France,Marseille,Electronics,USB-C Hub,1,14.51,14.22,Apple Pay,34.0,Female,2.0
+ORD-20231160,2023-04-22,United Kingdom,Birmingham,Beauty,Shampoo Set,1,-1.5,50.18,Debit Card,50.0,Male,3.8
+ORD-20231161,2023-09-10,Australia,Brisbane,Apparel,Cotton T-Shirt,2,54.01,101.11,Debit Card,26.0,Male,6.4
+ORD-20231162,2024-07-04,Canada,Toronto,Home,Air Purifier,1,41.92,37.77,Debit Card,54.0,Female,9.9
+ORD-20231163,2023-09-10,Canada,Toronto,Beauty,Face Serum,4,68.97,268.71,Credit Card,57.0,Male,2.6
+ORD-20231164,2023-08-24,Germany,Berlin,Electronics,Mechanical Keyboard,4,61.36,231.45,Debit Card,28.0,Male,
+ORD-20231165,2023-09-06,France,Marseille,Apparel,Winter Jacket,1,54.99,53.45,Debit Card,60.0,Male,2.8
+ORD-20231166,2024-01-14,United Kingdom,Birmingham,Sports,Tennis Racket,1,24.49,24.15,Credit Card,74.0,Male,1.4
+ORD-20231167,2023-06-23,France,Marseille,Apparel,Denim Jeans,2,67.01,131.74,PayPal,,Male,1.7
+ORD-20231168,2023-05-13,Australia,Sydney,Beauty,Shampoo Set,4,34.88,135.06,Apple Pay,33.0,Male,3.2
+ORD-20231169,2024-04-08,France,Lyon,Beauty,Sunscreen SPF50,1,47.47,45.05,Apple Pay,43.0,Male,5.1
+ORD-20231170,2023-05-09,Australia,Brisbane,Apparel,Denim Jeans,2,35.66,67.33,Credit Card,31.0,Female,5.6
+ORD-20231171,2024-03-26,Australia,Sydney,Home,Air Purifier,2,28.91,54.81,Debit Card,38.0,Male,5.2
+ORD-20231172,2023-01-29,France,Paris,Beauty,Face Serum,5,22.19,102.63,Debit Card,63.0,Female,7.5
+ORD-20231173,2024-03-07,United Kingdom,London,Sports,Tennis Racket,3,24.66,67.62,Google Pay,73.0,Female,8.6
+ORD-20231174,2023-12-22,United Kingdom,Birmingham,Electronics,Wireless Earbuds,2,52.59,100.03,Debit Card,39.0,Male,4.9
+ORD-20231175,2023-11-30,Canada,Toronto,Sports,Dumbbell Set,2,37.89,71.01,Credit Card,41.0,Male,6.3
+ORD-20231176,2024-11-02,United Kingdom,Birmingham,Electronics,USB-C Hub,2,41.69,82.8,Debit Card,74.0,Female,0.7
+ORD-20231177,2024-06-18,Canada,Montreal,Beauty,Electric Toothbrush,5,45.37,222.99,,58.0,Male,1.7
+ORD-20231178,2023-04-13,Germany,Hamburg,Apparel,Denim Jeans,3,45.76,130.28,Apple Pay,38.0,Male,5.1
+ORD-20231179,2023-06-25,United Kingdom,Manchester,Sports,Dumbbell Set,2,21.29,41.09,Apple Pay,47.0,Female,3.5
+ORD-20231180,2023-03-02,Australia,Brisbane,Beauty,Shampoo Set,2,41.46,79.52,Credit Card,45.0,Female,4.1
+ORD-20231181,2023-07-04,United States,Houston,Sports,Yoga Mat,3,15.78,46.11,Debit Card,62.0,Female,2.6
+ORD-20231182,2023-03-17,Canada,Montreal,Electronics,4K Monitor,1,29.89,29.2,Google Pay,47.0,Female,2.3
+ORD-20231183,2023-05-11,Canada,Vancouver,Electronics,Wireless Earbuds,3,59.64,176.77,Debit Card,70.0,Female,1.2
+ORD-20231184,2023-04-16,Canada,Montreal,Sports,Dumbbell Set,1,58.82,57.76,Debit Card,47.0,Female,1.8
+ORD-20231185,2023-05-08,France,Paris,Apparel,Cotton T-Shirt,3,45.58,132.91,Google Pay,68.0,Female,2.8
+ORD-20231186,2024-12-30,Canada,Vancouver,Home,Coffee Maker,2,67.36,124.48,Google Pay,36.0,Female,7.6
+ORD-20231187,2024-10-22,Canada,Vancouver,Home,Air Purifier,4,19.12,75.49,Apple Pay,61.0,Female,1.3
+ORD-20231188,2024-01-05,Germany,Berlin,Beauty,Sunscreen SPF50,3,56.97,168.86,Apple Pay,70.0,Female,1.2
+ORD-20231189,2024-03-17,Canada,Toronto,Electronics,Mechanical Keyboard,3,41.43,116.09,PayPal,23.0,Female,6.6
+ORD-20231190,2023-09-19,France,Marseille,Sports,Tennis Racket,2,59.8,116.13,PayPal,57.0,Male,2.9
+ORD-20231191,2023-05-03,United States,Los Angeles,Apparel,Winter Jacket,3,17.3,45.93,Apple Pay,38.0,Female,11.5
+ORD-20231192,2023-11-10,United States,Chicago,Beauty,Sunscreen SPF50,3,90.22,260.37,PayPal,36.0,Male,3.8
+ORD-20231193,2024-04-03,France,Marseille,Electronics,USB-C Hub,1,50.18,49.63,Google Pay,34.0,Female,1.1
+ORD-20231194,2023-10-10,Germany,Munich,Apparel,Winter Jacket,4,25.98,94.67,Debit Card,41.0,Male,8.9
+ORD-20231195,2024-05-24,United Kingdom,Manchester,Beauty,Electric Toothbrush,1,89.03,86.89,Google Pay,59.0,Female,2.4
+ORD-20231196,2023-10-06,France,Lyon,Beauty,Shampoo Set,1,18.44,17.46,PayPal,29.0,Male,5.3
+ORD-20231197,2023-08-07,Germany,Hamburg,Electronics,USB-C Hub,5,35.3,173.68,Apple Pay,36.0,Male,1.6
+ORD-20231198,2023-12-17,United Kingdom,Birmingham,Electronics,Mechanical Keyboard,4,44.91,166.17,Debit Card,66.0,Female,7.5
+ORD-20231199,2023-10-26,France,Lyon,Home,Coffee Maker,1,40.0,37.04,Credit Card,64.0,Male,7.4
