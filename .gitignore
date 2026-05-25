@@ -16,15 +16,10 @@ dist/
 build/
 *.local
 
-# Data (keep structure, ignore user uploads)
-data/uploads/*
-!data/uploads/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-
-# Data lake — track zones, ignore uploaded/processed files
-data_lake/raw/**/*
-!data_lake/raw/.gitkeep
+# Data lake — ignore user uploads; keep committed sample data under raw/test/
+data_lake/raw/**
+!data_lake/raw/test/
+!data_lake/raw/test/**
 data_lake/processed/**/*
 !data_lake/processed/.gitkeep
 data_lake/curated/**/*
