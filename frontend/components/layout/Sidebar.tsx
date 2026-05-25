@@ -25,7 +25,7 @@ export function Sidebar() {
           if (item.section) lastSection = item.section;
           const active =
             pathname === item.href ||
-            (item.href !== "/workspace" && pathname.startsWith(item.href));
+            (item.href !== "/workspaces" && pathname.startsWith(item.href));
 
           return (
             <div key={item.href}>

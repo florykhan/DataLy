@@ -9,7 +9,7 @@ export const DASHBOARD_NAV: {
   icon: LucideIcon;
   section?: string;
 }[] = [
-  { label: "Workspace", href: "/workspace", icon: "layout-grid", section: "Home" },
+  { label: "Workspace", href: "/workspaces", icon: "layout-grid", section: "Home" },
   { label: "Datasets", href: "/datasets", icon: "database" },
   { label: "Upload", href: "/datasets/upload", icon: "upload" },
   { label: "Dashboards", href: "/dashboards", icon: "bar-chart-3", section: "Analytics" },

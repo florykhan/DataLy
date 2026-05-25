@@ -27,7 +27,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       } else {
         await signUp(name, email, password);
       }
-      router.push("/workspace");
+      router.push("/workspaces");
     } finally {
       setLoading(false);
     }

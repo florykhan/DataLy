@@ -251,7 +251,7 @@ export function WorkspaceBoard()
                                             </div>
 
                                             <div className="mt-5 flex flex-wrap gap-2">
-                                                <button onClick={() => router.push(`/workspace/${ws.id}`)} className="rounded-xl bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800">
+                                                <button onClick={() => router.push(`/workspaces/${ws.id}`)} className="rounded-xl bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800">
                                                     Open
                                                 </button>
 
