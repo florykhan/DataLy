@@ -56,7 +56,7 @@ def process_dataset(dataset_id: str, db: Session | None = None) -> None:
         dataset.row_count = profile["row_count"]
         dataset.column_count = profile["column_count"]
         dataset.processed_path = profile_rel
-        dataset.profile_json = json.dumps(profile)
+        dataset.profile_json = json.dumps(profile, default=str)
         dataset.completed_at = datetime.now(timezone.utc)
         dataset.error_message = None
 
@@ -89,7 +89,6 @@ def process_dataset(dataset_id: str, db: Session | None = None) -> None:
 
 
 def run_kafka_consumer() -> None:
-    """Optional: long-running consumer for dataset.uploaded (requires Kafka)."""
     if not settings.KAFKA_ENABLED:
         logger.info("Kafka disabled; exiting consumer")
         return
@@ -114,7 +113,7 @@ if __name__ == "__main__":
 
     if len(sys.argv) > 1 and sys.argv[1] == "consume":
         run_kafka_consumer()
-    elif len(sys.argv) > 2:
+    elif len(sys.argv) > 1:
         process_dataset(sys.argv[1])
     else:
         print("Usage: python -m app.pipeline.workers.dataset_worker <dataset_id>")
