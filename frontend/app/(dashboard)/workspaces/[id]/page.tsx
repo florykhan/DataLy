@@ -2,7 +2,7 @@
 
 import { UploadDatasetModal } from "@/components/modals/UploadDatasetModal";
 import { Topbar, TopbarUploadAction } from "@/components/layout/Topbar";
-import { listDatasets } from "@/services/datasetService";
+// import { listDatasets } from "@/services/datasetService";
 import { formatDate, formatNumber } from "@/lib/utils";
 import { useParams, useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
@@ -18,10 +18,11 @@ import {
   TableRow,
 } from "@/components/ui/Table";
 import { apiFetch } from "@/services/apiFetch";
+import DatasetActions from "@/components/datasets/DatasetActions";
 
 
 type Workspace = {
-    id: string;
+    id: number;
     name: string;
     status?: string;
 };
@@ -35,13 +36,13 @@ type Dataset = {
     updated_at: string;
 }
 
-const datasets = await listDatasets();
+// const datasets = await listDatasets();
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export default function WorkspacePage() {
 
-    const router = useRouter();
+    // const router = useRouter();
     const { id } = useParams();
     const [workspace, setWorkspace] = useState<Workspace | null>(null);
     const [loading, setLoading] = useState(true);
@@ -160,6 +161,7 @@ export default function WorkspacePage() {
                   <TableHeaderCell>Rows</TableHeaderCell>
                   <TableHeaderCell>Columns</TableHeaderCell>
                   <TableHeaderCell>Updated</TableHeaderCell>
+                  <TableHeaderCell>Actions</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -178,6 +180,7 @@ export default function WorkspacePage() {
                     <TableCell>{ds.row_count != null ? formatNumber(ds.row_count) : "—"}</TableCell>
                     <TableCell>{ds.column_count ?? "—"}</TableCell>
                     <TableCell>{ds.updated_at ? formatDate(ds.updated_at) : "—"}</TableCell>
+                    <TableCell><DatasetActions datasetId={ds.id} workspaceId={workspace.id} initialName={ds.name} onUpdated={loadDatasets}/></TableCell>
                   </TableRow>
                 ))}
               </TableBody>

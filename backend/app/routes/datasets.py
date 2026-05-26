@@ -132,7 +132,7 @@ def delete_dataset(
 
     return {"message": "Dataset deleted successfully"}
 
-@router.put("/{dataset_id}", tags=["Datasets"])
+@router.patch("/{dataset_id}", tags=["Datasets"])
 def rename_dataset(
     workspace_id: int,
     dataset_id: int,

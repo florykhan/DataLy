@@ -4,7 +4,7 @@ import { apiFetch } from "@/services/apiFetch";
 import { useState } from "react";
 
 type UploadDatasetModalProps = {
-    workspaceId: string;
+    workspaceId: number;
     onUploaded?: () => void;
 };
 

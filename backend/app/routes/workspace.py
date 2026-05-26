@@ -64,7 +64,7 @@ def get_workspace(
     return workspace
 
 
-@router.put("/{workspace_id}", response_model=WorkspaceResponse, tags=["Workspaces"])
+@router.patch("/{workspace_id}", response_model=WorkspaceResponse, tags=["Workspaces"])
 def update_workspace(
     workspace_id: int,
     workspace_data: WorkspaceCreate,

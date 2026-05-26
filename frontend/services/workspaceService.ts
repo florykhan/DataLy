@@ -9,23 +9,6 @@ export type Workspace =
     updated_at?: string;
 };
 
-function getToken()
-{
-    if (typeof window === "undefined") return null;
-
-    return localStorage.getItem("access_token");
-}
-
-function getAuthHeaders(): HeadersInit
-{
-    const token = getToken();
-
-    return {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    };
-}
-
 export async function getWorkspaces(): Promise<Workspace[]> {
     const response = await apiFetch(`workspaces/`, {
         method: "GET"
@@ -57,7 +40,7 @@ export async function renameWorkspace(
     name: string
 ): Promise<Workspace> {
     const response = await apiFetch(`workspaces/${workspaceId}/`, {
-        method: "PUT",
+        method: "PATCH",
         body: JSON.stringify({ name }),
     });
 
