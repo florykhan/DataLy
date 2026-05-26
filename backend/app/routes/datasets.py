@@ -18,9 +18,13 @@ DATASET_PATH = Path("../storage/datasets")
 @router.get("/", response_model=list[DatasetResponse], tags=["Datasets"])
 def get_my_datasets(
     workspace_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
     ):
-    datasets = db.query(Dataset).filter(Dataset.workspace_id == workspace_id).all()
+    datasets = db.query(Dataset).filter(
+        Dataset.workspace_id == workspace_id,
+        Dataset.user_id == current_user.id
+    ).all()
 
     return datasets
 
@@ -29,11 +33,13 @@ def get_my_datasets(
 def get_dataset(
     workspace_id: int,
     dataset_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
     ):
     dataset = db.query(Dataset).filter(
         Dataset.id == dataset_id,
-        Dataset.workspace_id == workspace_id
+        Dataset.workspace_id == workspace_id,
+        Dataset.user_id == current_user.id
     ).first()
 
     if not dataset:
@@ -99,5 +105,56 @@ def upload_dataset(
         db.rollback()
         saved_path.unlink(missing_ok=True)
         raise
+
+    return dataset
+
+@router.delete("/{dataset_id}", tags=["Datasets"])
+def delete_dataset(
+    workspace_id: int,
+    dataset_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    dataset = db.query(Dataset).filter(
+        Dataset.id == dataset_id,
+        Dataset.workspace_id == workspace_id,
+        Dataset.user_id == current_user.id
+    ).first()
+
+    if not dataset:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Dataset not found"
+        )
+    
+    db.delete(dataset)
+    db.commit()
+
+    return {"message": "Dataset deleted successfully"}
+
+@router.put("/{dataset_id}", tags=["Datasets"])
+def rename_dataset(
+    workspace_id: int,
+    dataset_id: int,
+    dataset_data: DatasetCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    dataset = db.query(Dataset).filter(
+        Dataset.id == dataset_id,
+        Dataset.workspace_id == workspace_id,
+        Dataset.user_id == current_user.id
+    ).first()
+
+    if not dataset:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Dataset not found"
+        )
+    
+    dataset.name = dataset_data.name
+
+    db.commit()
+    db.refresh(dataset)
 
     return dataset
