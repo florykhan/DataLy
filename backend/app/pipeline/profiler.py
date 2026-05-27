@@ -1,5 +1,5 @@
 """
-Dataset profiler — column types, nulls, numeric summaries, preview rows.
+Dataset profiler - column types, nulls, numeric summaries, preview rows.
 Implement with pandas; return a serializable dict for DB storage.
 """
 

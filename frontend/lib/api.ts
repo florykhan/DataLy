@@ -25,7 +25,7 @@ export async function apiFetch<T>(
     headers: {
       "Content-Type": "application/json",
       ...options?.headers,
-      // Authorization: `Bearer ${token}` — wire from auth.ts when JWT is ready
+      // Authorization: `Bearer ${token}` - wire from auth.ts when JWT is ready
     },
   });
 
@@ -36,7 +36,7 @@ export async function apiFetch<T>(
   return res.json() as Promise<T>;
 }
 
-/** FastAPI: POST /api/v1/uploads — multipart CSV upload */
+/** FastAPI: POST /api/v1/uploads - multipart CSV upload */
 export async function uploadCsv(_file: File): Promise<{ dataset_id: string }> {
   // const form = new FormData();
   // form.append("file", file);

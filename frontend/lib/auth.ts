@@ -1,5 +1,5 @@
 /**
- * Auth helpers — placeholder until FastAPI JWT auth is implemented.
+ * Auth helpers - placeholder until FastAPI JWT auth is implemented.
  * Future: login via POST /api/v1/auth/login, store token in httpOnly cookie or secure storage.
  */
 

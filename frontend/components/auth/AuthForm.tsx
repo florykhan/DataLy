@@ -10,7 +10,7 @@ import { signIn, signUp } from "@/lib/auth";
 
 type Mode = "login" | "signup";
 
-/** Client component — auth forms; FastAPI JWT not wired yet */
+/** Client component - auth forms; FastAPI JWT not wired yet */
 export function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
   const [email, setEmail] = useState("");

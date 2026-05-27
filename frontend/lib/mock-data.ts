@@ -98,7 +98,7 @@ export const MOCK_JOBS: Job[] = [
   },
   {
     id: "job-103",
-    name: "AI summary — inventory",
+    name: "AI summary - inventory",
     type: "ai_analysis",
     status: "queued",
     dataset_id: "ds-003",

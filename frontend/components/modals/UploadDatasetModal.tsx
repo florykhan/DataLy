@@ -2,25 +2,41 @@
 
 import { apiFetch } from "@/services/apiFetch";
 import { useState } from "react";
+import { Workspace } from "@/services/workspaceService";
+import { CreateWorkspaceBtn } from "../workspaces/CreateWorkspaceBtn";
 
 type UploadDatasetModalProps = {
     workspaceId: number;
+    workspaces?: Record<number, string>;
     onUploaded?: () => void;
+    onCreateWorkspace?: () => void;
 };
+
 
 export function UploadDatasetModal({
     workspaceId,
+    workspaces,
     onUploaded,
+    onCreateWorkspace
 }: UploadDatasetModalProps) {
     const [open, setOpen] = useState(false);
     const [file, setFile] = useState<File | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<number | "">("");
 
     async function handleUpload() {
+        const validWorkspaceId = workspaceId !== -1 ? workspaceId : selectedWorkspaceId;
+
         if (!file)
         {
             setError("Choose a .csv or .json file");
+            return;
+        }
+
+        if (validWorkspaceId === -1) 
+        {
+            setError("Select a workspace");
             return;
         }
 
@@ -34,7 +50,7 @@ export function UploadDatasetModal({
             const token = localStorage.getItem("access_token");
 
             const res = await apiFetch(
-                `workspaces/${workspaceId}/datasets`,
+                `workspaces/${validWorkspaceId}/datasets`,
                 {
                     method: "POST",
                     body: formData,
@@ -47,6 +63,7 @@ export function UploadDatasetModal({
             }
 
             setFile(null);
+            setSelectedWorkspaceId("");
             setOpen(false);
             onUploaded?.();
         } catch (err: any){
@@ -55,6 +72,8 @@ export function UploadDatasetModal({
             setLoading(false);
         }
     }
+
+    console.log("AAAAAAAAAAAAAAAAAAAA:", workspaces)
 
     return (
         <>
@@ -76,6 +95,37 @@ export function UploadDatasetModal({
                     Upload a .csv or .json file
                   </p>
                 </div>
+
+                {(workspaces != undefined && workspaceId === -1) && (
+                  <div className="mb-4">
+                    <label className="mb-2 block text-sm text-slate-300">
+                      Workspace
+                    </label>
+
+                    {Object.keys(workspaces).length > 0 ? (
+                      <select
+                        value={selectedWorkspaceId}
+                        onChange={(e) =>
+                          setSelectedWorkspaceId(e.target.value === "" ? "" : Number(e.target.value))
+                        }
+                        className="w-full rounded-lg border border-surface-border bg-black px-3 py-2 text-sm text-slate-300"
+                      >
+                        <option value="">Choose workspace</option>
+
+                        {Object.entries(workspaces ?? {}).map(([id, name]) => (
+                          <option key={id} value={id}>
+                            {name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <CreateWorkspaceBtn onCreated={(ws) =>{
+                        setSelectedWorkspaceId(ws.id);
+                        onUploaded?.();
+                      }}/>
+                    )}
+                  </div>
+                )}
     
                 <input
                   type="file"

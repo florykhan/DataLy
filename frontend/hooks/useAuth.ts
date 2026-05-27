@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { signIn as apiSignIn, signOut as apiSignOut } from "@/lib/auth";
 import type { User } from "@/types/auth";
 
-/** Client hook for auth forms — replace with real session when FastAPI JWT is wired */
+/** Client hook for auth forms - replace with real session when FastAPI JWT is wired */
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(false);

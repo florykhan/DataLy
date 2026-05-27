@@ -1,5 +1,5 @@
 /**
- * AI chat API — mock until FastAPI `app/ai/` endpoints are ready.
+ * AI chat API - mock until FastAPI `app/ai/` endpoints are ready.
  */
 
 import { MOCK_CHAT } from "@/lib/mock-data";

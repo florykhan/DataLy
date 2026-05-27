@@ -1,4 +1,4 @@
-# CI skeleton — extend with Postgres service, npm cache, and deploy steps.
+# CI skeleton - extend with Postgres service, npm cache, and deploy steps.
 
 name: CI
 

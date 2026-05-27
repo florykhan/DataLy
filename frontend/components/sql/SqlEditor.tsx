@@ -12,14 +12,14 @@ FROM sales_q4_2024
 GROUP BY region
 ORDER BY revenue DESC;`;
 
-/** Client component — interactive SQL editor; FastAPI query endpoint TBD */
+/** Client component - interactive SQL editor; FastAPI query endpoint TBD */
 export function SqlEditor() {
   const [sql, setSql] = useState(DEFAULT_SQL);
   const [result, setResult] = useState<string | null>(null);
 
   const runQuery = () => {
     // FastAPI: POST /api/v1/sql/execute
-    setResult("Query execution placeholder — connect to backend SQL engine.");
+    setResult("Query execution placeholder - connect to backend SQL engine.");
   };
 
   return (

@@ -115,4 +115,4 @@ docker compose up --build
 
 ## Status
 
-This repository is an **initial skeleton**: folder structure, placeholders, and wiring—not full MVP functionality.
+This repository is an **initial skeleton**: folder structure, placeholders, and wiring-not full MVP functionality.

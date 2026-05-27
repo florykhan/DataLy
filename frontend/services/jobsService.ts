@@ -1,5 +1,5 @@
 /**
- * Jobs API — mock until FastAPI job status endpoints exist.
+ * Jobs API - mock until FastAPI job status endpoints exist.
  */
 
 import { MOCK_JOBS } from "@/lib/mock-data";

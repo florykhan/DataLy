@@ -7,7 +7,7 @@ from app.pipeline.runner import run_profile_pipeline
 
 
 def enqueue_profile_job(dataset_id: str, file_path: str) -> None:
-    """Placeholder — push to Redis/Celery."""
+    """Placeholder - push to Redis/Celery."""
     # TODO: async queue
     _ = dataset_id
     _ = file_path

@@ -1,4 +1,4 @@
-/** Icon keys used by Sidebar — mapped to inline SVGs to avoid extra deps */
+/** Icon keys used by Sidebar - mapped to inline SVGs to avoid extra deps */
 export type LucideIcon =
   | "layout-grid"
   | "database"

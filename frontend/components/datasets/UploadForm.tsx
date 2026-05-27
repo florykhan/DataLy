@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { uploadDataset } from "@/services/datasetService";
 
-/** Client component — CSV upload UI; FastAPI: POST /api/v1/uploads */
+/** Client component - CSV upload UI; FastAPI: POST /api/v1/uploads */
 export function UploadForm() {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);

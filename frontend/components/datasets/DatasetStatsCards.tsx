@@ -9,8 +9,8 @@ interface Props {
 
 export function DatasetStatsCards({ rowCount, columnCount, status }: Props) {
   const stats = [
-    { label: "Rows", value: rowCount != null ? formatNumber(rowCount) : "—" },
-    { label: "Columns", value: columnCount ?? "—" },
+    { label: "Rows", value: rowCount != null ? formatNumber(rowCount) : "-" },
+    { label: "Columns", value: columnCount ?? "-" },
     { label: "Status", value: status },
   ];
 

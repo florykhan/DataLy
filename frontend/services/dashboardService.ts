@@ -1,5 +1,5 @@
 /**
- * Dashboard API — mock until FastAPI dashboards endpoints exist.
+ * Dashboard API - mock until FastAPI dashboards endpoints exist.
  */
 
 import { MOCK_DASHBOARD, MOCK_DASHBOARDS } from "@/lib/mock-data";

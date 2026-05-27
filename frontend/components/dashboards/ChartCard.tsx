@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import type { ChartConfig } from "@/types/dashboard";
 
-/** Client component — chart library (Recharts/Plotly) will render here */
+/** Client component - chart library (Recharts/Plotly) will render here */
 export function ChartCard({ chart }: { chart: ChartConfig }) {
   return (
     <Card className="h-full">

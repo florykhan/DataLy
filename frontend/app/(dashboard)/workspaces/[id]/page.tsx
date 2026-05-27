@@ -2,7 +2,6 @@
 
 import { UploadDatasetModal } from "@/components/modals/UploadDatasetModal";
 import { Topbar, TopbarUploadAction } from "@/components/layout/Topbar";
-// import { listDatasets } from "@/services/datasetService";
 import { formatDate, formatNumber } from "@/lib/utils";
 import { useParams, useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
@@ -17,15 +16,9 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/ui/Table";
-import { apiFetch } from "@/services/apiFetch";
 import DatasetActions from "@/components/datasets/DatasetActions";
-
-
-type Workspace = {
-    id: number;
-    name: string;
-    status?: string;
-};
+import { apiFetch } from "@/services/apiFetch";
+import { Workspace } from "@/services/workspaceService";
 
 type Dataset = {
     id: number;
@@ -51,8 +44,6 @@ export default function WorkspacePage() {
     const [ datasets, setDatasets ] = useState<Dataset[]>([]);
     const [loadingDatasets, setLoadingDatasets] = useState(true);
     const [datasetsError, setDatasetsError] = useState("");
-
-    console.log("PAPAPAPAPAAPAPPAAPPAPAPA:::,", id);
 
     async function loadDatasets() {
       try {
@@ -128,7 +119,7 @@ export default function WorkspacePage() {
     
       return (
         <>
-          <Topbar title={`${workspace.name} — Datasets`} subtitle="Datasets: Managed tables and uploaded files"/>
+          <Topbar title={`${workspace.name} - Datasets`} subtitle="Datasets: Managed tables and uploaded files"/>
           <div className="p-6">
 
             <Link
@@ -179,9 +170,9 @@ export default function WorkspacePage() {
                         {ds.status}
                       </Badge>
                     </TableCell>
-                    <TableCell>{ds.row_count != null ? formatNumber(ds.row_count) : "—"}</TableCell>
-                    <TableCell>{ds.column_count ?? "—"}</TableCell>
-                    <TableCell>{ds.updated_at ? formatDate(ds.updated_at) : "—"}</TableCell>
+                    <TableCell>{ds.row_count != null ? formatNumber(ds.row_count) : "-"}</TableCell>
+                    <TableCell>{ds.column_count ?? "-"}</TableCell>
+                    <TableCell>{ds.updated_at ? formatDate(ds.updated_at) : "-"}</TableCell>
                     <TableCell><DatasetActions datasetId={ds.id} workspaceId={workspace.id} initialName={ds.name} onUpdated={loadDatasets}/></TableCell>
                   </TableRow>
                 ))}

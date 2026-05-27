@@ -2,7 +2,7 @@ import type { LucideIcon } from "./nav-icons";
 
 export const APP_NAME = "DataLy";
 
-/** Sidebar navigation — dashboard route group */
+/** Sidebar navigation - dashboard route group */
 export const DASHBOARD_NAV: {
   label: string;
   href: string;

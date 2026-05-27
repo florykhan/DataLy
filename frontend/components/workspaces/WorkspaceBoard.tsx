@@ -11,6 +11,7 @@ import {
     renameWorkspace
 } from "@/services/workspaceService";
 import { setegid } from "process";
+import { CreateWorkspaceBtn } from "./CreateWorkspaceBtn";
 
 export function WorkspaceBoard()
 {
@@ -152,9 +153,7 @@ export function WorkspaceBoard()
                         </p>
                     </div>
 
-                    <button onClick={() => setIsCreating(true)} className="rounded-xl bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
-                        New Workspace
-                    </button>
+                    <CreateWorkspaceBtn onCreated={loadWorkspaces}/>
                 </div>
 
                 {isCreating && (

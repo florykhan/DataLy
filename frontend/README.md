@@ -2,13 +2,13 @@
 
 Next.js 15 (App Router) + TypeScript + Tailwind CSS. Databricks-inspired SaaS dashboard.
 
-**Does not process CSVs in the browser** — all dataset work goes through FastAPI (`services/` + `lib/api.ts`).
+**Does not process CSVs in the browser** - all dataset work goes through FastAPI (`services/` + `lib/api.ts`).
 
 ## Stack
 
-- **Next.js App Router** — Server Components for data pages; Client Components for upload, charts, chat, SQL
-- **Tailwind CSS** — Databricks-style dark sidebar, light workspace
-- **Mock data** — `lib/mock-data.ts` until backend is connected
+- **Next.js App Router** - Server Components for data pages; Client Components for upload, charts, chat, SQL
+- **Tailwind CSS** - Databricks-style dark sidebar, light workspace
+- **Mock data** - `lib/mock-data.ts` until backend is connected
 
 ## Structure
 

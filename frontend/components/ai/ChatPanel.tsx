@@ -12,7 +12,7 @@ interface Props {
   datasetId?: string;
 }
 
-/** Client component — interactive AI chat; FastAPI: POST /api/v1/ai/chat */
+/** Client component - interactive AI chat; FastAPI: POST /api/v1/ai/chat */
 export function ChatPanel({ initialMessages, datasetId }: Props) {
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState("");

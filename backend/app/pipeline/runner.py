@@ -1,5 +1,5 @@
 """
-Pipeline runner — orchestrates profiler + chart recommendations.
+Pipeline runner - orchestrates profiler + chart recommendations.
 Called from app/jobs/ after a file is stored.
 """
 
