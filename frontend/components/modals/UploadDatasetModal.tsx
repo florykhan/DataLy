@@ -73,8 +73,6 @@ export function UploadDatasetModal({
         }
     }
 
-    console.log("AAAAAAAAAAAAAAAAAAAA:", workspaces)
-
     return (
         <>
           <button
