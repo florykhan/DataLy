@@ -22,6 +22,19 @@ export async function getWorkspaces(): Promise<Workspace[]> {
     return response.json();
 }
 
+export async function getWorkspace(workspaceId: number): Promise<Workspace> {
+    const response = await apiFetch(`workspaces/${workspaceId}/`, {
+        method: "GET"
+    });
+
+    if (!response.ok)
+    {
+        throw new Error("Failed to fetch workspace");
+    }
+
+    return response.json();
+}
+
 export async function createWorkspace(name: string): Promise<Workspace> {
     const response = await apiFetch(`workspaces/`, {
         method: "POST",

@@ -52,6 +52,8 @@ export default function WorkspacePage() {
     const [loadingDatasets, setLoadingDatasets] = useState(true);
     const [datasetsError, setDatasetsError] = useState("");
 
+    console.log("PAPAPAPAPAAPAPPAAPPAPAPA:::,", id);
+
     async function loadDatasets() {
       try {
         setLoadingDatasets(true);
@@ -126,7 +128,7 @@ export default function WorkspacePage() {
     
       return (
         <>
-          <Topbar title={workspace.name} subtitle="Datasets: Managed tables and uploaded files"/>
+          <Topbar title={`${workspace.name} — Datasets`} subtitle="Datasets: Managed tables and uploaded files"/>
           <div className="p-6">
 
             <Link
@@ -136,8 +138,8 @@ export default function WorkspacePage() {
               ← Back to workspaces
             </Link>
 
-            <div className="mb-4 flex items-center justify-between">
-              <h1 className="text-xl font-semibold text-white">Datasets</h1>
+            <div className="mb-4 flex items-center justify-end">
+              {/* <h1 className="text-xl font-semibold text-white">Datasets</h1> */}
               
               <UploadDatasetModal 
                 workspaceId={workspace.id}

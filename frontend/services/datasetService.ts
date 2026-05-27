@@ -3,16 +3,16 @@
  * FastAPI: GET /api/v1/datasets, GET /api/v1/datasets/{id}, POST /api/v1/uploads
  */
 
-// import {
-//   MOCK_DATASET_DETAIL,
-//   MOCK_DATASETS,
-// } from "@/lib/mock-data";
-// import type { DatasetDetail, DatasetSummary } from "@/types/dataset";
+import {
+  MOCK_DATASET_DETAIL,
+  MOCK_DATASETS,
+} from "@/lib/mock-data";
+import type { DatasetDetail, DatasetSummary } from "@/types/dataset";
 
-// export async function listDatasets(): Promise<DatasetSummary[]> {
-//   // return apiFetch<DatasetSummary[]>("/datasets");
-//   return MOCK_DATASETS;
-// }
+export async function listDatasets(): Promise<DatasetSummary[]> {
+  // return apiFetch<DatasetSummary[]>("/datasets");
+  return MOCK_DATASETS;
+}
 
 // export async function getDataset(id: string): Promise<DatasetDetail | null> {
 //   // return apiFetch<DatasetDetail>(`/datasets/${id}`);
@@ -39,4 +39,26 @@ export async function renameDataset(datasetId: number, workspaceId: number, name
     method: "PATCH",
     body: JSON.stringify({ name }),
   });
+}
+
+export type Dataset = 
+{
+  id: number,
+  workspace_id: number,
+  name: string,
+  status: string,
+  row_count?: number,
+  column_count?: number,
+  updated_at: string,
+}
+
+export async function listAllDatasets(): Promise<Dataset[]> {
+  const response = await apiFetch(`datasets`, { method: "GET" }); 
+
+  if (!response.ok)
+  {
+    throw new Error("Failed to fetch datasets");
+  }
+
+  return response.json();
 }
