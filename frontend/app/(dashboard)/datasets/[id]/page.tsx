@@ -91,16 +91,27 @@ export default function DatasetDetailPage() {
         <SchemaTable columns={dataset.columns} />
         <DatasetPreviewTable rows={dataset.preview} />
 
-        {chartConfigs.length > 0 && (
-          <div>
-            <h2 className="mb-4 text-lg font-semibold text-slate-900">Recommended charts</h2>
+        <div>
+          <h2 className="mb-4 text-lg font-semibold text-slate-900">Recommended charts</h2>
+          {chartConfigs.length === 0 ? (
+            <p className="text-sm text-slate-500">
+              {isProcessing
+                ? "Chart recommendations will appear when profiling completes."
+                : "No chart recommendations for this dataset."}
+            </p>
+          ) : (
             <div className="grid gap-4 md:grid-cols-2">
-              {chartConfigs.map((chart) => (
-                <ChartCard key={chart.id} chart={chart} />
+              {chartConfigs.map((chart, index) => (
+                <ChartCard
+                  key={chart.id}
+                  chart={chart}
+                  recommendation={dataset.chart_recommendations[index]}
+                  preview={dataset.preview}
+                />
               ))}
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {dataset.ai_explanation && (
           <Card>
