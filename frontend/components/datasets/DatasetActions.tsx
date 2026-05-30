@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { deleteDataset, renameDataset } from "@/services/datasetService";
-import { on } from "events";
 
 type Props = {
-    datasetId: number;
-    workspaceId: number;
+    datasetId: string;
+    workspaceId?: number;
     initialName: string;
     onUpdated: () => void;
 };

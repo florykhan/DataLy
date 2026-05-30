@@ -17,10 +17,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
     try {
       if (mode === "login") {
         await signIn(email, password);
@@ -28,6 +30,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
         await signUp(name, email, password);
       }
       router.push("/workspaces");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -60,6 +64,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "…" : mode === "login" ? "Sign in" : "Sign up"}
           </Button>
+          {error && <p className="text-sm text-red-600">{error}</p>}
         </form>
         <p className="mt-4 text-center text-sm text-slate-500">
           {mode === "login" ? (

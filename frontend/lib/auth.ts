@@ -1,11 +1,11 @@
 /**
- * Auth helpers — placeholder until FastAPI JWT auth is implemented.
- * Future: login via POST /api/v1/auth/login, store token in httpOnly cookie or secure storage.
+ * Auth helpers — JWT via FastAPI /api/auth/*
  */
 
+import { API_BASE_URL } from "@/lib/constants";
 import type { User } from "@/types/auth";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = API_BASE_URL.replace(/\/$/, "");
 
 type LoginResponse = {
   access_token: string;
@@ -34,17 +34,15 @@ export async function getSession(): Promise<User | null> {
     return null;
   }
 
-  return res.json();
+  const data = await res.json();
+  return {
+    id: String(data.id),
+    email: data.email ?? "",
+    name: data.username ?? data.email ?? "",
+  };
 }
 
-const MOCK_USER: User = {
-  id: "user-1",
-  email: "analyst@dataly.dev",
-  name: "Alex Analyst",
-};
-
-
-export async function signIn(_email: string, _password: string, /*_username?: string*/): Promise<User> {
+export async function signIn(_email: string, _password: string): Promise<User> {
   // const formData = new URLSearchParams();
   // const log = (_email ?? _username)!;
   // formData.append("email", log);
@@ -95,10 +93,11 @@ export async function signUp(
   });
 
   if (!res.ok) {
-    throw new Error("Registration failed");
+    const detail = await res.text();
+    throw new Error(detail || "Registration failed");
   }
 
-  return signIn(_email = _email, _password = _password, /*_username = _username*/);
+  return signIn(_email, _password);
 }
 
 export async function signOut(): Promise<void> {

@@ -54,6 +54,7 @@ export const MOCK_DATASET_DETAIL: DatasetDetail = {
     amount: { mean: 412.3, std: 198.4, min: 4.5, max: 9800 },
     region: { unique: 4, top: "West" },
   },
+  missing_values: {},
   chart_recommendations: [
     { chart_type: "bar", x_column: "region", y_column: "amount", reason: "Compare totals by region" },
     { chart_type: "line", x_column: "order_date", y_column: "amount", reason: "Trend over time" },

@@ -1,7 +1,13 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ??
+  "http://localhost:8000/api";
 
-export async function apiFetch(path: string, options: RequestInit = {}) : Promise<Response> {
-  const token = localStorage.getItem("access_token");
+export async function apiFetch(
+  path: string,
+  options: RequestInit = {}
+): Promise<Response> {
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
 
   const isFormData = options.body instanceof FormData;
 
@@ -11,13 +17,14 @@ export async function apiFetch(path: string, options: RequestInit = {}) : Promis
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
+  const url = `${API_BASE}/${path.replace(/^\//, "")}`;
 
-  const response = await fetch(`${API_URL}/${path}`, {
+  const response = await fetch(url, {
     ...options,
     headers,
   });
 
-  if (response.status === 401) {
+  if (response.status === 401 && typeof window !== "undefined") {
     localStorage.removeItem("access_token");
     window.location.href = "/login";
     throw new Error("Unauthorized");

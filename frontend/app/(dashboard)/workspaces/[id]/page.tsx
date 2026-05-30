@@ -1,10 +1,10 @@
 "use client";
 
 import { UploadDatasetModal } from "@/components/modals/UploadDatasetModal";
-import { Topbar, TopbarUploadAction } from "@/components/layout/Topbar";
-// import { listDatasets } from "@/services/datasetService";
+import { Topbar } from "@/components/layout/Topbar";
+import { listDatasets } from "@/services/datasetService";
 import { formatDate, formatNumber } from "@/lib/utils";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -18,177 +18,153 @@ import {
   TableRow,
 } from "@/components/ui/Table";
 import { apiFetch } from "@/services/apiFetch";
-import DatasetActions from "@/components/datasets/DatasetActions";
-
+import type { DatasetSummary } from "@/types/dataset";
 
 type Workspace = {
-    id: number;
-    name: string;
-    status?: string;
+  id: number;
+  name: string;
 };
 
-type Dataset = {
-    id: number;
-    name: string;
-    status: string;
-    row_count?: number | null;
-    column_count?: number | null;
-    updated_at: string;
-}
-
-// const datasets = await listDatasets();
-
-// const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-
 export default function WorkspacePage() {
+  const { id } = useParams();
+  const [workspace, setWorkspace] = useState<Workspace | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    // const router = useRouter();
-    const { id } = useParams();
-    const [workspace, setWorkspace] = useState<Workspace | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+  const [datasets, setDatasets] = useState<DatasetSummary[]>([]);
+  const [loadingDatasets, setLoadingDatasets] = useState(true);
+  const [datasetsError, setDatasetsError] = useState("");
 
-    const [ datasets, setDatasets ] = useState<Dataset[]>([]);
-    const [loadingDatasets, setLoadingDatasets] = useState(true);
-    const [datasetsError, setDatasetsError] = useState("");
+  async function loadDatasets() {
+    try {
+      setLoadingDatasets(true);
+      setDatasetsError("");
+      const data = await listDatasets();
+      setDatasets(data);
+    } catch (err: unknown) {
+      setDatasetsError(
+        err instanceof Error ? err.message : "An error occurred while loading datasets"
+      );
+    } finally {
+      setLoadingDatasets(false);
+    }
+  }
 
-    console.log("PAPAPAPAPAAPAPPAAPPAPAPA:::,", id);
+  useEffect(() => {
+    loadDatasets();
+  }, [id]);
 
-    async function loadDatasets() {
+  useEffect(() => {
+    async function fetchWorkspace() {
       try {
-        setLoadingDatasets(true);
-        setDatasetsError("");
+        const res = await apiFetch(`workspaces/${id}`);
 
-        const res = await apiFetch(`workspaces/${id}/datasets`, {
-          method: "GET",
-        });
-
-        if (!res.ok){
-          const data = await res.json().catch(() => null);
-          throw new Error(data?.detail || "Failed to load datasets");
+        if (!res.ok) {
+          throw new Error(`Failed to fetch workspace: ${res.statusText}`);
         }
 
         const data = await res.json();
-        setDatasets(data);
-      } catch (err: any) {
-        setDatasetsError(err.message || "An error occurred while loading datasets");
+        setWorkspace(data);
+      } catch {
+        setError("Could not load workspace.");
       } finally {
-        setLoadingDatasets(false);
+        setLoading(false);
       }
     }
 
-    useEffect(() => {
-      loadDatasets();
-    }, [id]);
+    fetchWorkspace();
+  }, [id]);
 
-    useEffect(() => {
-        async function fetchWorkspace() {
-            try {
-              const res = await apiFetch(`workspaces/${id}`);
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-slate-500">
+        Loading workspace...
+      </div>
+    );
+  }
 
-              if (!res.ok) {
-                  throw new Error(`Failed to fetch workspace: ${res.statusText}`);
-              }
+  if (error || !workspace) {
+    return (
+      <>
+        <Topbar title="Workspace" subtitle="Your analytics home" />
+        <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+          <p className="text-red-500">{error}</p>
+          <Link href="/workspaces" className="text-blue-600 underline">
+            Back to workspaces
+          </Link>
+        </div>
+      </>
+    );
+  }
 
-              const data = await res.json();
-              setWorkspace(data);
-            } 
-            catch (err) {
-                setError("Could not load workspace.");
-            } 
-            finally {
-                setLoading(false);
-            }
-        }
+  return (
+    <>
+      <Topbar
+        title={`${workspace.name} — Datasets`}
+        subtitle="Datasets: Managed tables and uploaded files"
+      />
+      <div className="p-6">
+        <Link
+          href="/workspaces"
+          className="text-slate-500 hover:text-slate-900 transition"
+        >
+          ← Back to workspaces
+        </Link>
 
-        fetchWorkspace();
-    }, [id]);
+        <div className="mb-4 flex items-center justify-end">
+          <UploadDatasetModal workspaceId={workspace.id} onUploaded={loadDatasets} />
+        </div>
 
-    if (loading) {
-        return (
-          <div className="min-h-screen flex items-center justify-center text-slate-500">
-            Loading workspace...
-          </div>
-        );
-      }
-    
-      if (error || !workspace) {
-        return (
-        <>
-          <Topbar title="Workspace" subtitle="Your analytics home" />
-          <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-            <p className="text-red-500">{error}</p>
-            <Link href="/workspaces" className="text-blue-600 underline">
-              Back to workspaces
-            </Link>
-          </div>
-        </>
-        );
-      }
-    
-      return (
-        <>
-          <Topbar title={`${workspace.name} — Datasets`} subtitle="Datasets: Managed tables and uploaded files"/>
-          <div className="p-6">
+        {loadingDatasets && (
+          <p className="mb-3 text-sm text-slate-400">Loading datasets...</p>
+        )}
 
-            <Link
-              href="/workspaces"
-              className="text-slate-500 hover:text-slate-900 transition"
-            >
-              ← Back to workspaces
-            </Link>
+        {datasetsError && <p className="mb-3 text-sm text-red-400">{datasetsError}</p>}
 
-            <div className="mb-4 flex items-center justify-end">
-              {/* <h1 className="text-xl font-semibold text-white">Datasets</h1> */}
-              
-              <UploadDatasetModal 
-                workspaceId={workspace.id}
-                onUploaded={loadDatasets}
-              />
-            </div>
-
-            {loadingDatasets && (
-              <p className="mb-3 text-sm text-slate-400">Loading datasets...</p>
-            )}
-
-            {datasetsError && (
-              <p className="mb-3 text-sm text-red-400">{datasetsError}</p>
-            )}
-
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableHeaderCell>Name</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell>Rows</TableHeaderCell>
-                  <TableHeaderCell>Columns</TableHeaderCell>
-                  <TableHeaderCell>Updated</TableHeaderCell>
-                  <TableHeaderCell>Actions</TableHeaderCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {datasets.map((ds) => (
-                  <TableRow key={ds.id}>
-                    <TableCell>
-                      <Link href={`/datasets/${ds.id}`} className="font-medium text-brand hover:underline">
-                        {ds.name}
-                      </Link>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={ds.status === "ready" ? "success" : ds.status === "failed" ? "error" : "warning"}>
-                        {ds.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>{ds.row_count != null ? formatNumber(ds.row_count) : "—"}</TableCell>
-                    <TableCell>{ds.column_count ?? "—"}</TableCell>
-                    <TableCell>{ds.updated_at ? formatDate(ds.updated_at) : "—"}</TableCell>
-                    <TableCell><DatasetActions datasetId={ds.id} workspaceId={workspace.id} initialName={ds.name} onUpdated={loadDatasets}/></TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        </>
-      
-      );
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Name</TableHeaderCell>
+              <TableHeaderCell>Status</TableHeaderCell>
+              <TableHeaderCell>Rows</TableHeaderCell>
+              <TableHeaderCell>Columns</TableHeaderCell>
+              <TableHeaderCell>Updated</TableHeaderCell>
+              <TableHeaderCell>Actions</TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {datasets.map((ds) => (
+              <TableRow key={ds.id}>
+                <TableCell>
+                  <Link
+                    href={`/datasets/${ds.id}`}
+                    className="font-medium text-brand hover:underline"
+                  >
+                    {ds.name}
+                  </Link>
+                </TableCell>
+                <TableCell>
+                  <Badge
+                    variant={
+                      ds.status === "ready"
+                        ? "success"
+                        : ds.status === "failed"
+                          ? "error"
+                          : "warning"
+                    }
+                  >
+                    {ds.status}
+                  </Badge>
+                </TableCell>
+                <TableCell>{ds.row_count != null ? formatNumber(ds.row_count) : "—"}</TableCell>
+                <TableCell>{ds.column_count ?? "—"}</TableCell>
+                <TableCell>{formatDate(ds.updated_at)}</TableCell>
+                <TableCell className="text-slate-400">—</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </>
+  );
 }

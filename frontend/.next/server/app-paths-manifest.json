@@ -1,10 +1,10 @@
 {
-  "/(dashboard)/dashboards/page": "app/(dashboard)/dashboards/page.js",
-  "/(dashboard)/settings/page": "app/(dashboard)/settings/page.js",
-  "/(dashboard)/jobs/page": "app/(dashboard)/jobs/page.js",
-  "/(dashboard)/ai-chat/page": "app/(dashboard)/ai-chat/page.js",
-  "/(dashboard)/sql-lab/page": "app/(dashboard)/sql-lab/page.js",
-  "/(dashboard)/datasets/upload/page": "app/(dashboard)/datasets/upload/page.js",
+  "/(auth)/signup/page": "app/(auth)/signup/page.js",
+  "/(dashboard)/workspaces/page": "app/(dashboard)/workspaces/page.js",
   "/(dashboard)/datasets/page": "app/(dashboard)/datasets/page.js",
-  "/(dashboard)/workspace/page": "app/(dashboard)/workspace/page.js"
+  "/(dashboard)/datasets/upload/page": "app/(dashboard)/datasets/upload/page.js",
+  "/(dashboard)/datasets/[id]/page": "app/(dashboard)/datasets/[id]/page.js",
+  "/(dashboard)/dashboards/page": "app/(dashboard)/dashboards/page.js",
+  "/(dashboard)/dashboards/[id]/page": "app/(dashboard)/dashboards/[id]/page.js",
+  "/(dashboard)/sql-lab/page": "app/(dashboard)/sql-lab/page.js"
 }

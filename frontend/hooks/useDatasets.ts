@@ -7,12 +7,16 @@ import type { DatasetDetail, DatasetSummary } from "@/types/dataset";
 export function useDatasets() {
   const [datasets, setDatasets] = useState<DatasetSummary[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    listDatasets().then(setDatasets).finally(() => setLoading(false));
+    listDatasets()
+      .then(setDatasets)
+      .catch((e) => setError(e instanceof Error ? e.message : "Error"))
+      .finally(() => setLoading(false));
   }, []);
 
-  return { datasets, loading };
+  return { datasets, loading, error };
 }
 
 export function useDataset(id: string) {
@@ -20,20 +24,37 @@ export function useDataset(id: string) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const refresh = useCallback(() => {
-    setLoading(true);
-    getDataset(id)
-      .then((d) => {
+  const refresh = useCallback(
+    async (silent = false) => {
+      if (!id) return;
+      if (!silent) setLoading(true);
+      try {
+        const d = await getDataset(id);
         if (!d) setError("Dataset not found");
-        else setDataset(d);
-      })
-      .catch((e) => setError(e instanceof Error ? e.message : "Error"))
-      .finally(() => setLoading(false));
-  }, [id]);
+        else {
+          setError(null);
+          setDataset(d);
+        }
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Error");
+      } finally {
+        if (!silent) setLoading(false);
+      }
+    },
+    [id]
+  );
 
   useEffect(() => {
     refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    if (!dataset) return;
+    if (dataset.status === "ready" || dataset.status === "failed") return;
+
+    const interval = setInterval(() => refresh(true), 2000);
+    return () => clearInterval(interval);
+  }, [dataset?.status, refresh]);
 
   return { dataset, loading, error, refresh };
 }

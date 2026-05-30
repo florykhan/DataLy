@@ -29,6 +29,7 @@ export interface DatasetDetail extends DatasetSummary {
   preview: Record<string, unknown>[];
   columns: ColumnInfo[];
   summary_stats: Record<string, unknown>;
+  missing_values: Record<string, unknown>;
   chart_recommendations: ChartRecommendation[];
   ai_explanation?: string | null;
 }
