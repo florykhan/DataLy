@@ -14,6 +14,8 @@ htmlcov/
 node_modules/
 dist/
 build/
+frontend/.next/
+frontend/out/
 *.local
 
 # Data lake — ignore user uploads; keep committed sample data under raw/test/

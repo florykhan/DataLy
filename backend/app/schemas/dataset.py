@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class DatasetUploadResponse(BaseModel):
@@ -22,6 +22,10 @@ class DatasetSummary(BaseModel):
     column_count: int | None = None
     upload_time: datetime
     completed_at: datetime | None = None
+
+
+class DatasetCreate(BaseModel):
+    name: str
 
 
 class ColumnInfo(BaseModel):
@@ -56,3 +60,13 @@ class DatasetDetail(DatasetSummary):
     processed_path: str | None = None
     profile: DatasetProfile | None = None
     ai_summary: str | None = None
+
+
+# Legacy auth/workspace routes (integer IDs) — align with pipeline model in a follow-up
+class DatasetResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    name: str
+    file_path: str
+    status: str

@@ -9,7 +9,7 @@ import json
 from datetime import datetime, timezone
 from typing import Any
 
-from app.core.config import settings
+from app.config import settings
 from app.utils.logging import get_logger
 
 logger = get_logger(__name__)

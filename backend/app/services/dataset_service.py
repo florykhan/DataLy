@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from fastapi import BackgroundTasks, UploadFile
 from sqlalchemy.orm import Session
 
-from app.core.config import settings
+from app.config import settings
 from app.models.dataset import Dataset
 from app.pipeline.workers.dataset_worker import process_dataset
 from app.schemas.dataset import (

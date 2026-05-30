@@ -42,13 +42,13 @@ sequenceDiagram
 
 ```
 DataLy/
-├── backend/          # FastAPI, pipeline, services
+├── backend/          # FastAPI, pipeline, auth, services
 ├── frontend/         # Next.js App Router + Tailwind
 ├── data_lake/        # Local raw / processed / curated zones
 ├── data/             # Legacy dev samples (optional)
-├── docs/
-├── infra/docker/     # Kafka, Spark, Airflow, Postgres notes
-├── scripts/
+├── docs/             # Architecture, API, planning notes
+├── infra/            # Docker and deployment assets
+├── scripts/          # Dev and ops helper scripts
 └── docker-compose.yml
 ```
 
@@ -82,6 +82,28 @@ uvicorn app.main:app --reload
 
 Use `KAFKA_ENABLED=false` and `INLINE_PROCESSING=true` in `.env`.
 
+### Full stack (backend + frontend)
+
+```bash
+# Backend
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python -m app.db.create_tables
+uvicorn app.main:app --reload --port 8000
+
+# Frontend (separate terminal)
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev
+# http://localhost:3000
+
+# Or with Docker
+docker compose up --build
+```
+
 ### Backend + Kafka
 
 ```bash
@@ -113,8 +135,9 @@ The Next.js app under `frontend/` will call:
 - `GET /api/datasets`, `GET /api/datasets/{id}`
 - `GET /api/datasets/{id}/profile`, `/charts`
 - `GET /api/jobs`
+- `POST /api/auth/register`, `POST /api/auth/login`
 
-Set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api` and replace mock services in `frontend/services/`.
+Set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api`.
 
 ## Team split (suggested)
 

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy.orm import Session
 
-from app.core.config import settings
+from app.config import settings
 from app.db import session as db_session
 from app.models.dataset import Dataset
 from app.models.job import Job

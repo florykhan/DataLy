@@ -9,7 +9,7 @@ Local data lake layout (MVP — free, no cloud):
 from pathlib import Path
 from typing import BinaryIO
 
-from app.core.config import settings
+from app.config import settings
 from app.utils.file_utils import safe_filename
 
 

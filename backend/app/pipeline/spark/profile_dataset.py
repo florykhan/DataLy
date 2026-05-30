@@ -1,6 +1,4 @@
 """
-Batch profiling job — PySpark when available, pandas fallback for local dev without Spark.
-
 Writes: data_lake/processed/{dataset_id}/profile.json
 """
 
@@ -10,7 +8,7 @@ from typing import Any
 
 import pandas as pd
 
-from app.core.config import settings
+from app.config import settings
 from app.pipeline.spark.chart_recommender import recommend_charts
 from app.pipeline.spark.schema_inference import infer_columns_pandas, spark_dtype_to_label
 from app.pipeline.spark.stats_calculator import (
