@@ -92,5 +92,6 @@ def login_for_access_token(
 def get_me(current_user: User = Depends(get_current_user)):
     return {
         "id": current_user.id,
-        "username": current_user.username
+        "username": current_user.username,
+        "email": current_user.email,
     }
