@@ -30,7 +30,6 @@ export function useDataset(id: string) {
       if (!silent) setLoading(true);
       try {
         const d = await getDataset(id);
-        console.log("useDataset => d : ", d);
         if (!d) setError("Dataset not found");
         else {
           setError(null);

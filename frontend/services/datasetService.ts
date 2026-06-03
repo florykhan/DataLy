@@ -130,7 +130,6 @@ export async function listAllDatasets(): Promise<Dataset[]> {
 
 export async function getDataset(id: string): Promise<DatasetDetail | null> {
   const res = await apiFetch(`datasets/${id}`);
-  console.log("BEBRINKI : ", res.status);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(await parseError(res, "Failed to fetch dataset"));
   const data: BackendDatasetDetail = await res.json();
@@ -139,6 +138,7 @@ export async function getDataset(id: string): Promise<DatasetDetail | null> {
 
 export async function getDatasetProfile(id: number): Promise<BackendProfile | null> {
   const res = await apiFetch(`datasets/${id}/profile`);
+  console.log("getDatasetProfile response:", res);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(await parseError(res, "Failed to fetch profile"));
   return res.json();
@@ -146,6 +146,7 @@ export async function getDatasetProfile(id: number): Promise<BackendProfile | nu
 
 export async function getDatasetCharts(id: number): Promise<ChartRecommendation[]> {
   const res = await apiFetch(`datasets/${id}/charts`);
+  console.log("getDatasetCharts response:", res);
   if (res.status === 404) return [];
   if (!res.ok) throw new Error(await parseError(res, "Failed to fetch charts"));
   return res.json();
