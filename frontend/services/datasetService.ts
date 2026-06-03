@@ -12,14 +12,14 @@ import type {
 import { apiFetch } from "./apiFetch";
 
 interface BackendDatasetSummary {
-  id: number;
+  id: string;
   workspace_id: number,
   user_id: number;
   name: string;
   original_filename: string;
   status: string;
-  row_count?: number,
-  column_count?: number,
+  row_count: number | null,
+  column_count: number | null,
   upload_time: string;
   completed_at: string | null;
 }
@@ -118,11 +118,19 @@ export async function listDatasets(): Promise<DatasetSummary[]> {
 // export type Dataset = DatasetSummary;
 
 export async function listAllDatasets(): Promise<Dataset[]> {
-  return listDatasets();
+  const response = await apiFetch(`datasets`, { method: "GET" }); 
+
+  if (!response.ok)
+  {
+    throw new Error("Failed to fetch datasets");
+  }
+
+  return response.json();
 }
 
-export async function getDataset(id: number): Promise<DatasetDetail | null> {
+export async function getDataset(id: string): Promise<DatasetDetail | null> {
   const res = await apiFetch(`datasets/${id}`);
+  console.log("BEBRINKI : ", res.status);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(await parseError(res, "Failed to fetch dataset"));
   const data: BackendDatasetDetail = await res.json();
@@ -160,12 +168,12 @@ export async function uploadDataset(file: File): Promise<{ dataset_id: string }>
   return { dataset_id: data.dataset_id };
 }
 
-export async function deleteDataset(datasetId: number, workspaceId: number)
+export async function deleteDataset(datasetId: string, workspaceId: number)
 {
   return apiFetch(`workspaces/${workspaceId}/datasets/${datasetId}`, { method: "DELETE" });
 }
 
-export async function renameDataset(datasetId: number, workspaceId: number, name: string)
+export async function renameDataset(datasetId: string, workspaceId: number, name: string)
 {
   return apiFetch(`workspaces/${workspaceId}/datasets/${datasetId}`, {
     method: "PATCH",

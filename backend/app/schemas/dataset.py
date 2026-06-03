@@ -15,7 +15,7 @@ class DatasetUploadResponse(BaseModel):
 class DatasetSummary(BaseModel):
     id: str
     name: str
-    owner_id: str
+    user_id: str
     original_filename: str
     status: str
     row_count: int | None = None
@@ -56,6 +56,9 @@ class DatasetProfile(BaseModel):
 
 
 class DatasetDetail(DatasetSummary):
+    workspace_id: int
+    user_id: int
+    name: str
     file_path: str
     processed_path: str | None = None
     profile: DatasetProfile | None = None
@@ -67,6 +70,8 @@ class DatasetResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
+    workspace_id: int
+    user_id: int
     name: str
     file_path: str
     status: str

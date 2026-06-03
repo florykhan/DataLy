@@ -15,26 +15,26 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiFetch<T>(
-  path: string,
-  options?: RequestInit
-): Promise<T> {
-  const url = `${API_BASE_URL}${path}`;
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options?.headers,
-      // Authorization: `Bearer ${token}` - wire from auth.ts when JWT is ready
-    },
-  });
+// export async function apiFetch<T>(
+//   path: string,
+//   options?: RequestInit
+// ): Promise<T> {
+//   const url = `${API_BASE_URL}${path}`;
+//   const res = await fetch(url, {
+//     ...options,
+//     headers: {
+//       "Content-Type": "application/json",
+//       ...options?.headers,
+//       // Authorization: `Bearer ${token}` - wire from auth.ts when JWT is ready
+//     },
+//   });
 
-  if (!res.ok) {
-    throw new ApiError(`API ${res.status}: ${res.statusText}`, res.status);
-  }
+//   if (!res.ok) {
+//     throw new ApiError(`API ${res.status}: ${res.statusText}`, res.status);
+//   }
 
-  return res.json() as Promise<T>;
-}
+//   return res.json() as Promise<T>;
+// }
 
 /** FastAPI: POST /api/v1/uploads - multipart CSV upload */
 export async function uploadCsv(_file: File): Promise<{ dataset_id: string }> {

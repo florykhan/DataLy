@@ -15,6 +15,6 @@ python ../scripts/generate_sample_datasets.py
 Upload via API:
 
 ```bash
-curl -X POST http://localhost:8000/api/datasets/upload \
+curl -X POST http://localhost:8000/datasets/upload \
   -F "file=@data_lake/raw/test/sales.csv"
 ```

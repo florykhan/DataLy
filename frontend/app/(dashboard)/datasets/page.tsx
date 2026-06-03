@@ -113,13 +113,13 @@ export default function DatasetsPage() {
                 <TableRow key={ds.id}>
                   <TableCell>
                     <Link
-                      href={`/datasets/${ds.id}`}
+                      href={`datasets/${ds.id}`}
                       className="font-medium text-brand hover:underline"
                     >
                       {ds.name}
                     </Link>
                   </TableCell>
-                  <TableCell className="text-slate-500">—</TableCell>
+                  <TableCell className="text-slate-500">{ds.workspace_id}</TableCell>
                   <TableCell>
                     <Badge
                       variant={

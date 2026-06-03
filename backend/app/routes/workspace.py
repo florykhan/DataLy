@@ -6,6 +6,7 @@ from app.models.user import User
 from app.models.workspace import Workspace
 from app.schemas.workspace import WorkspaceCreate, WorkspaceResponse
 from app.dependencies.auth import get_current_user
+from app.routes.datasets import router as datasets_router
 router = APIRouter()
 
 @router.post(
@@ -109,3 +110,9 @@ def delete_workspace(
     db.commit()
 
     return {"message": "Workspace deleted successfully"}
+
+router.include_router(
+    datasets_router,
+    prefix="/{workspace_id}/datasets",
+    tags=[]
+)

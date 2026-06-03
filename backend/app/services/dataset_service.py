@@ -1,7 +1,7 @@
 import json
 from datetime import datetime, timezone
 
-from fastapi import BackgroundTasks, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, status, File, Form, UploadFile
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -18,8 +18,19 @@ from app.schemas.dataset import (
 from app.services.ai_summary_service import generate_summary_from_json
 from app.services.kafka_service import publish_dataset_uploaded
 from app.services.storage_service import get_data_lake
-from app.utils.helpers import new_dataset_id
+# from app.utils.helpers import new_dataset_id
 from app.utils.logging import get_logger
+from sqlalchemy.orm import Session
+from pathlib import Path
+import csv
+import uuid
+
+from app.schemas.dataset import DatasetCreate, DatasetResponse
+from app.db.session import get_db
+from app.models.dataset import Dataset
+from app.dependencies.auth import get_current_user
+from app.models.workspace import Workspace
+from app.models.user import User
 
 logger = get_logger(__name__)
 
@@ -28,7 +39,7 @@ def _to_summary(d: Dataset) -> DatasetSummary:
     return DatasetSummary(
         id=d.id,
         name=d.name,
-        owner_id=d.owner_id,
+        user_id=d.user_id,
         original_filename=d.original_filename,
         status=d.status,
         row_count=d.row_count,
@@ -60,49 +71,76 @@ def _load_profile(d: Dataset) -> DatasetProfile | None:
 
 class DatasetService:
     @staticmethod
-    def upload(
-        db: Session,
-        file: UploadFile,
-        owner_id: str = "local-user",
-        background_tasks: BackgroundTasks | None = None,
-    ) -> DatasetUploadResponse:
-        dataset_id = new_dataset_id()
-        lake = get_data_lake()
-        rel_path = lake.save_raw_upload(dataset_id, file.filename or "upload.csv", file.file)
+    # def upload(
+    #     workspace_id: int,
+    #     file: UploadFile = File(...),
+    #     name: str | None = Form(default=None),
+    #     db: Session = Depends(get_db),
+    #     current_user: User = Depends(get_current_user)
+    # ) -> DatasetUploadResponse:
 
-        name = (file.filename or "dataset").rsplit(".", 1)[0]
-        dataset = Dataset(
-            id=dataset_id,
-            owner_id=owner_id,
-            name=name,
-            original_filename=file.filename or "upload.csv",
-            file_path=rel_path,
-            status="uploaded",
-            upload_time=datetime.now(timezone.utc),
-        )
-        db.add(dataset)
-        db.commit()
-        db.refresh(dataset)
+    #     workspace = db.query(Workspace).filter(
+    #         Workspace.id == workspace_id,
+    #         Workspace.owner_id == current_user.id
+    #     ).first()
 
-        published = publish_dataset_uploaded(dataset_id, rel_path, owner_id)
+    #     if not workspace:
+    #         raise HTTPException(
+    #             status_code=status.HTTP_404_NOT_FOUND,
+    #             detail="Workspace not found"
+    #         )
+        
+    #     original_filename = Path(file.filename or "").name
 
-        if settings.INLINE_PROCESSING and background_tasks is not None:
-            background_tasks.add_task(process_dataset, dataset_id)
-        elif not published and background_tasks is not None:
-            background_tasks.add_task(process_dataset, dataset_id)
+    #     if not original_filename:
+    #         raise HTTPException(
+    #             status_code=status.HTTP_400_BAD_REQUEST,
+    #             detail="Filename missing"
+    #         )
 
-        return DatasetUploadResponse(
-            dataset_id=dataset_id,
-            filename=dataset.original_filename,
-            status=dataset.status,
-            file_path=rel_path,
-        )
+    #     if Path(original_filename).suffix.lower() not in (".csv", ".json"):
+    #         raise HTTPException(
+    #             status_code=status.HTTP_400_BAD_REQUEST,
+    #             detail="Only CSV and JSON files are allowed"
+    #         )
+
+    #     dataset_id = str(uuid.uuid4())
+    #     lake = get_data_lake()
+    #     rel_path = lake.save_raw_upload(dataset_id, file.filename or "upload.csv", file.file)
+
+    #     name = (file.filename or "dataset").rsplit(".", 1)[0]
+    #     dataset = Dataset(
+    #         id=dataset_id,
+    #         workspace_id=workspace_id,
+    #         user_id=current_user.id,
+    #         name=name or Path(original_filename).stem,
+    #         original_filename=original_filename or "upload",
+    #         file_path=str(rel_path),
+    #         status="uploaded",
+    #         upload_time=datetime.now(timezone.utc),
+    #     )
+        
+    #     try:
+    #         db.add(dataset)
+    #         db.commit()
+    #         db.refresh(dataset)
+    #     except Exception:
+    #         raise
+
+    #     published = publish_dataset_uploaded(dataset_id, rel_path, str(current_user.id))
+
+    #     return DatasetUploadResponse(
+    #         dataset_id=dataset_id,
+    #         filename=dataset.original_filename,
+    #         status=dataset.status,
+    #         file_path=rel_path,
+    #     )
 
     @staticmethod
     def list_datasets(db: Session, owner_id: str | None = None) -> list[DatasetSummary]:
         q = db.query(Dataset).order_by(Dataset.upload_time.desc())
         if owner_id:
-            q = q.filter(Dataset.owner_id == owner_id)
+            q = q.filter(Dataset.user_id == owner_id)
         return [_to_summary(d) for d in q.all()]
 
     @staticmethod

@@ -5,7 +5,7 @@ import { deleteDataset, renameDataset } from "@/services/datasetService";
 
 type Props = {
     datasetId: string;
-    workspaceId?: number;
+    workspaceId: number;
     initialName: string;
     onUpdated: () => void;
 };

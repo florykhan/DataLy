@@ -3,12 +3,14 @@
 export type DatasetStatus = "pending" | "processing" | "ready" | "failed";
 
 export interface DatasetSummary {
-  id: string;
-  name: string;
+
+  id: string,
+  workspace_id: number,
+  name: string,
   status: DatasetStatus;
-  row_count: number | null;
-  column_count: number | null;
-  updated_at: string;
+  row_count: number | null,
+  column_count: number | null,
+  updated_at: string,
 }
 
 export interface ColumnInfo {
