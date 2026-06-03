@@ -18,11 +18,14 @@ frontend/.next/
 frontend/out/
 *.local
 
-# Data (keep structure, ignore user uploads)
-data/uploads/*
-!data/uploads/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
+# Data lake — ignore user uploads; keep committed sample data under raw/test/
+data_lake/raw/**
+!data_lake/raw/test/
+!data_lake/raw/test/**
+data_lake/processed/**/*
+!data_lake/processed/.gitkeep
+data_lake/curated/**/*
+!data_lake/curated/.gitkeep
 
 # OS / IDE
 .DS_Store
@@ -36,3 +39,6 @@ logs/
 
 # Docker
 .docker/
+
+# Personal local notes (not for repo)
+backend/app/pipeline/spark/README.md

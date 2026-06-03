@@ -1,6 +1,5 @@
 """
-Application settings loaded from environment variables.
-Central place for DB, storage, auth, Redis, and AI configuration.
+Application settings — DB, data lake, Kafka, Spark, Airflow, auth, AI.
 """
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -14,12 +13,28 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/dataly"
 
-    JWT_SECRET_KEY: str
-    ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int
+    # Local data lake (MVP). Future: s3:// or abfs://
+    DATA_LAKE_ROOT: str = "../data_lake"
 
-    STORAGE_BACKEND: str = "local"
-    STORAGE_LOCAL_ROOT: str = "../data"
+    # Kafka (local). Future cloud equivalent: Amazon Kinesis — not used in MVP.
+    KAFKA_ENABLED: bool = True
+    KAFKA_BOOTSTRAP_SERVERS: str = "localhost:9092"
+    KAFKA_TOPIC_DATASET_UPLOADED: str = "dataset.uploaded"
+
+    # Spark batch profiling
+    SPARK_ENABLED: bool = True
+    SPARK_MASTER: str = "local[*]"
+    SPARK_APP_NAME: str = "dataly-profile"
+
+    # Phase 2: Airflow orchestration (optional locally)
+    AIRFLOW_ENABLED: bool = False
+
+    # Process uploads inline when Kafka/worker not running (dev convenience)
+    INLINE_PROCESSING: bool = True
+
+    JWT_SECRET_KEY: str = "change-me"
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     CORS_ORIGINS: list[str] = [
         "http://localhost:3000",
@@ -28,6 +43,7 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
     ]
 
+    # AI summary (metadata only — never send full CSV to LLM)
     # REDIS_URL: str | None = None
     # OPENAI_API_KEY: str | None = None
 

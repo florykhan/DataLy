@@ -1,12 +1,72 @@
-from pydantic import BaseModel
+from datetime import datetime
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class DatasetUploadResponse(BaseModel):
+    dataset_id: str
+    filename: str
+    status: str
+    file_path: str
+    message: str = "Upload received; processing started"
+
+
+class DatasetSummary(BaseModel):
+    id: str
+    name: str
+    owner_id: str
+    original_filename: str
+    status: str
+    row_count: int | None = None
+    column_count: int | None = None
+    upload_time: datetime
+    completed_at: datetime | None = None
+
 
 class DatasetCreate(BaseModel):
     name: str
 
+
+class ColumnInfo(BaseModel):
+    name: str
+    dtype: str
+    missing_count: int = 0
+    missing_pct: float = 0.0
+
+
+class ChartRecommendation(BaseModel):
+    chart_type: str
+    x_column: str | None = None
+    y_column: str | None = None
+    reason: str = ""
+
+
+class DatasetProfile(BaseModel):
+    dataset_id: str
+    row_count: int
+    column_count: int
+    columns: list[ColumnInfo] = Field(default_factory=list)
+    summary_stats: dict[str, Any] = Field(default_factory=dict)
+    categorical_summaries: dict[str, Any] = Field(default_factory=dict)
+    missing_values: dict[str, Any] = Field(default_factory=dict)
+    preview: list[dict[str, Any]] = Field(default_factory=list)
+    chart_recommendations: list[ChartRecommendation] = Field(default_factory=list)
+    processed_path: str | None = None
+
+
+class DatasetDetail(DatasetSummary):
+    file_path: str
+    processed_path: str | None = None
+    profile: DatasetProfile | None = None
+    ai_summary: str | None = None
+
+
+# Legacy auth/workspace routes (integer IDs) — align with pipeline model in a follow-up
 class DatasetResponse(BaseModel):
-    id: int
-    workspace_id: int
-    user_id: int
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
     name: str
     file_path: str
     status: str

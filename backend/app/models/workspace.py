@@ -2,7 +2,7 @@ from sqlalchemy import Integer, String, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
 
-from app.db.session import Base
+from app.db.base import Base
 
 class Workspace(Base):
     __tablename__ = "workspaces"

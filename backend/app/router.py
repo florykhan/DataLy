@@ -1,11 +1,6 @@
 from fastapi import APIRouter
 
-from app.routes import (
-    workspace,
-    db_check,
-    auth,
-    all_datasets
-)
+from app.routes import auth, db_check, workspace
 
 api_router = APIRouter()
 
@@ -24,11 +19,5 @@ api_router.include_router(
 api_router.include_router(
     workspace.router,
     prefix="/workspaces",
-    tags=[]
-)
-
-api_router.include_router(
-    all_datasets.router,
-    prefix="/datasets",
-    tags=[]
+    tags=[],
 )

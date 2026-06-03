@@ -1,18 +1,18 @@
 """
-DataLy FastAPI application entrypoint.
-Mounts API routers; does not contain business logic.
+DataLy FastAPI entrypoint — ingestion API and analytics metadata.
 """
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.router import api_router
+from app.api.router import api_router as pipeline_router
 from app.config import settings
+from app.router import api_router as platform_router
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="DataLy analytics platform API",
-    version="0.1.0",
+    description="DataLy data platform API — ingestion, lake storage, batch profiling",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -23,9 +23,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(api_router)
+# Pipeline: datasets upload/profile, jobs, health
+app.include_router(pipeline_router, prefix="/api")
+# Auth, workspaces, db-check (workspace-scoped dataset CRUD is separate from pipeline)
+app.include_router(platform_router, prefix="/api")
 
 
 @app.get("/")
 def root():
-    return {"app": settings.APP_NAME, "status": "ok"}
+    return {
+        "app": settings.APP_NAME,
+        "status": "ok",
+        "docs": "/docs",
+        "api": "/api",
+    }
