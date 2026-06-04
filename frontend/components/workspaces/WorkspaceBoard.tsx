@@ -153,7 +153,7 @@ export function WorkspaceBoard()
                         </p>
                     </div>
 
-                    <CreateWorkspaceBtn onCreated={loadWorkspaces}/>
+                    {/* <CreateWorkspaceBtn onCreated={loadWorkspaces}/> */}
                 </div>
 
                 {isCreating && (

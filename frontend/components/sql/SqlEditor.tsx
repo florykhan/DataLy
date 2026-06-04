@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 
-const DEFAULT_SQL = `-- SQL Lab (skeleton)
+const DEFAULT_SQL = `-- SQL Editor (skeleton)
 -- Future: execute against warehouse via FastAPI
 
 SELECT region, SUM(amount) AS revenue

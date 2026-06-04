@@ -166,7 +166,7 @@ export default function WorkspacePage() {
                       </Link>
                     </TableCell>
                     <TableCell>
-                      <Badge variant={ds.status === "ready" ? "success" : ds.status === "failed" ? "error" : "warning"}>
+                      <Badge variant={ds.status === "completed" ? "success" : ds.status === "failed" ? "error" : "warning"}>
                         {ds.status}
                       </Badge>
                     </TableCell>

@@ -39,7 +39,7 @@ interface BackendProfile {
 
 export type Dataset = 
 {
-  id: number,
+  id: string,
   workspace_id: number,
   name: string,
   status: string,

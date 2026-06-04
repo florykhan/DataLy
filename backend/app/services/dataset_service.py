@@ -1,10 +1,9 @@
 import json
-from datetime import datetime, timezone
+import os
+import re
 
-from fastapi import APIRouter, Depends, HTTPException, status, File, Form, UploadFile
 from sqlalchemy.orm import Session
 
-from app.config import settings
 from app.models.dataset import Dataset
 from app.pipeline.workers.dataset_worker import process_dataset
 from app.schemas.dataset import (
@@ -174,3 +173,17 @@ class DatasetService:
         if not profile:
             return []
         return profile.chart_recommendations
+    
+    @staticmethod
+    def make_safe_tablename(dataset_name: str, dataset_id: int):
+        name_wo_ext = os.path.splitext(dataset_name)[0]
+        safe_name = re.sub(r"[^a-zA-Z0-9_]", "_", name_wo_ext).lower()
+        safe_name = re.sub(r"_+", "_", safe_name).strip("_")
+
+        if not safe_name:
+            safe_name = "dataset"
+
+        if safe_name[0].isdigit():
+            safe_name = f"ds_{safe_name}"
+
+        return f"{safe_name}_{dataset_id}"

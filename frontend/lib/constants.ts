@@ -13,7 +13,7 @@ export const DASHBOARD_NAV: {
   { label: "Datasets", href: "/datasets", icon: "database" },
   // { label: "Upload", href: "/datasets/upload", icon: "upload" },
   { label: "Dashboards", href: "/dashboards", icon: "bar-chart-3", section: "Analytics" },
-  { label: "SQL Lab", href: "/sql-lab", icon: "terminal" },
+  { label: "SQL Editor", href: "/sql-editor", icon: "terminal" },
   { label: "AI Chat", href: "/ai-chat", icon: "sparkles" },
   { label: "Jobs", href: "/jobs", icon: "list-todo", section: "Operations" },
   { label: "Settings", href: "/settings", icon: "settings" },

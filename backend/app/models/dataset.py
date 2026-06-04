@@ -15,6 +15,7 @@ class Dataset(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
 
     name: Mapped[str] = mapped_column(String(255), nullable=False)
+    table_name: Mapped[str] = mapped_column(String(255), nullable=False)
     original_filename: Mapped[str] = mapped_column(String(512))
     file_path: Mapped[str] = mapped_column(String(1024))
     processed_path: Mapped[str | None] = mapped_column(String(1024), nullable=True)

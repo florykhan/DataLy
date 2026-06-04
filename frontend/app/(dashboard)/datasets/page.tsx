@@ -123,7 +123,7 @@ export default function DatasetsPage() {
                   <TableCell>
                     <Badge
                       variant={
-                        ds.status === "ready"
+                        ds.status === "completed"
                           ? "success"
                           : ds.status === "failed"
                             ? "error"
@@ -136,7 +136,7 @@ export default function DatasetsPage() {
                   <TableCell>{ds.row_count != null ? formatNumber(ds.row_count) : "—"}</TableCell>
                   <TableCell>{ds.column_count ?? "—"}</TableCell>
                   <TableCell>{formatDate(ds.updated_at)}</TableCell>
-                  <TableCell className="text-slate-400">—</TableCell>
+                  <TableCell className="text-slate-400"><DatasetActions datasetId={ds.id} workspaceId={ds.workspace_id} initialName={ds.name} onUpdated={fetchDatasets}/></TableCell>
                 </TableRow>
               ))}
             </TableBody>

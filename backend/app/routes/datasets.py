@@ -15,7 +15,7 @@ from app.schemas.dataset import (
     DatasetResponse
 )
 from app.services.kafka_service import publish_dataset_uploaded
-from app.services.dataset_service import DatasetService
+from app.services.dataset_service import DatasetService as DS
 from app.services.storage_service import get_data_lake
 from app.dependencies.auth import get_current_user
 from app.models.workspace import Workspace
@@ -65,16 +65,19 @@ async def upload_dataset(
                 detail="Only CSV and JSON files are allowed"
             )
 
-        dataset_id = str(uuid.uuid4())
+        dataset_id = str(uuid.uuid4().hex)
         lake = get_data_lake()
         rel_path = lake.save_raw_upload(dataset_id, file.filename or "upload.csv", file.file)
 
         name = (file.filename or "dataset").rsplit(".", 1)[0]
+        table_name = DS.make_safe_tablename(name, dataset_id)
+
         dataset = Dataset(
             id=dataset_id,
             workspace_id=workspace_id,
             user_id=current_user.id,
             name=name or Path(original_filename).stem,
+            table_name=table_name,
             original_filename=original_filename or "upload",
             file_path=str(rel_path),
             status="uploaded",
@@ -119,7 +122,7 @@ def get_my_datasets(
 
 @router.get("/{dataset_id}/profile", response_model=DatasetProfile, tags=["Datasets"])
 def get_dataset_profile(dataset_id: str, db: Session = Depends(get_db)):
-    profile = DatasetService.get_profile(db, dataset_id)
+    profile = DS.get_profile(db, dataset_id)
     if not profile:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -130,7 +133,7 @@ def get_dataset_profile(dataset_id: str, db: Session = Depends(get_db)):
 
 @router.get("/{dataset_id}/charts", response_model=list[ChartRecommendation], tags=["Datasets"])
 def get_dataset_charts(dataset_id: str, db: Session = Depends(get_db)):
-    charts = DatasetService.get_charts(db, dataset_id)
+    charts = DS.get_charts(db, dataset_id)
     if charts is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -184,6 +187,7 @@ def rename_dataset(
         )
     
     dataset.name = dataset_data.name
+    dataset.table_name = DS.make_safe_tablename(dataset_data.name, dataset_id)
 
     db.commit()
     db.refresh(dataset)

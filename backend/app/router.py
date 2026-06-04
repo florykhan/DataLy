@@ -5,7 +5,8 @@ from app.routes import (
     db_check,
     auth,
     all_datasets,
-    jobs
+    jobs,
+    sql_editor,
 )
 
 api_router = APIRouter()
@@ -38,4 +39,10 @@ api_router.include_router(
     jobs.router,
     prefix="/jobs",
     tags=["Jobs"]
+)
+
+api_router.include_router(
+    sql_editor.router,
+    prefix="/sql-editor",
+    tags=["SQL Editor"]
 )
