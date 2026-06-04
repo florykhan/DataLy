@@ -11,7 +11,7 @@ export const DASHBOARD_NAV: {
 }[] = [
   { label: "Workspace", href: "/workspaces", icon: "layout-grid", section: "Home" },
   { label: "Datasets", href: "/datasets", icon: "database" },
-  { label: "Upload", href: "/datasets/upload", icon: "upload" },
+  // { label: "Upload", href: "/datasets/upload", icon: "upload" },
   { label: "Dashboards", href: "/dashboards", icon: "bar-chart-3", section: "Analytics" },
   { label: "SQL Lab", href: "/sql-lab", icon: "terminal" },
   { label: "AI Chat", href: "/ai-chat", icon: "sparkles" },
