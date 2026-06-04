@@ -4,7 +4,8 @@ from app.routes import (
     workspace,
     db_check,
     auth,
-    all_datasets
+    all_datasets,
+    jobs
 )
 
 api_router = APIRouter()
@@ -31,4 +32,10 @@ api_router.include_router(
     all_datasets.router,
     prefix="/datasets",
     tags=[]
+)
+
+api_router.include_router(
+    jobs.router,
+    prefix="/jobs",
+    tags=["Jobs"]
 )

@@ -5,7 +5,7 @@ from app.db.session import get_db
 from app.schemas.job import JobDetail, JobSummary
 from app.services.job_service import JobService
 
-router = APIRouter(prefix="/jobs", tags=["Jobs"])
+router = APIRouter()
 
 
 @router.get("", response_model=list[JobSummary])
