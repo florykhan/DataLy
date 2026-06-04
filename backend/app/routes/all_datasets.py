@@ -6,6 +6,8 @@ from app.db.session import get_db
 from app.models.dataset import Dataset
 from app.dependencies.auth import get_current_user
 from app.models.user import User
+from app.services.ai_summary_service import generate_summary_from_json
+from app.services.dataset_service import _load_profile, _to_summary
 
 router = APIRouter()
 
@@ -37,5 +39,15 @@ def get_dataset(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Dataset not found"
         )
-
-    return dataset
+    
+    profile = _load_profile(dataset)
+    ai_summary = None
+    if dataset.status == "completed" and dataset.profile_json:
+        ai_summary = generate_summary_from_json(dataset.profile_json)
+    return DatasetDetail(
+        **_to_summary(dataset).model_dump(),
+        file_path=dataset.file_path,
+        processed_path=dataset.processed_path,
+        profile=profile,
+        ai_summary=ai_summary,
+    )

@@ -39,6 +39,7 @@ def _to_summary(d: Dataset) -> DatasetSummary:
     return DatasetSummary(
         id=d.id,
         name=d.name,
+        workspace_id=d.workspace_id,
         user_id=d.user_id,
         original_filename=d.original_filename,
         status=d.status,

@@ -15,7 +15,8 @@ class DatasetUploadResponse(BaseModel):
 class DatasetSummary(BaseModel):
     id: str
     name: str
-    user_id: str
+    workspace_id: int
+    user_id: int
     original_filename: str
     status: str
     row_count: int | None = None

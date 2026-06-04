@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getDataset, listDatasets } from "@/services/datasetService";
 import type { DatasetDetail, DatasetSummary } from "@/types/dataset";
+import { data } from "react-router-dom";
 
 export function useDatasets() {
   const [datasets, setDatasets] = useState<DatasetSummary[]>([]);
@@ -55,6 +56,8 @@ export function useDataset(id: string) {
     const interval = setInterval(() => refresh(true), 2000);
     return () => clearInterval(interval);
   }, [dataset?.status, refresh]);
+
+  console.log("useDataset:", {dataset, loading, error});
 
   return { dataset, loading, error, refresh };
 }

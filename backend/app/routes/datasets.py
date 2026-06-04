@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status, File, Form, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status, File, Form, UploadFile
 from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 from pathlib import Path
@@ -22,6 +22,8 @@ from app.models.workspace import Workspace
 from app.models.dataset import Dataset
 from app.db.session import get_db
 from app.models.user import User
+from app.config import settings
+from app.pipeline import process_dataset
 
 router = APIRouter()
 DATASET_PATH = Path("../storage/datasets")
@@ -31,10 +33,11 @@ DATASET_PATH = Path("../storage/datasets")
 @router.post("/", response_model=DatasetUploadResponse, tags=["Datasets"])
 async def upload_dataset(
         workspace_id: int,
+        background_tasks: BackgroundTasks,
         file: UploadFile = File(...),
         name: str | None = Form(default=None),
         db: Session = Depends(get_db),
-        current_user: User = Depends(get_current_user)
+        current_user: User = Depends(get_current_user),
     ) -> DatasetUploadResponse:
 
         workspace = db.query(Workspace).filter(
@@ -86,6 +89,11 @@ async def upload_dataset(
             raise
 
         published = publish_dataset_uploaded(dataset_id, rel_path, str(current_user.id))
+
+        if settings.INLINE_PROCESSING and background_tasks is not None:
+            background_tasks.add_task(process_dataset, dataset_id)
+        elif not published and background_tasks is not None:
+            background_tasks.add_task(process_dataset, dataset_id)
 
         return DatasetUploadResponse(
             dataset_id=dataset_id,

@@ -51,6 +51,7 @@ export default function DatasetDetailPage() {
   }));
 
   const isProcessing = dataset.status === "processing" || dataset.status === "pending";
+  console.log("Dataset profile:", dataset.preview);
 
   return (
     <>
