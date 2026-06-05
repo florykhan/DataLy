@@ -13,6 +13,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/ui/Table";
+import { MonacoSqlEditor } from "./MonacoSqlEditor";
 
 
 
@@ -117,11 +118,11 @@ export function SqlEditor({ initialDatasetName, initialWorkspaceId }: SqlEditorP
           </Button>
         </CardHeader>
         <CardContent>
-          <textarea
-            className="sql-editor"
+          <MonacoSqlEditor
             value={sql}
-            onChange={(e) => setSql(e.target.value)}
-            spellCheck={false}
+            onChange={setSql}
+            onRun={runQuery}
+            disabled={loadingWorkspaces || runningQuery || !workspaceId}
           />
         </CardContent>
       </Card>
