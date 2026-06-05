@@ -1,25 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+import { executeSqlQuery } from "@/services/sqlEditorService";
+import { getWorkspaces, Workspace } from "@/services/workspaceService";
 
-const DEFAULT_SQL = `-- SQL Editor (skeleton)
--- Future: execute against warehouse via FastAPI
+const DEFAULT_SQL = `SELECT * FROM your_table LIMIT 100;`;
 
-SELECT region, SUM(amount) AS revenue
-FROM sales_q4_2024
-GROUP BY region
-ORDER BY revenue DESC;`;
-
-/** Client component - interactive SQL editor; FastAPI query endpoint TBD */
 export function SqlEditor() {
   const [sql, setSql] = useState(DEFAULT_SQL);
   const [result, setResult] = useState<string | null>(null);
 
-  const runQuery = () => {
-    // FastAPI: POST /api/v1/sql/execute
-    setResult("Query execution placeholder - connect to backend SQL engine.");
+  const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
+  const [workspaceId, setWorkspaceId] = useState<number | null>(null);
+
+  const [loadingWorkspaces, setLoadingWorkspaces] = useState(true);
+  const [runningQuery, setRunningQuery] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function loadWorkspaces() {
+      try {
+        setLoadingWorkspaces(true);
+        setError(null);
+
+        const data = await getWorkspaces();
+
+        setWorkspaces(data);
+        setWorkspaceId(data[0]?.id ?? null);
+      } catch {
+        setError("Failed to load workspaces");
+      } finally {
+        setLoadingWorkspaces(false);
+      }
+    }
+
+    loadWorkspaces();
+  }, []);
+
+  const runQuery = async () => {
+    if (!workspaceId) {
+      setError("No workspace selected");
+      return;
+    }
+
+    try {
+      setRunningQuery(true);
+      setError(null);
+    
+      const data = await executeSqlQuery(sql, workspaceId);
+      setResult(JSON.stringify(data, null, 2));
+    } catch (err) {
+      setResult(null);
+      setError(err instanceof Error ? err.message : "Failed to execute query");
+    } finally {
+      setRunningQuery(false);
+    }
   };
 
   return (
@@ -27,8 +64,30 @@ export function SqlEditor() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Editor</CardTitle>
-          <Button size="sm" onClick={runQuery}>
-            Run
+          <div className="flex items-center gap-2">
+            <select
+              value={workspaceId ?? ""}
+              disabled={loadingWorkspaces || runningQuery}
+              onChange={(event) => setWorkspaceId(Number(event.target.value))}
+              className="w-full rounded-lg border border-surface-border bg-black px-3 py-2 text-sm text-slate-300"
+            >
+              {workspaces.length === 0 ? (
+                <option value="">No workspaces</option>
+              ) : (
+                workspaces.map((ws) => (
+                  <option key={ws.id} value={ws.id}>
+                    {ws.name}
+                  </option>
+                ))
+              )}
+              </select>
+          </div>
+          <Button
+            size="sm"
+            onClick={runQuery}
+            disabled={loadingWorkspaces || runningQuery || !workspaceId}
+          >
+            {runningQuery ? "Running..." : "Run"}
           </Button>
         </CardHeader>
         <CardContent>
