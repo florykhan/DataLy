@@ -34,6 +34,6 @@ export function TableHeaderCell({ children }: { children: React.ReactNode }) {
   return <th className="px-4 py-3">{children}</th>;
 }
 
-export function TableCell({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <td className={cn("px-4 py-3 text-slate-700", className)}>{children}</td>;
+export function TableCell({ children, className, colSpan }: { children: React.ReactNode; className?: string; colSpan?: number }) {
+  return <td colSpan={colSpan} className={cn("px-4 py-3 text-slate-700", className)}>{children}</td>;
 }

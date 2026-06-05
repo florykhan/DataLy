@@ -3,14 +3,36 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
-import { executeSqlQuery } from "@/services/sqlEditorService";
+import { executeSqlQuery, type SqlExecuteResponse } from "@/services/sqlEditorService";
 import { getWorkspaces, Workspace } from "@/services/workspaceService";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+} from "@/components/ui/Table";
+
+
 
 const DEFAULT_SQL = `SELECT * FROM your_table LIMIT 100;`;
 
-export function SqlEditor() {
-  const [sql, setSql] = useState(DEFAULT_SQL);
-  const [result, setResult] = useState<string | null>(null);
+type SqlEditorProps = {
+  initialDatasetName?: string;
+  initialWorkspaceId?: number | null;
+}
+
+function initQuery(datasetName: string) {
+  const escapedName = datasetName.replaceAll('"', '""');
+
+  return `SELECT * FROM "${escapedName}" LIMIT 10;`;
+}
+
+export function SqlEditor({ initialDatasetName, initialWorkspaceId }: SqlEditorProps) {
+  const [sql, setSql] = useState(() => 
+    initialDatasetName ? initQuery(initialDatasetName) : DEFAULT_SQL);
+  const [result, setResult] = useState<SqlExecuteResponse | null>(null);
 
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspaceId, setWorkspaceId] = useState<number | null>(null);
@@ -27,8 +49,12 @@ export function SqlEditor() {
 
         const data = await getWorkspaces();
 
+        const selectedWorkspaceId =
+          initialWorkspaceId && data.some((ws) => ws.id === initialWorkspaceId)
+          ? initialWorkspaceId : data[0]?.id ?? null;
+
         setWorkspaces(data);
-        setWorkspaceId(data[0]?.id ?? null);
+        setWorkspaceId(selectedWorkspaceId);
       } catch {
         setError("Failed to load workspaces");
       } finally {
@@ -37,7 +63,7 @@ export function SqlEditor() {
     }
 
     loadWorkspaces();
-  }, []);
+  }, [initialWorkspaceId]);
 
   const runQuery = async () => {
     if (!workspaceId) {
@@ -50,7 +76,7 @@ export function SqlEditor() {
       setError(null);
     
       const data = await executeSqlQuery(sql, workspaceId);
-      setResult(JSON.stringify(data, null, 2));
+      setResult(data);
     } catch (err) {
       setResult(null);
       setError(err instanceof Error ? err.message : "Failed to execute query");
@@ -60,7 +86,7 @@ export function SqlEditor() {
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid min-w-0 gap-4">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Editor</CardTitle>
@@ -99,14 +125,73 @@ export function SqlEditor() {
           />
         </CardContent>
       </Card>
-      <Card>
+      <Card className="min-w-0">
         <CardHeader>
           <CardTitle>Results</CardTitle>
         </CardHeader>
-        <CardContent>
-          <pre className="min-h-[280px] rounded-lg bg-slate-50 p-4 text-xs text-slate-600">
-            {result ?? "Run a query to see results."}
-          </pre>
+        <CardContent className="min-w-0 overflow-hidden">
+          {error ? (
+            <p className="rounded-lg bg-red-500/10 p-4 text-sm text-red-400">
+              {error}
+            </p>
+          ) : result ? (
+            <div className="space-y-3">
+              <Table className="min-w-max">
+                <TableHead>
+                  <TableRow>
+                    {result.columns.map((col, index) => (
+                      <TableHeaderCell key={`${col}-${index}`}>
+                        <span className="block whitespace-nowrap">
+                          {col}
+                        </span>
+                      </TableHeaderCell>
+                    ))}
+                  </TableRow>
+                </TableHead>
+
+                <TableBody>
+                  {result.rows.length === 0 ? (
+                    <TableRow>
+                      <TableCell 
+                        colSpan={result.columns.length || 1}
+                        className="text-center text-slate-500">
+                          No rows returned.
+                        </TableCell>
+                    </TableRow>
+                  ) : (
+                    result.rows.map((row, rowIndex) => (
+                      <TableRow key={rowIndex}>
+                        {row.map((cell, cellIndex) => {
+                          const value = cell === null ? "NULL" : String(cell);
+
+                          return (
+                            <TableCell key={cellIndex}>
+                              <span
+                                title={value}
+                                className="block max-w-[260px] truncate whitespace-nowrap"
+                              >
+                                {cell === null ? (
+                                  <span className="text-slate-400">NULL</span>
+                                ) : (value)}
+                                </span>
+                            </TableCell>
+                          )
+                        })}
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+
+              <p className="text-xs text-slate-500">
+                {result.row_count} row{result.row_count === 1 ? "" : "s"} returned
+              </p>
+            </div>
+          ) : (
+            <p className="min-h-[280px] rounded-lg bg-slate-50 p-4 text-xs text-slate-600">
+              Run a query to see results.
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>
