@@ -87,10 +87,11 @@ Use `KAFKA_ENABLED=false` and `INLINE_PROCESSING=true` in `.env`.
 ```bash
 # Backend
 cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python3 -m venv .venv && source .venv/bin/activate
+pip3 install -r requirements.txt
 cp .env.example .env
 python -m app.db.create_tables
+docker compose up -d db
 uvicorn app.main:app --reload --port 8000
 
 # Frontend (separate terminal)
