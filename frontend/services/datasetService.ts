@@ -46,7 +46,7 @@ export type Dataset =
   row_count?: number,
   column_count?: number,
   columns?: JSON,
-  updated_at: string,
+  updated_at?: string,
 }
 
 interface BackendDatasetDetail extends BackendDatasetSummary {
@@ -105,6 +105,19 @@ async function parseError(res: Response, fallback: string): Promise<string> {
     /* ignore */
   }
   return fallback;
+}
+
+export async function listWorkspaceDatasets(workspaceId: number): Promise<Dataset[]>{
+  const res = await apiFetch(
+    `workspaces/${workspaceId}/datasets`,
+    {method: "GET"},
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch workspace datasets");
+  }
+
+  return res.json();
 }
 
 export async function listDatasets(): Promise<DatasetSummary[]> {

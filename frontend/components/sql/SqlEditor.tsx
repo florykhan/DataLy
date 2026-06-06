@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { executeSqlQuery, type SqlExecuteResponse } from "@/services/sqlEditorService";
@@ -41,6 +41,12 @@ export function SqlEditor({ initialDatasetName, initialWorkspaceId }: SqlEditorP
   const [loadingWorkspaces, setLoadingWorkspaces] = useState(true);
   const [runningQuery, setRunningQuery] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setResult(null);
+    setError(null);
+    setSql(initialDatasetName ? initQuery(initialDatasetName) : DEFAULT_SQL);
+  }, [initialDatasetName, initialWorkspaceId]);
 
   useEffect(() => {
     async function loadWorkspaces() {
@@ -86,28 +92,25 @@ export function SqlEditor({ initialDatasetName, initialWorkspaceId }: SqlEditorP
     }
   };
 
+  const selectedWorkspace = workspaces.find((ws) => ws.id === workspaceId);
+
+  const contextLabel = loadingWorkspaces
+    ? "Loading workspace..."
+    : selectedWorkspace
+      ? initialDatasetName
+        ? `${selectedWorkspace.name} / ${initialDatasetName}`
+        : selectedWorkspace.name
+      : "No workspace selected";
+
   return (
     <div className="grid min-w-0 gap-4">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Editor</CardTitle>
-          <div className="flex items-center gap-2">
-            <select
-              value={workspaceId ?? ""}
-              disabled={loadingWorkspaces || runningQuery}
-              onChange={(event) => setWorkspaceId(Number(event.target.value))}
-              className="w-full rounded-lg border border-surface-border bg-black px-3 py-2 text-sm text-slate-300"
-            >
-              {workspaces.length === 0 ? (
-                <option value="">No workspaces</option>
-              ) : (
-                workspaces.map((ws) => (
-                  <option key={ws.id} value={ws.id}>
-                    {ws.name}
-                  </option>
-                ))
-              )}
-              </select>
+          <div className="min-w-0">
+            <CardTitle>Editor</CardTitle>
+            <p className="mt-1 max-w-[420px] truncate text-xs text-slate-500">
+              {contextLabel}
+            </p>
           </div>
           <Button
             size="sm"

@@ -50,6 +50,7 @@ export default function DatasetActions({ datasetId, initialName, workspaceId, on
     function handleOpenInSqlEditor() {
         const params = new URLSearchParams( {
             dataset: initialName,
+            datasetId,
             workspaceId: String(workspaceId),
         });
 
