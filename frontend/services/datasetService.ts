@@ -46,7 +46,7 @@ export type Dataset =
   row_count?: number,
   column_count?: number,
   columns?: JSON,
-  updated_at?: string,
+  updated_at: string,
 }
 
 interface BackendDatasetDetail extends BackendDatasetSummary {
