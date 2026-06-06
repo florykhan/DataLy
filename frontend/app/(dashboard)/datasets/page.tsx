@@ -91,9 +91,9 @@ export default function DatasetsPage() {
         {datasets.length === 0 ? (
           <p className="text-sm text-slate-500">
             No datasets yet.{" "}
-            <Link href="/datasets/upload" className="text-brand hover:underline">
+            {/* <Link href="/datasets/upload" className="text-brand hover:underline">
               Upload a CSV
-            </Link>
+            </Link> */}
           </p>
         ) : (
           <Table>

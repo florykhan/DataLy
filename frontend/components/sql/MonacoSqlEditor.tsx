@@ -216,7 +216,7 @@ export function MonacoSqlEditor({
           contextmenu: true,
           quickSuggestions: { other: true, comments: false, strings: false },
           quickSuggestionsDelay: 50,
-          suggestOnTriggerCharacters: true,
+          suggestOnTriggerCharacters: false,
           tabCompletion: "on",
           suggestSelection: "first",
           parameterHints: { enabled: true },

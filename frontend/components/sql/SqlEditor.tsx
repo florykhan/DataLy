@@ -140,6 +140,13 @@ export function SqlEditor({ initialDatasetName, initialWorkspaceId }: SqlEditorP
             </p>
           ) : result ? (
             <div className="space-y-3">
+              {result.mutated && (
+                <p className="rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-700">
+                  Dataset updated. Profiling restarted for{" "}
+                  {result.reprocessed_dataset_ids.length} dataset
+                  {result.reprocessed_dataset_ids.length === 1 ? "" : "s"}.
+                </p>
+              )}
               <Table className="min-w-max">
                 <TableHead>
                   <TableRow>

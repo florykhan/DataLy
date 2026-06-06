@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from pydantic import Field
 
 class SQLExecRequest(BaseModel):
     query: str
@@ -9,3 +10,5 @@ class SQLExecResponse(BaseModel):
     rows: list[list]
     row_count: int
     tables: list[str]
+    mutated: bool = False
+    reprocessed_dataset_ids: list[str] = Field(default_factory=list)

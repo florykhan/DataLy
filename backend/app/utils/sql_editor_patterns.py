@@ -17,7 +17,8 @@ TABLE_PATTERNS = [
     rf'(?P<prefix>\bPIVOT\s+)(?P<name>{IDENT})',
     rf'(?P<prefix>\bUNPIVOT\s+)(?P<name>{IDENT})',
 
-    # write / dangerous stuff, include only if you really allow it
+    # write / DDL
+    rf'(?P<prefix>\bCREATE\s+(?:OR\s+REPLACE\s+)?(?:TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?)(?P<name>{IDENT})',
     rf'(?P<prefix>\bUPDATE\s+)(?P<name>{IDENT})',
     rf'(?P<prefix>\bINSERT\s+INTO\s+)(?P<name>{IDENT})',
     rf'(?P<prefix>\bDELETE\s+FROM\s+)(?P<name>{IDENT})',

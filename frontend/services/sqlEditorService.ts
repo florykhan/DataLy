@@ -7,6 +7,8 @@ export interface SqlExecuteResponse {
     rows: SqlCell[][];
     row_count: number;
     tables: string[];
+    mutated: boolean;
+    reprocessed_dataset_ids: string[];
 }
 
 async function parseError(res: Response): Promise<string> {

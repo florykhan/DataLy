@@ -1,33 +1,47 @@
 import re
 from app.utils.sql_editor_patterns import TABLE_PATTERNS
 
+
+def _normalize_identifier(identifier: str) -> str:
+    identifier = identifier.strip()
+
+    if len(identifier) >= 2 and identifier[0] == '"' and identifier[-1] == '"':
+        return identifier[1:-1].replace('""', '"')
+
+    if len(identifier) >= 2 and identifier[0] == "`" and identifier[-1] == "`":
+        return identifier[1:-1].replace("``", "`")
+
+    return identifier
+
+
 def extract_table_names(query: str) -> list[str]:
-    pattern = r'\b(?:FROM|JOIN)\s+("([^"]+)"|`([^`]+)`|([^\s,;()]+))'
-
-    matches = re.finditer(pattern, query, flags=re.IGNORECASE)
-
     table_names = []
 
-    for match in matches:
-        table_name = match.group(2) or match.group(3) or match.group(4)
+    for pattern in TABLE_PATTERNS:
+        matches = re.finditer(pattern, query, flags=re.IGNORECASE)
 
-        if table_name:
-            table_names.append(table_name)
+        for match in matches:
+            table_name = _normalize_identifier(match.group("name"))
+
+            if table_name:
+                table_names.append(table_name)
 
     return table_names
+
 
 def replace_table_names(query: str, name_map: dict[str, str]) -> str:
     result = query
 
-    for regular_name, safe_table_name in sorted(
-        name_map.items(),
-        key=lambda x: len(x[0]),
-        reverse=True
-    ):
-        result = result.replace(f'"{regular_name}"', safe_table_name)
-        result = result.replace(f'`{regular_name}`', safe_table_name)
+    def replace_match(match: re.Match) -> str:
+        regular_name = _normalize_identifier(match.group("name"))
+        safe_table_name = name_map.get(regular_name)
 
-        pattern = r'(?<![a-zA-Z0-9_])' + re.escape(regular_name) + r'(?![a-zA-Z0-9_])'
-        result = re.sub(pattern, safe_table_name, result)
+        if not safe_table_name:
+            return match.group(0)
+
+        return f"{match.group('prefix')}{safe_table_name}"
+
+    for pattern in TABLE_PATTERNS:
+        result = re.sub(pattern, replace_match, result, flags=re.IGNORECASE)
 
     return result
