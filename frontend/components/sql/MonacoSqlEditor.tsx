@@ -136,11 +136,34 @@ export function MonacoSqlEditor({
 }: MonacoSqlEditorProps) {
   const onRunRef = useRef(onRun);
   const disabledRef = useRef(disabled);
+  const editorRef = useRef<MonacoEditor.editor.IStandaloneCodeEditor | null>(null);
+  const lastValueRef = useRef(value);
 
   useEffect(() => {
     onRunRef.current = onRun;
     disabledRef.current = disabled;
   }, [onRun, disabled]);
+
+  useEffect(() => {
+    const editor = editorRef.current;
+    const model = editor?.getModel();
+
+    if (!editor || !model) return;
+    if (value === lastValueRef.current) return;
+    if (model.getValue() === value) {
+      lastValueRef.current = value;
+      return;
+    }
+
+    const selection = editor.getSelection();
+
+    editor.setValue(value);
+    lastValueRef.current = value;
+
+    if (selection) {
+      editor.setSelection(model.validateRange(selection));
+    }
+  }, [value]);
 
   const beforeMount: BeforeMount = (monaco) => {
     registerPostgresCompletions(monaco);
@@ -165,6 +188,9 @@ export function MonacoSqlEditor({
   };
 
   const onMount: OnMount = (editor, monaco) => {
+    editorRef.current = editor;
+    lastValueRef.current = editor.getValue();
+
     const triggerSuggestIfEmpty = () => {
       const model = editor.getModel();
 
@@ -185,6 +211,7 @@ export function MonacoSqlEditor({
     });
 
     editor.onDidDispose(() => {
+      editorRef.current = null;
     //   focusDisposable.dispose();
       changeDisposable.dispose();
     });
@@ -199,10 +226,14 @@ export function MonacoSqlEditor({
         height="280px"
         language="sql"
         theme="dataly-sql-dark"
-        value={value}
+        defaultValue={value}
         beforeMount={beforeMount}
         onMount={onMount}
-        onChange={(nextValue) => onChange(nextValue ?? "")}
+        onChange={(nextValue) => {
+          const next = nextValue ?? "";
+          lastValueRef.current = next;
+          onChange(next);
+        }}
         options={{
           automaticLayout: true,
           minimap: { enabled: false },
