@@ -81,6 +81,14 @@ function registerPostgresCompletions(monaco: Monaco) {
 
       return {
         suggestions: [
+          ...plainItems(
+            monaco,
+            PG_KEYWORDS,
+            monaco.languages.CompletionItemKind.Keyword,
+            "PostgreSQL keyword",
+            range,
+            "1",
+          ),
           ...PG_SNIPPETS.map((snippet, index) => ({
             label: snippet.label,
             kind: monaco.languages.CompletionItemKind.Snippet,
@@ -91,14 +99,6 @@ function registerPostgresCompletions(monaco: Monaco) {
             range,
             sortText: `0_${index}`,
           })),
-          ...plainItems(
-            monaco,
-            PG_KEYWORDS,
-            monaco.languages.CompletionItemKind.Keyword,
-            "PostgreSQL keyword",
-            range,
-            "1",
-          ),
           ...plainItems(
             monaco,
             PG_FUNCTIONS,

@@ -1,12 +1,23 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
+from urllib.parse import quote
 
 from app.schemas.user import UserRegister, UserLogin, UserResponse
 from app.core.security import hash_password, verify_password, create_access_token
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.db.session import get_db
+from app.config import settings
+from app.services.oauth_service import (
+    OAUTH_STATE_MAX_AGE_SECONDS,
+    OAUTH_STATE_COOKIE,
+    validate_oauth_state,
+    complete_oath_login,
+    create_oauth_state,
+    build_auth_url,
+)
 
 router = APIRouter()
 
@@ -95,3 +106,63 @@ def get_me(current_user: User = Depends(get_current_user)):
         "username": current_user.username,
         "email": current_user.email,
     }
+
+@router.get("/oauth/{provider}")
+def oauth_start(provider: str):
+    state_token = create_oauth_state(provider)
+    authorization_url = build_auth_url(provider, state_token)
+
+    response = RedirectResponse(authorization_url, status_code=status.HTTP_302_FOUND)
+    response.set_cookie(
+        OAUTH_STATE_COOKIE,
+        state_token,
+        max_age=OAUTH_STATE_MAX_AGE_SECONDS,
+        httponly=True,
+        secure=settings.OAUTH_COOKIE_SECURE,
+        samesite="lax",
+        path="/auth/oauth"
+    )
+
+    return response
+
+
+@router.get("/oauth/{provider}/callback")
+def oauth_callback(
+    provider: str,
+    request: Request,
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
+    db: Session = Depends(get_db),
+):
+    frontend_url = settings.FRONTEND_URL.rstrip("/")
+
+    try:
+        if error:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=error
+            )
+        
+        if not code:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="OAuth code is missing"
+            )
+        
+        validate_oauth_state(
+            provider=provider,
+            state=state,
+            cookie_state=request.cookies.get(OAUTH_STATE_COOKIE)
+        )
+
+        access_token = complete_oath_login(provider, code, db)
+        redirect_url = f"{frontend_url}/oauth/callback#token={quote(access_token)}"
+
+    except HTTPException as err:
+        redirect_url = f"{frontend_url}/login?oauth_error={quote(str(err.detail))}"
+
+    response = RedirectResponse(redirect_url, status_code=status.HTTP_303_SEE_OTHER)
+    response.delete_cookie(OAUTH_STATE_COOKIE, path="/auth/oauth")
+
+    return response

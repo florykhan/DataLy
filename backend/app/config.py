@@ -32,6 +32,18 @@ class Settings(BaseSettings):
     # Process uploads inline when Kafka/worker not running (dev convenience)
     INLINE_PROCESSING: bool = True
 
+    FRONTEND_URL: str = "http://localhost:3000"
+
+    GOOGLE_CLIENT_ID: str | None = None
+    GOOGLE_CLIENT_SECRET: str | None = None
+    GOOGLE_REDIRECT_URI: str = "http://localhost:8000/auth/oauth/google/callback"
+
+    GITHUB_CLIENT_ID: str | None = None
+    GITHUB_CLIENT_SECRET: str | None = None
+    GITHUB_REDIRECT_URI: str = "http://localhost:8000/auth/oauth/github/callback"
+
+    OAUTH_COOKIE_SECURE: bool = False
+
     JWT_SECRET_KEY: str = "change-me"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60

@@ -7,6 +7,8 @@ import type { User } from "@/types/auth";
 
 const API_URL = API_BASE_URL.replace(/\/$/, "");
 
+export type OAuthProvider = "google" | "github";
+
 type LoginResponse = {
   access_token: string;
   token_type: string;
@@ -102,4 +104,13 @@ export async function signUp(
 
 export async function signOut(): Promise<void> {
   localStorage.removeItem("access_token");
+}
+
+
+export function getOAuthUrl(provider: OAuthProvider){
+  return `${API_URL}/auth/oauth/${provider}`
+}
+
+export function completeOAuthSignIn(access_token: string){
+  localStorage.setItem("access_token", access_token);
 }
