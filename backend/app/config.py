@@ -59,5 +59,9 @@ class Settings(BaseSettings):
     # REDIS_URL: str | None = None
     # OPENAI_API_KEY: str | None = None
 
+    # AI chatbot (Gemini) — answers questions from dataset profile only.
+    GEMINI_API_KEY: str | None = None
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+
 
 settings = Settings()
