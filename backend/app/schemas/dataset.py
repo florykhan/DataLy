@@ -66,6 +66,17 @@ class DatasetDetail(DatasetSummary):
     ai_summary: str | None = None
 
 
+class ChatRequest(BaseModel):
+    message: str
+
+
+class ChatResponse(BaseModel):
+    dataset_id: str
+    message: str
+    answer: str
+    model: str
+
+
 # Legacy auth/workspace routes (integer IDs) — align with pipeline model in a follow-up
 class DatasetResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
