@@ -8,6 +8,7 @@ import { DatasetStatsCards } from "@/components/datasets/DatasetStatsCards";
 import { MissingValuesPanel } from "@/components/datasets/MissingValuesPanel";
 import { SchemaTable } from "@/components/datasets/SchemaTable";
 import { ChartCard } from "@/components/dashboards/ChartCard";
+import { ChatPanel } from "@/components/ai/ChatPanel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { useDataset } from "@/hooks/useDatasets";
 import type { ChartConfig } from "@/types/dashboard";
@@ -124,6 +125,11 @@ export default function DatasetDetailPage() {
             </CardContent>
           </Card>
         )}
+
+        <div>
+          <h2 className="mb-4 text-lg font-semibold text-slate-900">Ask DataLy AI</h2>
+          <ChatPanel datasetId={dataset.id} initialMessages={[]} />
+        </div>
       </div>
     </>
   );
