@@ -82,34 +82,54 @@ def answer_question(
     profile = json.loads(profile_json)
     context = _build_context(profile, dataset_name)
     prompt = _build_prompt(context, message)
-    model_name = settings.GEMINI_MODEL
 
     client = genai.Client(api_key=settings.GEMINI_API_KEY)
     config = types.GenerateContentConfig(system_instruction=SYSTEM_INSTRUCTION)
 
-    answer = ""
-    last_exc: Exception | None = None
-    for attempt in range(1, _MAX_RETRIES + 1):
-        try:
-            response = client.models.generate_content(
-                model=model_name, contents=prompt, config=config
-            )
-            answer = (getattr(response, "text", None) or "").strip()
-            break
-        except genai_errors.ServerError as exc:
-            # Transient (e.g. 503 model overloaded) — retry with backoff.
-            last_exc = exc
-            logger.warning("Gemini transient error (attempt %d/%d): %s", attempt, _MAX_RETRIES, exc)
-            if attempt < _MAX_RETRIES:
-                time.sleep(_RETRY_BACKOFF_SECONDS * attempt)
-        except Exception as exc:
-            logger.exception("Gemini generation failed: %s", exc)
-            raise ChatGenerationError(str(exc)) from exc
-    else:
-        logger.error("Gemini unavailable after %d attempts", _MAX_RETRIES)
-        raise ChatGenerationError(str(last_exc) if last_exc else "Model unavailable")
+    # Try the primary model, then the fallback if it stays overloaded (503).
+    models: list[str] = []
+    for name in (settings.GEMINI_MODEL, settings.GEMINI_FALLBACK_MODEL):
+        if name and name not in models:
+            models.append(name)
 
-    if not answer:
-        answer = "The dataset profile does not include enough information to answer that."
-    logger.info("Generated chat answer with %s (%d chars)", model_name, len(answer))
-    return answer, model_name
+    last_exc: Exception | None = None
+    for model_name in models:
+        for attempt in range(1, _MAX_RETRIES + 1):
+            try:
+                response = client.models.generate_content(
+                    model=model_name, contents=prompt, config=config
+                )
+                answer = (getattr(response, "text", None) or "").strip()
+                if not answer:
+                    answer = (
+                        "The dataset profile does not include enough information "
+                        "to answer that."
+                    )
+                logger.info("Generated chat answer with %s (%d chars)", model_name, len(answer))
+                return answer, model_name
+            except genai_errors.ServerError as exc:
+                # Transient (e.g. 503 model overloaded) — retry, then try fallback.
+                last_exc = exc
+                logger.warning(
+                    "Gemini transient error [%s] (attempt %d/%d): %s",
+                    model_name, attempt, _MAX_RETRIES, exc,
+                )
+                if attempt < _MAX_RETRIES:
+                    time.sleep(_RETRY_BACKOFF_SECONDS * attempt)
+            except genai_errors.ClientError as exc:
+                # 429 = quota exhausted for this model — retrying won't help within
+                # the window, so move straight to the next model.
+                last_exc = exc
+                if getattr(exc, "code", None) == 429:
+                    logger.warning("Gemini quota exhausted for %s; trying next model", model_name)
+                    break
+                # Other client errors (400/403 etc.) — fail fast.
+                logger.exception("Gemini generation failed: %s", exc)
+                raise ChatGenerationError(str(exc)) from exc
+            except Exception as exc:
+                logger.exception("Gemini generation failed: %s", exc)
+                raise ChatGenerationError(str(exc)) from exc
+        logger.warning("Model %s unavailable after retries; trying next", model_name)
+
+    logger.error("All Gemini models unavailable")
+    raise ChatGenerationError(str(last_exc) if last_exc else "Model unavailable")

@@ -62,6 +62,8 @@ class Settings(BaseSettings):
     # AI chatbot (Gemini) — answers questions from dataset profile only.
     GEMINI_API_KEY: str | None = None
     GEMINI_MODEL: str = "gemini-2.5-flash"
+    # Used automatically if the primary model is overloaded (503) after retries.
+    GEMINI_FALLBACK_MODEL: str = "gemini-2.5-flash-lite"
 
 
 settings = Settings()
