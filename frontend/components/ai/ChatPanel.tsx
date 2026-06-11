@@ -12,20 +12,29 @@ interface Props {
   datasetId?: string;
 }
 
+// Quick actions: label shown on the chip, prompt sent through the normal flow.
+const QUICK_ACTIONS: { label: string; prompt: string }[] = [
+  { label: "Explain dataset", prompt: "Explain this dataset" },
+  { label: "Data quality issues", prompt: "Find data quality issues" },
+  { label: "Suggest charts", prompt: "Suggest charts" },
+  { label: "Key insights", prompt: "Summarize key insights" },
+  { label: "Column summary", prompt: "Explain the key columns" },
+];
+
 /** Client component - interactive AI chat; FastAPI: POST /api/v1/ai/chat */
 export function ChatPanel({ initialMessages, datasetId }: Props) {
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSend = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
+  const submitMessage = async (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed || loading) return;
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
       role: "user",
-      content: input.trim(),
+      content: trimmed,
       created_at: new Date().toISOString(),
     };
     setMessages((m) => [...m, userMsg]);
@@ -33,11 +42,16 @@ export function ChatPanel({ initialMessages, datasetId }: Props) {
     setLoading(true);
 
     try {
-      const reply = await sendMessage(userMsg.content, datasetId);
+      const reply = await sendMessage(trimmed, datasetId);
       setMessages((m) => [...m, reply]);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    void submitMessage(input);
   };
 
   return (
@@ -47,17 +61,33 @@ export function ChatPanel({ initialMessages, datasetId }: Props) {
           <ChatMessageBubble key={m.id} message={m} />
         ))}
       </div>
-      <form onSubmit={handleSend} className="flex gap-2 border-t border-surface-border p-4">
-        <Input
-          placeholder="Ask about your data…"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          className="flex-1"
-        />
-        <Button type="submit" disabled={loading}>
-          {loading ? "…" : "Send"}
-        </Button>
-      </form>
+      <div className="border-t border-surface-border p-4">
+        <div className="mb-3 flex flex-wrap gap-2">
+          {QUICK_ACTIONS.map((action) => (
+            <Button
+              key={action.prompt}
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={loading}
+              onClick={() => void submitMessage(action.prompt)}
+            >
+              {action.label}
+            </Button>
+          ))}
+        </div>
+        <form onSubmit={handleSend} className="flex gap-2">
+          <Input
+            placeholder="Ask about your data…"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            className="flex-1"
+          />
+          <Button type="submit" disabled={loading}>
+            {loading ? "…" : "Send"}
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }

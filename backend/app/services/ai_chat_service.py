@@ -39,14 +39,18 @@ SYSTEM_INSTRUCTION = (
     "\n"
     "What to talk about:\n"
     "- Ground everything in the dataset profile provided. Describe what the "
-    "dataset is probably about, its size, the meaningful fields, notable data "
-    "quality issues, and what kinds of analysis it enables — but weave these "
-    "into natural conversation rather than reciting them as a checklist.\n"
-    "- Don't list every column unless asked; mention the fields that matter.\n"
+    "dataset is probably about, the meaningful fields, notable data quality "
+    "issues, and what kinds of analysis it enables — but weave these into "
+    "natural conversation rather than reciting them as a checklist.\n"
+    "- Don't automatically recite the row/column counts or list every column. "
+    "Mention numbers only when they're actually relevant to the question.\n"
+    "- For broad questions, give a short, useful summary and then ask what "
+    "they'd like to explore next, so the chat stays guided.\n"
     "- If the user asks a follow-up or to 'tell me more', go deeper and add "
     "NEW detail. Do not repeat the same overview you already gave.\n"
-    "- Read the intent: 'hey' wants a quick friendly orientation; 'tell me "
-    "more' wants depth; a specific question wants a focused, direct answer.\n"
+    "- Read the intent: a bare greeting wants a quick friendly hello and an "
+    "offer to help (no dataset summary yet); 'tell me more' wants depth; a "
+    "specific question wants a focused, direct answer.\n"
     "\n"
     "Boundaries:\n"
     "- Use only the dataset profile. If it lacks something, just say so "
@@ -60,6 +64,37 @@ _PREVIEW_SAMPLE = 5
 
 # Post-processing limits for tidy, chat-friendly output.
 _MAX_ANSWER_CHARS = 2000
+
+# A bare greeting should get a short, guided hello — not an instant dataset dump.
+_GREETING_WORDS = {
+    "hey", "hi", "hello", "heya", "hiya", "yo", "sup", "hii", "helo", "hallo",
+    "greetings", "howdy", "morning", "afternoon", "evening", "ola", "hola",
+}
+_GREETING_FILLER = {"there", "dataly", "good", "day", "folks", "team", "everyone", "all"}
+
+_GREETING_REPLY = (
+    "Hey — I'm ready to help with this dataset. What would you like to do first?\n"
+    "\n"
+    "- Explain this dataset\n"
+    "- Find data quality issues\n"
+    "- Suggest charts\n"
+    "- Summarize key insights\n"
+    "- Explain specific columns"
+)
+
+
+def _is_greeting(message: str) -> bool:
+    """True only when the message is essentially just a greeting.
+
+    Matches 'hey', 'hi there', 'good morning' etc., but not 'hey, explain
+    this dataset' (which carries a real request).
+    """
+    words = re.findall(r"[a-z']+", message.lower())
+    if not words or len(words) > 4:
+        return False
+    if not all(w in _GREETING_WORDS or w in _GREETING_FILLER for w in words):
+        return False
+    return any(w in _GREETING_WORDS for w in words)
 
 
 class ChatConfigError(RuntimeError):
@@ -151,6 +186,10 @@ def answer_question(
     dataset_name: str | None = None,
 ) -> tuple[str, str]:
     """Return (answer, model_name). Raises ChatConfigError / ChatGenerationError."""
+    # A plain greeting gets a quick guided hello — no model call, no data dump.
+    if _is_greeting(message):
+        return _GREETING_REPLY, "dataly-assistant"
+
     if not settings.GEMINI_API_KEY:
         raise ChatConfigError("GEMINI_API_KEY is not configured")
 
