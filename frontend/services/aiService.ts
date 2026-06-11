@@ -21,9 +21,13 @@ function assistantMessage(content: string): ChatMessage {
   };
 }
 
+// Only the most recent turns are sent for short-term memory (no persistence).
+const MAX_HISTORY = 12;
+
 export async function sendMessage(
   content: string,
-  datasetId?: string
+  datasetId?: string,
+  history: ChatMessage[] = []
 ): Promise<ChatMessage> {
   if (!datasetId) {
     return assistantMessage(
@@ -31,10 +35,15 @@ export async function sendMessage(
     );
   }
 
+  const trimmedHistory = history
+    .filter((m) => m.role === "user" || m.role === "assistant")
+    .slice(-MAX_HISTORY)
+    .map((m) => ({ role: m.role, content: m.content }));
+
   try {
     const res = await apiFetch(`datasets/${datasetId}/chat`, {
       method: "POST",
-      body: JSON.stringify({ message: content }),
+      body: JSON.stringify({ message: content, history: trimmedHistory }),
     });
 
     if (!res.ok) {

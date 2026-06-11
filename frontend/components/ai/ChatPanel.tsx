@@ -31,6 +31,9 @@ export function ChatPanel({ initialMessages, datasetId }: Props) {
     const trimmed = text.trim();
     if (!trimmed || loading) return;
 
+    // Prior turns (before this message) become the conversation history.
+    const priorMessages = messages;
+
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
       role: "user",
@@ -42,7 +45,7 @@ export function ChatPanel({ initialMessages, datasetId }: Props) {
     setLoading(true);
 
     try {
-      const reply = await sendMessage(trimmed, datasetId);
+      const reply = await sendMessage(trimmed, datasetId, priorMessages);
       setMessages((m) => [...m, reply]);
     } finally {
       setLoading(false);

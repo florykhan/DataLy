@@ -66,8 +66,17 @@ class DatasetDetail(DatasetSummary):
     ai_summary: str | None = None
 
 
+class ChatTurn(BaseModel):
+    """A single prior message in the conversation (not persisted)."""
+
+    role: str  # "user" or "assistant"
+    content: str
+
+
 class ChatRequest(BaseModel):
     message: str
+    # Prior conversation turns supplied by the client for short-term memory.
+    history: list[ChatTurn] = Field(default_factory=list)
 
 
 class ChatResponse(BaseModel):

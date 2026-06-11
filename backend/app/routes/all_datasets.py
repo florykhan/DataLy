@@ -94,7 +94,9 @@ def chat_with_dataset(
         )
 
     try:
-        answer, model = answer_question(dataset.profile_json, message, dataset.name)
+        answer, model = answer_question(
+            dataset.profile_json, message, dataset.name, body.history
+        )
     except ChatConfigError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

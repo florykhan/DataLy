@@ -65,6 +65,11 @@ _PREVIEW_SAMPLE = 5
 # Post-processing limits for tidy, chat-friendly output.
 _MAX_ANSWER_CHARS = 2000
 
+# Short-term memory: only the most recent turns are sent to the model.
+_MAX_HISTORY_MESSAGES = 12
+# Cap each remembered turn so a huge earlier answer can't blow the prompt up.
+_MAX_HISTORY_CHARS = 600
+
 # A bare greeting should get a short, guided hello — not an instant dataset dump.
 _GREETING_WORDS = {
     "hey", "hi", "hello", "heya", "hiya", "yo", "sup", "hii", "helo", "hallo",
@@ -119,19 +124,56 @@ def _build_context(profile: dict[str, Any], dataset_name: str | None) -> dict[st
     return ctx
 
 
-def _build_prompt(context: dict[str, Any], message: str) -> str:
+def _normalize_history(history: Any) -> list[tuple[str, str]]:
+    """Take the most recent turns and return [(role, content), ...].
+
+    Accepts pydantic objects or plain dicts. Roles are normalized to
+    'User'/'Assistant'; blank turns are dropped and content is truncated.
+    """
+    if not history:
+        return []
+
+    turns: list[tuple[str, str]] = []
+    for item in history[-_MAX_HISTORY_MESSAGES:]:
+        role = getattr(item, "role", None) or (item.get("role") if isinstance(item, dict) else None)
+        content = getattr(item, "content", None) or (item.get("content") if isinstance(item, dict) else None)
+        if not content:
+            continue
+        content = str(content).strip()
+        if not content:
+            continue
+        if len(content) > _MAX_HISTORY_CHARS:
+            content = content[:_MAX_HISTORY_CHARS].rstrip() + " …"
+        label = "Assistant" if str(role).lower() == "assistant" else "User"
+        turns.append((label, content))
+    return turns
+
+
+def _build_prompt(context: dict[str, Any], message: str, history: Any = None) -> str:
+    turns = _normalize_history(history)
+    if turns:
+        history_block = "\n".join(f"{label}: {content}" for label, content in turns)
+    else:
+        history_block = "(no earlier messages — this is the start of the conversation)"
+
     return (
-        "Dataset profile (JSON, for your reference only — do not echo it back):\n"
+        "=== DATASET PROFILE (reference only — do not echo it back) ===\n"
         f"{json.dumps(context, default=str)}\n\n"
-        f"The user just said: {message}\n\n"
-        "Reply like a helpful data analyst chatting with them. Respond to what "
-        "they actually said and match their tone. Write natural plain-text "
-        "sentences in one or two short paragraphs; only use a few bullets if "
-        "you're genuinely listing several items. Avoid dash-separated fact "
+        "=== CONVERSATION HISTORY (earlier turns, oldest first) ===\n"
+        f"{history_block}\n\n"
+        "=== CURRENT USER MESSAGE ===\n"
+        f"{message}\n\n"
+        "=== HOW TO REPLY ===\n"
+        "Continue this existing conversation naturally — do not restart it or "
+        "re-introduce the dataset. Build on what you already told the user and "
+        "avoid repeating information you've already explained. If they ask to "
+        "'tell me more' or follow up, expand on the previous topic with NEW "
+        "detail rather than starting over. Reply like a helpful data analyst: "
+        "natural plain-text sentences in one or two short paragraphs, bullets "
+        "only when genuinely listing several items. Avoid dash-separated fact "
         "chains, markdown bold/headings/tables, and don't paste the raw "
-        "profile. If they're asking a follow-up or for more, add new detail "
-        "instead of repeating an overview. Stay grounded in the profile above "
-        "and never invent values. Keep general answers under ~200 words."
+        "profile. Stay grounded in the profile and never invent values. Keep "
+        "general answers under ~200 words."
     )
 
 
@@ -184,10 +226,12 @@ def answer_question(
     profile_json: str,
     message: str,
     dataset_name: str | None = None,
+    history: Any = None,
 ) -> tuple[str, str]:
     """Return (answer, model_name). Raises ChatConfigError / ChatGenerationError."""
-    # A plain greeting gets a quick guided hello — no model call, no data dump.
-    if _is_greeting(message):
+    # A plain greeting with no prior context gets a quick guided hello —
+    # no model call, no data dump. Mid-conversation greetings fall through.
+    if _is_greeting(message) and not _normalize_history(history):
         return _GREETING_REPLY, "dataly-assistant"
 
     if not settings.GEMINI_API_KEY:
@@ -202,7 +246,7 @@ def answer_question(
 
     profile = json.loads(profile_json)
     context = _build_context(profile, dataset_name)
-    prompt = _build_prompt(context, message)
+    prompt = _build_prompt(context, message, history)
 
     client = genai.Client(api_key=settings.GEMINI_API_KEY)
     config = types.GenerateContentConfig(system_instruction=SYSTEM_INSTRUCTION)
