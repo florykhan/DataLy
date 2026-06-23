@@ -127,10 +127,7 @@ export default function DatasetDetailPage() {
           </Card>
         )}
 
-        <div>
-          <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-100">Ask DataLy AI</h2>
-          <ChatPanel datasetId={dataset.id} initialMessages={[]} />
-        </div>
+        <ChatPanel datasetId={dataset.id} initialMessages={[]} variant="embedded" />
       </div>
     </>
   );

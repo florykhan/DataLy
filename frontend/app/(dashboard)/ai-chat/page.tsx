@@ -6,11 +6,9 @@ export default async function AiChatPage() {
   const messages = await getChatHistory();
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Topbar title="AI Chat" subtitle="Ask questions about your datasets" />
-      <div className="p-4 sm:p-6 animate-fade-in">
-        <ChatPanel initialMessages={messages} />
-      </div>
-    </>
+      <ChatPanel initialMessages={messages} variant="page" />
+    </div>
   );
 }
