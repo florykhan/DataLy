@@ -18,11 +18,11 @@ export function DatasetStatsCards({ rowCount, columnCount, status }: Props) {
     <div className="grid gap-4 sm:grid-cols-3">
       {stats.map((s) => (
         <Card key={s.label}>
-          <CardContent className="py-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              {s.label}
+          <CardContent className="py-5">
+            <p className="section-label">{s.label}</p>
+            <p className="mt-2 text-2xl font-semibold capitalize tracking-tight text-slate-50">
+              {s.value}
             </p>
-            <p className="mt-1 text-2xl font-semibold capitalize text-slate-900">{s.value}</p>
           </CardContent>
         </Card>
       ))}

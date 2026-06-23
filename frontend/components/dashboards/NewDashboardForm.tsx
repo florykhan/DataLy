@@ -30,9 +30,9 @@ export function NewDashboardForm({ datasets }: { datasets: DatasetSummary[] }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input label="Name" value={name} onChange={(e) => setName(e.target.value)} required />
           <div className="space-y-1.5">
-            <label className="block text-sm font-medium text-slate-700">Dataset</label>
+            <label className="block text-sm font-medium text-slate-300">Dataset</label>
             <select
-              className="w-full rounded-md border border-surface-border px-3 py-2 text-sm"
+              className="field [&>option]:bg-app-raised [&>option]:text-slate-200"
               value={datasetId}
               onChange={(e) => setDatasetId(e.target.value)}
             >

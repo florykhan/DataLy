@@ -28,7 +28,7 @@ export function SchemaTable({ columns }: { columns: ColumnInfo[] }) {
           <TableBody>
             {columns.map((col) => (
               <TableRow key={col.name}>
-                <TableCell className="font-medium text-slate-900">{col.name}</TableCell>
+                <TableCell className="font-medium text-slate-100">{col.name}</TableCell>
                 <TableCell>
                   <Badge variant="info">{col.dtype}</Badge>
                 </TableCell>

@@ -26,7 +26,7 @@ export function JobsTable({ jobs }: { jobs: Job[] }) {
       <TableBody>
         {jobs.map((job) => (
           <TableRow key={job.id}>
-            <TableCell className="font-medium text-slate-900">{job.name}</TableCell>
+            <TableCell className="font-medium text-slate-100">{job.name}</TableCell>
             <TableCell>{job.type}</TableCell>
             <TableCell>
               <JobStatusBadge status={job.status} />

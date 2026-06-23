@@ -23,7 +23,7 @@ export default function DatasetDetailPage() {
       <>
         <Topbar title="Dataset" subtitle="Loading…" />
         <div className="p-6">
-          <p className="text-slate-500">Loading dataset profile…</p>
+          <p className="text-slate-400">Loading dataset profile…</p>
         </div>
       </>
     );
@@ -34,8 +34,8 @@ export default function DatasetDetailPage() {
       <>
         <Topbar title="Dataset" subtitle="Not found" />
         <div className="p-6 space-y-3">
-          <p className="text-red-500">{error ?? "Dataset not found"}</p>
-          <Link href="/datasets" className="text-brand hover:underline text-sm">
+          <p className="text-rose-400">{error ?? "Dataset not found"}</p>
+          <Link href="/datasets" className="text-sm font-medium text-brand-hover hover:text-white">
             ← Back to datasets
           </Link>
         </div>
@@ -57,9 +57,10 @@ export default function DatasetDetailPage() {
   return (
     <>
       <Topbar title={dataset.name} subtitle={`Dataset · ${dataset.id}`} />
-      <div className="space-y-6 p-6">
+      <div className="space-y-6 p-4 sm:p-6 animate-fade-in">
         {isProcessing && (
-          <p className="text-sm text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-4 py-3">
+          <p className="flex items-center gap-2 rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
             Profiling in progress… this page will update automatically.
           </p>
         )}
@@ -78,11 +79,11 @@ export default function DatasetDetailPage() {
             </CardHeader>
             <CardContent>
               {Object.keys(dataset.summary_stats).length === 0 ? (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-slate-400">
                   {isProcessing ? "Statistics will appear when profiling completes." : "No numeric statistics available."}
                 </p>
               ) : (
-                <pre className="max-h-64 overflow-auto rounded bg-slate-50 p-3 text-xs text-slate-700">
+                <pre className="max-h-64 overflow-auto rounded-lg border border-white/[0.07] bg-black/30 p-3 font-mono text-xs text-slate-300">
                   {JSON.stringify(dataset.summary_stats, null, 2)}
                 </pre>
               )}
@@ -94,9 +95,9 @@ export default function DatasetDetailPage() {
         <DatasetPreviewTable rows={dataset.preview} />
 
         <div>
-          <h2 className="mb-4 text-lg font-semibold text-slate-900">Recommended charts</h2>
+          <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-100">Recommended charts</h2>
           {chartConfigs.length === 0 ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-400">
               {isProcessing
                 ? "Chart recommendations will appear when profiling completes."
                 : "No chart recommendations for this dataset."}
@@ -121,13 +122,13 @@ export default function DatasetDetailPage() {
               <CardTitle>AI summary</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-slate-700">{dataset.ai_explanation}</p>
+              <p className="text-sm leading-relaxed text-slate-300">{dataset.ai_explanation}</p>
             </CardContent>
           </Card>
         )}
 
         <div>
-          <h2 className="mb-4 text-lg font-semibold text-slate-900">Ask DataLy AI</h2>
+          <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-100">Ask DataLy AI</h2>
           <ChatPanel datasetId={dataset.id} initialMessages={[]} />
         </div>
       </div>

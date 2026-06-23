@@ -77,16 +77,16 @@ export function UploadDatasetModal({
         <>
           <button
             onClick={() => setOpen(true)}
-            className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white shadow-glow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-app"
           >
             Upload
           </button>
     
           {open && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-              <div className="w-full max-w-md rounded-xl border border-surface-border bg-[#111] p-6 shadow-xl">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm animate-fade-in-fast">
+              <div className="w-full max-w-md rounded-2xl border border-white/10 bg-app-raised/95 p-6 shadow-elevated backdrop-blur-2xl">
                 <div className="mb-4">
-                  <h2 className="text-lg font-semibold text-white">
+                  <h2 className="text-lg font-semibold tracking-tight text-slate-50">
                     Upload dataset
                   </h2>
                   <p className="mt-1 text-sm text-slate-400">
@@ -106,7 +106,7 @@ export function UploadDatasetModal({
                         onChange={(e) =>
                           setSelectedWorkspaceId(e.target.value === "" ? "" : Number(e.target.value))
                         }
-                        className="w-full rounded-lg border border-surface-border bg-black px-3 py-2 text-sm text-slate-300"
+                        className="field [&>option]:bg-app-raised [&>option]:text-slate-200"
                       >
                         <option value="">Choose workspace</option>
 
@@ -129,17 +129,17 @@ export function UploadDatasetModal({
                   type="file"
                   accept=".csv,.json,text/csv,application/json"
                   onChange={(e) => setFile(e.target.files?.[0] || null)}
-                  className="w-full rounded-lg border border-surface-border bg-black px-3 py-2 text-sm text-slate-300 file:mr-4 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-1 file:text-sm file:font-medium file:text-white"
+                  className="field text-slate-400 file:mr-4 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-1 file:text-sm file:font-medium file:text-white hover:file:bg-brand-hover"
                 />
     
                 {file && (
                   <p className="mt-3 text-sm text-slate-400">
-                    Selected: {file.name}
+                    Selected: <span className="text-slate-200">{file.name}</span>
                   </p>
                 )}
     
                 {error && (
-                  <p className="mt-3 text-sm text-red-400">
+                  <p className="mt-3 text-sm text-rose-400">
                     {error}
                   </p>
                 )}
@@ -151,7 +151,7 @@ export function UploadDatasetModal({
                       setFile(null);
                       setError("");
                     }}
-                    className="rounded-lg border border-surface-border px-4 py-2 text-sm text-slate-300 hover:bg-white/5"
+                    className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-300 transition-colors hover:bg-white/[0.08]"
                   >
                     Cancel
                   </button>
@@ -159,7 +159,7 @@ export function UploadDatasetModal({
                   <button
                     onClick={handleUpload}
                     disabled={loading}
-                    className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+                    className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white shadow-glow-sm transition-colors hover:bg-brand-hover disabled:opacity-50"
                   >
                     {loading ? "Uploading..." : "Upload file"}
                   </button>

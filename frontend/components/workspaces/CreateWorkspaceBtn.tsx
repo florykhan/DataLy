@@ -42,7 +42,7 @@ export function CreateWorkspaceBtn({ onCreated}: CreateWorkspaceBtnProps) {
             <button
             type="button"
             onClick={() => setIsCreating(true)}
-            className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+            className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white shadow-glow-sm transition-colors hover:bg-brand-hover">
                 New Workspace
             </button>
         );
@@ -54,18 +54,18 @@ export function CreateWorkspaceBtn({ onCreated}: CreateWorkspaceBtnProps) {
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Workspace name"
-                className="w-full rounded-lg border border-surface-border bg-black px-3 py-2 text-sm text-slate-300"
+                className="field"
                 autoFocus
             />
 
             {error && (
-                <p className="text-sm text-red-400">{error}</p>
+                <p className="text-sm text-rose-400">{error}</p>
             )}
 
             <div className="flex gap-2">
                 <button
                 type="submit"
-                className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+                className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white shadow-glow-sm transition-colors hover:bg-brand-hover">
                     Create
                 </button>
 
@@ -76,7 +76,7 @@ export function CreateWorkspaceBtn({ onCreated}: CreateWorkspaceBtnProps) {
                     setNewName("");
                     setError("");
                 }}
-                className="rounded-lg border border-surface-border px-4 py-2 text-sm text-slate-300 hover:bg-white/5">
+                className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-300 transition-colors hover:bg-white/[0.08]">
                     Cancel
                 </button>
             </div>

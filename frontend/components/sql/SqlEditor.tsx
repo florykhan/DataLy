@@ -135,13 +135,13 @@ export function SqlEditor({ initialDatasetName, initialWorkspaceId }: SqlEditorP
         </CardHeader>
         <CardContent className="min-w-0 overflow-hidden">
           {error ? (
-            <p className="rounded-lg bg-red-500/10 p-4 text-sm text-red-400">
+            <p className="rounded-lg border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-300">
               {error}
             </p>
           ) : result ? (
             <div className="space-y-3">
               {result.mutated && (
-                <p className="rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-700">
+                <p className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">
                   Dataset updated. Profiling restarted for{" "}
                   {result.reprocessed_dataset_ids.length} dataset
                   {result.reprocessed_dataset_ids.length === 1 ? "" : "s"}.
@@ -199,9 +199,9 @@ export function SqlEditor({ initialDatasetName, initialWorkspaceId }: SqlEditorP
               </p>
             </div>
           ) : (
-            <p className="min-h-[280px] rounded-lg bg-slate-50 p-4 text-xs text-slate-600">
+            <div className="flex min-h-[280px] items-center justify-center rounded-lg border border-dashed border-white/10 bg-white/[0.02] p-4 text-sm text-slate-500">
               Run a query to see results.
-            </p>
+            </div>
           )}
         </CardContent>
       </Card>

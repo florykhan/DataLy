@@ -8,7 +8,7 @@ export default async function AiChatPage() {
   return (
     <>
       <Topbar title="AI Chat" subtitle="Ask questions about your datasets" />
-      <div className="p-6">
+      <div className="p-4 sm:p-6 animate-fade-in">
         <ChatPanel initialMessages={messages} />
       </div>
     </>

@@ -21,9 +21,9 @@ export default function JobsPage() {
   return (
     <>
       <Topbar title="Jobs" subtitle="Profiling and analysis runs" />
-      <div className="p-6">
-        {loading && <p className="text-slate-500">Loading jobs...</p>}
-        {error && <p className="text-red-500">{error}</p>}
+      <div className="p-4 sm:p-6 animate-fade-in">
+        {loading && <p className="text-slate-400">Loading jobs...</p>}
+        {error && <p className="text-rose-400">{error}</p>}
         {!loading && !error && <JobsTable jobs={jobs} />}
       </div>
     </>

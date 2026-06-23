@@ -21,7 +21,7 @@ export default async function SqlLabPage({ searchParams }: Props) {
   return (
     <>
       <Topbar title="SQL Editor" subtitle="Query and explore data" />
-      <div className="p-6">
+      <div className="p-4 sm:p-6 animate-fade-in">
         <SqlEditor 
         initialDatasetName={params?.dataset}
         initialWorkspaceId={parseWorkspaceId(params?.workspaceId)}/>

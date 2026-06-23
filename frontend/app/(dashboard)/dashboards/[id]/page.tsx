@@ -16,7 +16,7 @@ export default async function DashboardDetailPage({ params }: Props) {
   return (
     <>
       <Topbar title={dashboard.name} subtitle={`Dashboard · ${dashboard.dataset_id}`} />
-      <div className="p-6">
+      <div className="p-4 sm:p-6 animate-fade-in">
         <DashboardGrid charts={dashboard.charts} />
       </div>
     </>

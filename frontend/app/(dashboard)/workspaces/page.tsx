@@ -14,7 +14,7 @@ export default function WorkspacePage() {
     <>
       <Topbar title="Workspace" subtitle="Your analytics home" />
 
-      <main className="p-6">
+      <main className="p-4 sm:p-6">
         <WorkspaceBoard />
       </main>
     </>

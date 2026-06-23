@@ -25,7 +25,7 @@ export function ChartCard({ chart, recommendation, preview }: ChartCardProps) {
         {canRender ? (
           <ChartRenderer recommendation={recommendation} preview={preview} />
         ) : (
-          <div className="flex h-48 items-center justify-center rounded-md border border-dashed border-surface-border bg-slate-50 text-sm text-slate-400">
+          <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-white/10 bg-white/[0.02] text-sm text-slate-500">
             Chart preview unavailable
             {chart.x_column && (
               <span className="ml-1">

@@ -47,13 +47,13 @@ export function OAuthCallbackClient() {
           <CardContent>
             {error ? (
               <div className="space-y-4">
-                <p className="text-sm text-red-600">{error}</p>
-                <Link href="/login" className="text-sm font-medium text-brand hover:underline">
+                <p className="text-sm text-rose-400">{error}</p>
+                <Link href="/login" className="text-sm font-medium text-brand-hover hover:text-white">
                   Back to sign in
                 </Link>
               </div>
             ) : (
-              <p className="text-sm text-slate-500">Please wait…</p>
+              <p className="text-sm text-slate-400">Please wait…</p>
             )}
           </CardContent>
         </Card>

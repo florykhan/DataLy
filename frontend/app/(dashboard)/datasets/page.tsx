@@ -55,7 +55,7 @@ export default function DatasetsPage() {
       <>
         <Topbar title="All Datasets" subtitle="Managed tables and uploaded files" />
         <div className="p-6">
-          <p className="text-slate-500">Loading datasets...</p>
+          <p className="text-slate-400">Loading datasets...</p>
         </div>
       </>
     );
@@ -66,35 +66,35 @@ export default function DatasetsPage() {
       <>
         <Topbar title="All Datasets" subtitle="Managed tables and uploaded files" />
         <div className="p-6">
-          <p className="text-red-500">{error}</p>
+          <p className="text-rose-400">{error}</p>
         </div>
       </>
     );
   }
 
-  console.log("workspaces:", workspaces);
-
   return (
     <>
-      <Topbar title="All Datasets" subtitle="Managed tables and uploaded files" />
-
-                  <div className="mb-4 flex items-center justify-end">
-                    {/* <h1 className="text-xl font-semibold text-white">Datasets</h1> */}
-                    
-                    <UploadDatasetModal
-                      workspaceId={-1}
-                      onUploaded={fetchDatasets}
-                      workspaces={workspaces}
-                    />
-                  </div>
-      <div className="p-6">
+      <Topbar
+        title="All Datasets"
+        subtitle="Managed tables and uploaded files"
+        actions={
+          <UploadDatasetModal
+            workspaceId={-1}
+            onUploaded={fetchDatasets}
+            workspaces={workspaces}
+          />
+        }
+      />
+      <div className="p-4 sm:p-6 animate-fade-in">
         {datasets.length === 0 ? (
-          <p className="text-sm text-slate-500">
-            No datasets yet.{" "}
-            {/* <Link href="/datasets/upload" className="text-brand hover:underline">
-              Upload a CSV
-            </Link> */}
-          </p>
+          <div className="glass-card flex flex-col items-center justify-center gap-3 p-12 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-400">
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2 4 3 8 3s8-1 8-3V7M4 7c0 2 4 3 8 3s8-1 8-3M4 7c0-2 4-3 8-3s8 1 8 3" />
+              </svg>
+            </span>
+            <p className="relative text-sm text-slate-400">No datasets yet. Upload a file to get started.</p>
+          </div>
         ) : (
           <Table>
             <TableHead>
@@ -114,12 +114,12 @@ export default function DatasetsPage() {
                   <TableCell>
                     <Link
                       href={`datasets/${ds.id}`}
-                      className="font-medium text-brand hover:underline"
+                      className="font-medium text-slate-100 transition-colors hover:text-brand-hover"
                     >
                       {ds.name}
                     </Link>
                   </TableCell>
-                  <TableCell className="text-slate-500">{ds.workspace_id}</TableCell>
+                  <TableCell className="text-slate-400">{workspaces[ds.workspace_id] ?? ds.workspace_id}</TableCell>
                   <TableCell>
                     <Badge
                       variant={

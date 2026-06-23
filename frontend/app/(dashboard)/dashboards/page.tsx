@@ -26,7 +26,7 @@ export default async function DashboardsPage() {
           </Link>
         }
       />
-      <div className="p-6">
+      <div className="p-4 sm:p-6 animate-fade-in">
         <Table>
           <TableHead>
             <TableRow>
@@ -39,12 +39,12 @@ export default async function DashboardsPage() {
             {dashboards.map((d) => (
               <TableRow key={d.id}>
                 <TableCell>
-                  <Link href={`/dashboards/${d.id}`} className="font-medium text-brand hover:underline">
+                  <Link href={`/dashboards/${d.id}`} className="font-medium text-slate-100 transition-colors hover:text-brand-hover">
                     {d.name}
                   </Link>
                 </TableCell>
                 <TableCell>
-                  <Link href={`/datasets/${d.dataset_id}`} className="text-slate-600 hover:underline">
+                  <Link href={`/datasets/${d.dataset_id}`} className="text-slate-400 transition-colors hover:text-slate-200">
                     {d.dataset_id}
                   </Link>
                 </TableCell>

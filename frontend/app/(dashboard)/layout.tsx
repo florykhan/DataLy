@@ -1,13 +1,18 @@
 import { Sidebar } from "@/components/layout/Sidebar";
-import { Topbar } from "@/components/layout/Topbar";
 
-/** Dashboard shell - Databricks-style sidebar + content area */
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+/** Dashboard shell - glassy sidebar + ambient content area */
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="relative min-h-screen">
       <Sidebar />
-      <div className="pl-[var(--sidebar-width)]">
-        {children}
+      <div className="md:pl-[var(--sidebar-width)]">
+        <div className="mx-auto min-h-screen w-full max-w-[1600px]">
+          {children}
+        </div>
       </div>
     </div>
   );

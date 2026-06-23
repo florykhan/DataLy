@@ -21,7 +21,23 @@ import {
 import type { ChartRecommendation } from "@/types/dataset";
 import { adaptRecommendationToChart } from "@/lib/chartAdapter";
 
-const PIE_COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#059669", "#d97706", "#dc2626", "#64748b"];
+const PIE_COLORS = ["#6366f1", "#8b5cf6", "#22d3ee", "#34d399", "#f59e0b", "#fb7185", "#94a3b8"];
+const ACCENT = "#6366f1";
+const GRID = "rgba(255,255,255,0.07)";
+const AXIS = "rgba(255,255,255,0.18)";
+const TICK = { fontSize: 11, fill: "#94a3b8" } as const;
+const TOOLTIP_STYLE = {
+  contentStyle: {
+    background: "rgba(10,10,13,0.95)",
+    border: "1px solid rgba(255,255,255,0.1)",
+    borderRadius: 10,
+    color: "#e2e8f0",
+    fontSize: 12,
+    boxShadow: "0 12px 30px -12px rgba(0,0,0,0.9)",
+  },
+  labelStyle: { color: "#94a3b8" },
+  itemStyle: { color: "#e2e8f0" },
+} as const;
 
 interface ChartRendererProps {
   recommendation: ChartRecommendation;
@@ -30,7 +46,7 @@ interface ChartRendererProps {
 
 function ChartFallback({ message }: { message: string }) {
   return (
-    <div className="flex h-48 items-center justify-center rounded-md border border-dashed border-surface-border bg-slate-50 px-4 text-center text-sm text-slate-500">
+    <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-white/10 bg-white/[0.02] px-4 text-center text-sm text-slate-500">
       {message}
     </div>
   );
@@ -50,24 +66,24 @@ export function ChartRenderer({ recommendation, preview }: ChartRendererProps) {
     return (
       <ResponsiveContainer width="100%" height={192}>
         <ScatterChart margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
           <XAxis
             type="number"
             dataKey="x"
             name={recommendation.x_column ?? "x"}
-            tick={{ fontSize: 11 }}
-            stroke="#64748b"
+            tick={TICK}
+            stroke={AXIS}
           />
           <YAxis
             type="number"
             dataKey="y"
             name={recommendation.y_column ?? "y"}
-            tick={{ fontSize: 11 }}
-            stroke="#64748b"
+            tick={TICK}
+            stroke={AXIS}
           />
           <ZAxis range={[40, 40]} />
-          <Tooltip cursor={{ strokeDasharray: "3 3" }} />
-          <Scatter data={scatterData} fill="#2563eb" />
+          <Tooltip cursor={{ strokeDasharray: "3 3", stroke: GRID }} {...TOOLTIP_STYLE} />
+          <Scatter data={scatterData} fill={ACCENT} />
         </ScatterChart>
       </ResponsiveContainer>
     );
@@ -77,11 +93,11 @@ export function ChartRenderer({ recommendation, preview }: ChartRendererProps) {
     return (
       <ResponsiveContainer width="100%" height={192}>
         <LineChart data={points} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-          <XAxis dataKey="name" tick={{ fontSize: 10 }} stroke="#64748b" interval="preserveStartEnd" />
-          <YAxis tick={{ fontSize: 11 }} stroke="#64748b" width={48} />
-          <Tooltip />
-          <Line type="monotone" dataKey="value" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
+          <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
+          <XAxis dataKey="name" tick={{ ...TICK, fontSize: 10 }} stroke={AXIS} interval="preserveStartEnd" />
+          <YAxis tick={TICK} stroke={AXIS} width={48} />
+          <Tooltip {...TOOLTIP_STYLE} />
+          <Line type="monotone" dataKey="value" stroke={ACCENT} strokeWidth={2} dot={{ r: 3, fill: ACCENT }} activeDot={{ r: 5 }} />
         </LineChart>
       </ResponsiveContainer>
     );
@@ -106,8 +122,8 @@ export function ChartRenderer({ recommendation, preview }: ChartRendererProps) {
               <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
             ))}
           </Pie>
-          <Tooltip />
-          <Legend wrapperStyle={{ fontSize: 11 }} />
+          <Tooltip {...TOOLTIP_STYLE} />
+          <Legend wrapperStyle={{ fontSize: 11, color: "#94a3b8" }} />
         </PieChart>
       </ResponsiveContainer>
     );
@@ -117,19 +133,25 @@ export function ChartRenderer({ recommendation, preview }: ChartRendererProps) {
   return (
     <ResponsiveContainer width="100%" height={192}>
       <BarChart data={points} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+        <defs>
+          <linearGradient id="barAccent" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#8b5cf6" />
+            <stop offset="100%" stopColor="#6366f1" />
+          </linearGradient>
+        </defs>
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
         <XAxis
           dataKey="name"
-          tick={{ fontSize: 10 }}
-          stroke="#64748b"
+          tick={{ ...TICK, fontSize: 10 }}
+          stroke={AXIS}
           interval={0}
           angle={points.length > 6 ? -25 : 0}
           textAnchor={points.length > 6 ? "end" : "middle"}
           height={points.length > 6 ? 56 : 30}
         />
-        <YAxis tick={{ fontSize: 11 }} stroke="#64748b" width={48} />
-        <Tooltip />
-        <Bar dataKey="value" fill="#2563eb" radius={[4, 4, 0, 0]} />
+        <YAxis tick={TICK} stroke={AXIS} width={48} />
+        <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)" }} {...TOOLTIP_STYLE} />
+        <Bar dataKey="value" fill="url(#barAccent)" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

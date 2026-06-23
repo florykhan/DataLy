@@ -58,25 +58,25 @@ export default function DatasetActions({ datasetId, initialName, workspaceId, on
     }
 
     return (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
             <button
                 onClick={handleRename}
                 disabled={loading}
-                className="rounded-lg px-3 py-2 text-sm text-yellow-400 hover:bg-yellow-500/10"
+                className="rounded-md px-2.5 py-1.5 text-sm text-amber-300/90 transition-colors hover:bg-amber-500/10 hover:text-amber-300 disabled:opacity-50"
             >
                 Rename
             </button>
             <button
                 onClick={handleDelete}
                 disabled={loading}
-                className="rounded-lg px-3 py-2 text-sm text-red-400 hover:bg-red-500/10"
+                className="rounded-md px-2.5 py-1.5 text-sm text-rose-300/90 transition-colors hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-50"
             >
                 Delete
             </button>
             <button
                 onClick={handleOpenInSqlEditor}
                 disabled={loading}
-                className="rounded-lg px-3 py-2 text-sm text-blue-400 hover:bg-blue-500/10"
+                className="rounded-md px-2.5 py-1.5 text-sm text-indigo-300/90 transition-colors hover:bg-indigo-500/10 hover:text-indigo-300 disabled:opacity-50"
             >
                 Open in SQL Editor
             </button>

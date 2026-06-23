@@ -97,7 +97,7 @@ export default function WorkspacePage() {
 
     if (loading) {
         return (
-          <div className="min-h-screen flex items-center justify-center text-slate-500">
+          <div className="flex min-h-screen items-center justify-center text-slate-400">
             Loading workspace...
           </div>
         );
@@ -107,9 +107,9 @@ export default function WorkspacePage() {
         return (
         <>
           <Topbar title="Workspace" subtitle="Your analytics home" />
-          <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-            <p className="text-red-500">{error}</p>
-            <Link href="/workspaces" className="text-blue-600 underline">
+          <div className="flex min-h-screen flex-col items-center justify-center gap-4">
+            <p className="text-rose-400">{error}</p>
+            <Link href="/workspaces" className="font-medium text-brand-hover hover:text-white">
               Back to workspaces
             </Link>
           </div>
@@ -119,31 +119,31 @@ export default function WorkspacePage() {
     
       return (
         <>
-          <Topbar title={`${workspace.name} - Datasets`} subtitle="Datasets: Managed tables and uploaded files"/>
-          <div className="p-6">
-
-            <Link
-              href="/workspaces"
-              className="text-slate-500 hover:text-slate-900 transition"
-            >
-              ← Back to workspaces
-            </Link>
-
-            <div className="mb-4 flex items-center justify-end">
-              {/* <h1 className="text-xl font-semibold text-white">Datasets</h1> */}
-              
-              <UploadDatasetModal 
+          <Topbar
+            title={`${workspace.name} · Datasets`}
+            subtitle="Managed tables and uploaded files"
+            actions={
+              <UploadDatasetModal
                 workspaceId={workspace.id}
                 onUploaded={loadDatasets}
               />
-            </div>
+            }
+          />
+          <div className="p-4 sm:p-6 animate-fade-in">
+
+            <Link
+              href="/workspaces"
+              className="mb-4 inline-flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-slate-100"
+            >
+              ← Back to workspaces
+            </Link>
 
             {loadingDatasets && (
               <p className="mb-3 text-sm text-slate-400">Loading datasets...</p>
             )}
 
             {datasetsError && (
-              <p className="mb-3 text-sm text-red-400">{datasetsError}</p>
+              <p className="mb-3 text-sm text-rose-400">{datasetsError}</p>
             )}
 
             <Table>
@@ -161,7 +161,7 @@ export default function WorkspacePage() {
                 {datasets.map((ds) => (
                   <TableRow key={ds.id}>
                     <TableCell>
-                      <Link href={`/datasets/${ds.id}`} className="font-medium text-brand hover:underline">
+                      <Link href={`/datasets/${ds.id}`} className="font-medium text-slate-100 transition-colors hover:text-brand-hover">
                         {ds.name}
                       </Link>
                     </TableCell>

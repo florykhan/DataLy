@@ -45,9 +45,16 @@ export function AuthForm({ mode, oauthError }: { mode: Mode, oauthError?: string
   };
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md shadow-elevated">
       <CardHeader>
-        <CardTitle>{mode === "login" ? "Sign in" : "Create account"}</CardTitle>
+        <CardTitle className="text-base">
+          {mode === "login" ? "Sign in to DataLy" : "Create your account"}
+        </CardTitle>
+        <p className="mt-1 text-sm text-slate-400">
+          {mode === "login"
+            ? "Welcome back. Pick up where you left off."
+            : "Spin up a workspace and start analyzing data."}
+        </p>
       </CardHeader>
 
       <CardContent>
@@ -56,9 +63,9 @@ export function AuthForm({ mode, oauthError }: { mode: Mode, oauthError?: string
             <a
               key={item.provider}
               href={getOAuthUrl(item.provider)}
-              className="flex h-10 w-full items-center justify-center gap-3 rounded-md border border-surface-border bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              className="flex h-10 w-full items-center justify-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-4 text-sm font-medium text-slate-200 transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-app"
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-slate-900 text-[10px] font-bold text-white">
+              <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-white/10 text-[10px] font-bold text-slate-100">
                 {item.mark}
               </span>
               {item.label}
@@ -67,9 +74,9 @@ export function AuthForm({ mode, oauthError }: { mode: Mode, oauthError?: string
         </div>
 
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-surface-border" />
-          <span className="text-xs text-slate-400">or</span>
-          <div className="h-px flex-1 bg-surface-border" />
+          <div className="h-px flex-1 bg-white/10" />
+          <span className="text-xs text-slate-500">or</span>
+          <div className="h-px flex-1 bg-white/10" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -97,21 +104,25 @@ export function AuthForm({ mode, oauthError }: { mode: Mode, oauthError?: string
             {loading ? "…" : mode === "login" ? "Sign in" : "Sign up"}
           </Button>
 
-          {visibleError && <p className="text-sm text-red-600">{visibleError}</p>}
+          {visibleError && (
+            <p className="rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-sm text-rose-300">
+              {visibleError}
+            </p>
+          )}
         </form>
 
-        <p className="mt-4 text-center text-sm text-slate-500">
+        <p className="mt-5 text-center text-sm text-slate-400">
           {mode === "login" ? (
             <>
               No account?{" "}
-              <Link href="/signup" className="text-brand hover:underline">
+              <Link href="/signup" className="font-medium text-brand-hover hover:text-white">
                 Sign up
               </Link>
             </>
           ) : (
             <>
               Have an account?{" "}
-              <Link href="/login" className="text-brand hover:underline">
+              <Link href="/login" className="font-medium text-brand-hover hover:text-white">
                 Sign in
               </Link>
             </>

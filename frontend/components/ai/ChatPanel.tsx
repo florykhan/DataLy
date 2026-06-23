@@ -58,13 +58,35 @@ export function ChatPanel({ initialMessages, datasetId }: Props) {
   };
 
   return (
-    <div className="flex h-[calc(100vh-12rem)] flex-col rounded-lg border border-surface-border bg-white">
-      <div className="flex-1 space-y-4 overflow-y-auto p-4">
+    <div className="glass-card flex h-[calc(100vh-12rem)] flex-col">
+      <div className="relative flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
+        {messages.length === 0 && (
+          <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-gradient text-white shadow-glow-sm">
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </span>
+            <div>
+              <p className="text-sm font-medium text-slate-200">Ask DataLy AI</p>
+              <p className="mt-1 max-w-xs text-xs text-slate-500">
+                Get instant insights, data quality checks, and chart ideas from your datasets.
+              </p>
+            </div>
+          </div>
+        )}
         {messages.map((m) => (
           <ChatMessageBubble key={m.id} message={m} />
         ))}
+        {loading && (
+          <div className="flex items-center gap-1.5 pl-1 text-slate-500">
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-500 [animation-delay:-0.3s]" />
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-500 [animation-delay:-0.15s]" />
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-500" />
+          </div>
+        )}
       </div>
-      <div className="border-t border-surface-border p-4">
+      <div className="relative border-t border-white/[0.07] p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap gap-2">
           {QUICK_ACTIONS.map((action) => (
             <Button

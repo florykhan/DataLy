@@ -11,13 +11,13 @@ export default function ForgotPasswordPage() {
         <CardTitle>Reset password</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-400">
           Enter your email and we&apos;ll send a reset link. (Placeholder - FastAPI auth TBD.)
         </p>
         <Input label="Email" type="email" name="email" />
         <Button className="w-full">Send reset link</Button>
-        <p className="text-center text-sm text-slate-500">
-          <Link href="/login" className="text-brand hover:underline">
+        <p className="text-center text-sm text-slate-400">
+          <Link href="/login" className="font-medium text-brand-hover hover:text-white">
             Back to sign in
           </Link>
         </p>
